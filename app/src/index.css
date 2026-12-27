@@ -5,7 +5,30 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #e8eef4;
-  color: #0f172a;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #0a101d;
+  color: #e6edf7;
+  font-family: "Segoe UI", "Arial Hebrew", Arial, Tahoma, sans-serif;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #0a101d;
+  font-family: inherit;
+}
+
+.leaflet-div-icon {
+  background: transparent;
+  border: 0;
+}
+
+.leaflet-tooltip {
+  background: #111c30;
+  border: 1px solid #24324a;
+  color: #e6edf7;
+  box-shadow: none;
+}
+
+.leaflet-tooltip-top:before {
+  border-top-color: #24324a;
 }
