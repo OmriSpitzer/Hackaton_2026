@@ -1,0 +1,33 @@
+{
+  "templates": [
+    {
+      "template_id": "flood_ambulance_care",
+      "title": "Flood to delayed care",
+      "chain": [
+        {"node": "flood", "relation": "causes", "next": "road_closure"},
+        {"node": "road_closure", "relation": "causes", "next": "ambulance_reroute"},
+        {"node": "ambulance_reroute", "relation": "causes", "next": "delayed_care"}
+      ]
+    },
+    {
+      "template_id": "flood_power_fuel_hospital",
+      "title": "Flood, power, and fuel to hospital or WWTP dark",
+      "chain": [
+        {"node": "flood", "relation": "causes", "next": "road_closure"},
+        {"node": "flood", "relation": "causes", "next": "power_loss"},
+        {"node": "road_closure", "relation": "causes", "next": "generator_fuel_delay"},
+        {"node": "power_loss", "relation": "depends_on", "next": "hospital_or_wwtp_isolation"},
+        {"node": "generator_fuel_delay", "relation": "depends_on", "next": "hospital_or_wwtp_isolation"}
+      ]
+    },
+    {
+      "template_id": "rain_sewer_farm_water",
+      "title": "Rain to sewer overflow to farm water",
+      "chain": [
+        {"node": "heavy_rain", "relation": "causes", "next": "sewer_overflow"},
+        {"node": "sewer_overflow", "relation": "causes", "next": "wwtp_or_desal_stress"},
+        {"node": "wwtp_or_desal_stress", "relation": "causes", "next": "farm_water_shortage"}
+      ]
+    }
+  ]
+}

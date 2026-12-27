@@ -1,0 +1,45 @@
+{
+  "case_id": "el_nino_context",
+  "title": "El Nino as a driver of Israeli winter rain risk",
+  "date_start": "1998-11-01",
+  "place": "Israel / eastern Mediterranean",
+  "summary": "Strong El Nino raises the chance of wetter Israeli winters and extreme rain. It is a driver with static ripple chances, not itself a road closure.",
+  "first_drop": {
+    "node_id": "strong_el_nino",
+    "timestamp": "2026-07-02T00:00:00+03:00",
+    "source": "IMS / NOAA",
+    "severity": 0.7,
+    "description": "IMS July 2026 report: extreme El Nino raises extreme-rain risk for autumn 2026-winter 2026/27."
+  },
+  "ripple_steps": [
+    {
+      "node_id": "extreme_rain_coastal_scenario",
+      "from_node_id": "strong_el_nino",
+      "relation": "causes",
+      "description": "IMS scenarios include 300-400 mm events hitting Nahariya, Haifa, Ayalon, Ashdod, and Ashkelon."
+    }
+  ],
+  "happened": [
+    "strong_el_nino"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "el_nino_closes_roads",
+      "reason": "El Nino changes rain odds. Roads close only after rain and flooding actually occur."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Price et al. 1998, possible link between El Nino and precipitation in Israel",
+      "url": "https://doi.org/10.1029/1998GL900098"
+    },
+    {
+      "title": "Salameh et al. 2022, extreme rainfall indices in the southern Levant",
+      "url": "https://doi.org/10.3390/w14233799"
+    },
+    {
+      "title": "IMS 2026 El Nino and Israel climate report",
+      "url": "https://ims.gov.il/sites/default/files/2026-07/%D7%94%D7%A7%D7%A9%D7%A8%20%D7%91%D7%99%D7%9F%20%D7%A2%D7%A8%D7%9B%D7%99%20%D7%90%D7%9C%20%D7%A0%D7%99%D7%A0%D7%99%D7%95%20%D7%A7%D7%99%D7%A6%D7%95%D7%A0%D7%99%20%D7%9C%D7%90%D7%A7%D7%9C%D7%99%D7%9D%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C.pdf"
+    }
+  ]
+}

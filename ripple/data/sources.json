@@ -1,0 +1,82 @@
+{
+  "inbound": [
+    {
+      "id": "noaa_enso",
+      "name": "NOAA CPC ENSO / ONI",
+      "learns": "El Nino / La Nina driver state",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php"
+    },
+    {
+      "id": "ims",
+      "name": "Israel Meteorological Service",
+      "learns": "Rain observations, warnings, accumulated rain",
+      "url": "https://ims.gov.il/en/AccumulatedRain"
+    },
+    {
+      "id": "data_gov_rain",
+      "name": "data.gov.il IMS rain tables",
+      "learns": "Station rain history",
+      "url": "https://data.gov.il"
+    },
+    {
+      "id": "water_authority",
+      "name": "Water Authority hydrometric network",
+      "learns": "River discharge and flood peaks",
+      "url": "https://floods.online"
+    },
+    {
+      "id": "police_closures",
+      "name": "Israel Police road closures",
+      "learns": "Road closures and flood traffic control"
+    },
+    {
+      "id": "rail",
+      "name": "Israel Railways updates",
+      "learns": "Station and line suspensions",
+      "url": "https://www.rail.co.il/updates"
+    },
+    {
+      "id": "iec",
+      "name": "IEC outage portal",
+      "learns": "Power outages, partial public coverage",
+      "url": "https://eoutages.iec.co.il/"
+    },
+    {
+      "id": "oref",
+      "name": "Home Front Command",
+      "learns": "Civil alerts",
+      "url": "https://www.oref.org.il/"
+    },
+    {
+      "id": "mda_news",
+      "name": "MDA / news / after-action reports",
+      "learns": "EMS surge and rescue outcomes; live MDA is mostly closed"
+    }
+  ],
+  "notify_map": [
+    {
+      "when": ["gaaton_flood", "kishon_flood", "nahariya_urban_flood", "flood"],
+      "notify": ["drainage_authority", "municipality", "police", "fire_rescue", "nature_parks"]
+    },
+    {
+      "when": ["nahariya_city_roads", "nahariya_rail", "road_closure"],
+      "notify": ["MDA", "hospitals", "IEC", "fuel_suppliers", "Home_Front_Command"]
+    },
+    {
+      "when": ["power_senior_home", "power_loss"],
+      "notify": ["IEC", "hospitals", "Mekorot", "WWTP", "senior_homes"]
+    },
+    {
+      "when": ["galilee_medical_center_access", "galilee_medical_center_power_loss"],
+      "notify": ["Health_Ministry", "hospital", "MDA"]
+    },
+    {
+      "when": ["combined_sewer_overload", "shafdan_sea_discharge"],
+      "notify": ["Water_Authority", "Environmental_Protection", "Health_Ministry", "farmers"]
+    },
+    {
+      "when": ["nahariya_north_south_split", "senior_home_evacuation"],
+      "notify": ["municipality", "police", "MDA"]
+    }
+  ]
+}

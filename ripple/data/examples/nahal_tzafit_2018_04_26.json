@@ -1,0 +1,50 @@
+{
+  "case_id": "nahal_tzafit_2018_04_26",
+  "title": "Nahal Tzafit flash flood, 26 April 2018",
+  "date_start": "2018-04-26",
+  "date_end": "2018-04-26",
+  "place": "Nahal Tzafit, Judean Desert / Dead Sea",
+  "summary": "Rain near Arad produced a flash flood in a distant Dead Sea canyon. Ten hikers were killed. Spatial hydrology, not local rain at the canyon.",
+  "first_drop": {
+    "node_id": "arad_rain_apr2018",
+    "timestamp": "2018-04-26T11:00:00+03:00",
+    "source": "IMS / flood warnings",
+    "severity": 0.9,
+    "description": "Stormy rain around Arad; IMS warned of flash floods in the Dead Sea and southern Judean Desert."
+  },
+  "ripple_steps": [
+    {
+      "node_id": "tzafit_flash_flood",
+      "from_node_id": "arad_rain_apr2018",
+      "relation": "causes",
+      "description": "Runoff from the western hills reached Nahal Tzafit; a 3 m wave hit the narrow lower canyon."
+    },
+    {
+      "node_id": "tzafit_hiker_casualties",
+      "from_node_id": "tzafit_flash_flood",
+      "relation": "causes",
+      "description": "Ten teenagers were swept away; nearby Arad rain was the upstream drop."
+    }
+  ],
+  "happened": [
+    "arad_rain_apr2018",
+    "tzafit_flash_flood",
+    "tzafit_hiker_casualties"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "dead_sea_local_rain_required",
+      "reason": "The canyon can be dry and sunny while the flood arrives from rain tens of kilometres west."
+    }
+  ],
+  "sources": [
+    {
+      "title": "10 teens killed in flood were 300 meters from safety",
+      "url": "https://www.timesofisrael.com/10-teens-killed-in-flood-were-300-meters-from-safety-says-rescuer/"
+    },
+    {
+      "title": "Rinat et al., NHESS 2021, desert flash-flood forecasting",
+      "url": "https://nhess.copernicus.org/articles/21/917/2021/"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "nahariya_2020_01_08",
+  "title": "Nahariya / Ga'aton flood, 8-9 January 2020",
+  "date_start": "2020-01-08",
+  "date_end": "2020-01-09",
+  "place": "Nahariya, Western Galilee",
+  "summary": "Record rain over the Western Galilee. The narrowed Ga'aton channel overflowed, split Nahariya north from south, stopped rail, trapped schoolchildren, and forced evacuation of a senior home that lost power and flooded.",
+  "first_drop": {
+    "node_id": "extreme_rain_western_galilee",
+    "timestamp": "2020-01-08T08:00:00+02:00",
+    "source": "IMS / news",
+    "severity": 0.95,
+    "description": "Extreme rain over the Western Galilee; more than 400 mm in two weeks, with a violent cloudburst on 8 January."
+  },
+  "ripple_steps": [
+    {
+      "time": "2020-01-08T10:00:00+02:00",
+      "node_id": "gaaton_flood",
+      "from_node_id": "extreme_rain_western_galilee",
+      "relation": "causes",
+      "description": "Ga'aton River overflowed through Nahariya; the narrowed concrete channel could not hold the flow."
+    },
+    {
+      "time": "2020-01-08T11:00:00+02:00",
+      "node_id": "kishon_flood",
+      "from_node_id": "extreme_rain_western_galilee",
+      "relation": "common_cause",
+      "description": "The same northern storm flooded Haifa and the Kishon corridor. Shared storm, not Ga'aton causing Kishon."
+    },
+    {
+      "time": "2020-01-08T11:30:00+02:00",
+      "node_id": "nahariya_city_roads",
+      "from_node_id": "gaaton_flood",
+      "relation": "causes",
+      "description": "Downtown streets and city roads became impassable."
+    },
+    {
+      "time": "2020-01-08T12:00:00+02:00",
+      "node_id": "nahariya_north_south_split",
+      "from_node_id": "nahariya_city_roads",
+      "relation": "causes",
+      "description": "The city was closed from north to south of the Ga'aton; only rescue teams could cross."
+    },
+    {
+      "time": "2020-01-08T12:00:00+02:00",
+      "node_id": "nahariya_entrances",
+      "from_node_id": "nahariya_city_roads",
+      "relation": "causes",
+      "description": "All city entrances and exits were blocked."
+    },
+    {
+      "time": "2020-01-08T12:30:00+02:00",
+      "node_id": "nahariya_rail",
+      "from_node_id": "gaaton_flood",
+      "relation": "causes",
+      "description": "Israel Railways stopped Haifa-Akko-Nahariya service because of flooded tracks."
+    },
+    {
+      "time": "2020-01-08T12:30:00+02:00",
+      "node_id": "nahariya_kindergarten",
+      "from_node_id": "nahariya_urban_flood",
+      "relation": "causes",
+      "description": "A kindergarten in Sprinzak flooded; 15 children were rescued."
+    },
+    {
+      "time": "2020-01-08T13:00:00+02:00",
+      "node_id": "nahariya_elementary_school",
+      "from_node_id": "nahariya_city_roads",
+      "relation": "causes",
+      "description": "About 100 elementary students were trapped for hours because parents could not reach the school."
+    },
+    {
+      "time": "2020-01-08T14:00:00+02:00",
+      "node_id": "ambulance_access_nahariya",
+      "from_node_id": "nahariya_city_roads",
+      "relation": "causes",
+      "description": "Ambulance and rescue access depended on military trucks and local tractors."
+    },
+    {
+      "time": "2020-01-09T10:00:00+02:00",
+      "node_id": "power_senior_home",
+      "from_node_id": "nahariya_urban_flood",
+      "relation": "causes",
+      "description": "A senior residence lost power and flooded."
+    },
+    {
+      "time": "2020-01-09T11:00:00+02:00",
+      "node_id": "senior_home_evacuation",
+      "from_node_id": "power_senior_home",
+      "relation": "causes",
+      "description": "More than 50 dependent elderly residents were evacuated by ambulance teams."
+    },
+    {
+      "time": "2020-01-08T15:00:00+02:00",
+      "node_id": "delayed_care_nahariya",
+      "from_node_id": "ambulance_access_nahariya",
+      "relation": "causes",
+      "description": "Rescue of people trapped in floodwater was delayed by impassable streets; one rescuer drowned."
+    },
+    {
+      "time": "2020-01-08T13:00:00+02:00",
+      "node_id": "galilee_medical_center_access",
+      "from_node_id": "nahariya_city_roads",
+      "relation": "causes",
+      "description": "Hospital access risk rose because the city was cut off, even though the campus sits outside the Ga'aton channel."
+    }
+  ],
+  "happened": [
+    "extreme_rain_western_galilee",
+    "gaaton_flood",
+    "kishon_flood",
+    "nahariya_urban_flood",
+    "nahariya_city_roads",
+    "nahariya_entrances",
+    "nahariya_north_south_split",
+    "nahariya_rail",
+    "nahariya_kindergarten",
+    "nahariya_elementary_school",
+    "ambulance_access_nahariya",
+    "power_senior_home",
+    "senior_home_evacuation",
+    "delayed_care_nahariya",
+    "galilee_medical_center_access",
+    "local_street_flooding"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "galilee_medical_center_flooded",
+      "reason": "Galilee Medical Center is about 3 km from the city center on higher ground; the building was not reported flooded."
+    },
+    {
+      "node_id": "galilee_medical_center_power_loss",
+      "reason": "No report that the hospital lost power; backup generation and location kept this below the fade threshold."
+    },
+    {
+      "node_id": "national_desalination",
+      "reason": "Nahariya street flooding is outside the catchment of Israel's coastal desalination plants."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deadly Nahariya flooding caused by river diverted to build a mall",
+      "url": "https://www.timesofisrael.com/deadly-nahariya-flooding-caused-by-river-diverted-to-build-a-mall-official/"
+    },
+    {
+      "title": "State Comptroller: Local Authorities Preparedness for Floods, Winter 2020",
+      "url": "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2021/Shilton/EN/2021-Shilton-501-Floods-Taktzir-EN.pdf"
+    },
+    {
+      "title": "Nahariya besieged by floods after violent cloudburst",
+      "url": "https://www.ynetnews.com/article/BygRnEQeI"
+    },
+    {
+      "title": "Evacuation of elderly residents in Nahariya due to flooding and loss of power",
+      "url": "https://matzav.com/evacuation-of-elderly-residents-in-nahariya-due-to-flooding-and-loss-of-power/"
+    }
+  ],
+  "notes": "MVP replay seeds only the first drop. Hospital building flood and national desalination are the calm nodes."
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Adva · Nahariya replay</title>
+  <style>
+    :root { font-family: Georgia, serif; color: #1b2430; background: #f4efe6; }
+    body { margin: 0 auto; max-width: 980px; padding: 24px; }
+    h1 { margin-bottom: 0; }
+    .sub { color: #5b6570; margin-top: 4px; }
+    button { background: #1f4e79; color: white; border: 0; padding: 10px 16px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; background: white; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+    .causes { color: #8a1c1c; }
+    .correlates, .common_cause { color: #1c4f8a; }
+    .calm { background: #e7f4ea; padding: 12px; }
+    .miss { background: #f8e8e8; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Adva · אדוה</h1>
+  <p class="sub">Nahariya replay, 8 January 2020. Seed only the first rain drop, then rank the ripple by crest.</p>
+  <button id="run">Replay first drop</button>
+  <div id="summary"></div>
+  <table>
+    <thead>
+      <tr><th>Crest</th><th>Chance</th><th>Node</th><th>Relation</th><th>Path</th><th>Notify</th></tr>
+    </thead>
+    <tbody id="alerts"></tbody>
+  </table>
+  <script>
+    async function replay() {
+      const response = await fetch("/api/replay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ case_id: "nahariya_2020_01_08", seed_first_drop_only: true })
+      });
+      const data = await response.json();
+      const alerts = data.steps[0].alerts;
+      document.getElementById("summary").innerHTML = `
+        <p><strong>Hits:</strong> ${data.hit_node_ids.join(", ") || "none"}</p>
+        <p class="calm"><strong>Calm, correctly below fade:</strong> ${
+          (data.calm_reasons || []).map(item => `${item[0]} — ${item[1]}`).join("<br>")
+          || data.calm_node_ids.join(", ")
+          || "none"
+        }</p>
+        <p class="miss"><strong>False alarms:</strong> ${data.false_alarm_node_ids.join(", ") || "none"}</p>
+        <p><strong>Misses:</strong> ${data.missed_node_ids.join(", ") || "none"}</p>
+      `;
+      document.getElementById("alerts").innerHTML = alerts.map(alert => `
+        <tr>
+          <td>${alert.crest}</td>
+          <td>${alert.ripple_chance}</td>
+          <td>${alert.node_id}</td>
+          <td class="${alert.relation}">${alert.relation}</td>
+          <td>${alert.path.join(" → ")}</td>
+          <td>${alert.notify.join(", ")}</td>
+        </tr>
+      `).join("");
+    }
+    document.getElementById("run").onclick = replay;
+    replay();
+  </script>
+</body>
+</html>
