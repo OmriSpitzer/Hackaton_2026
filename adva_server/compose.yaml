@@ -1,0 +1,51 @@
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local
+    hostname: mongodb
+    environment:
+      MONGODB_INITDB_ROOT_USERNAME: ${MONGO_USER:-adva}
+      MONGODB_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-adva_local}
+    ports:
+      - "27018:27017"
+    volumes:
+      - adva_mongodb_data:/data/db
+      - adva_mongodb_config:/data/configdb
+      - adva_mongodb_search:/data/mongot
+    restart: unless-stopped
+
+  mongo_express:
+    image: mongo-express:1.0.2
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_USER:-adva}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_PASSWORD:-adva_local}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_USER:-adva}:${MONGO_PASSWORD:-adva_local}@mongodb:27017/?authSource=admin&directConnection=true
+      ME_CONFIG_BASICAUTH: "false"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  adva_server:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ADVA_SERVER_NAME: ${ADVA_SERVER_NAME:-adva_server}
+      ADVA_SERVER_VERSION: ${ADVA_SERVER_VERSION:-0.1}
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_USER: ${MONGO_USER:-adva}
+      MONGO_PASSWORD: ${MONGO_PASSWORD:-adva_local}
+      MONGO_DB: ${MONGO_DB:-adva}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  adva_mongodb_data:
+  adva_mongodb_config:
+  adva_mongodb_search:

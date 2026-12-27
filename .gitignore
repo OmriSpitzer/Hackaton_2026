@@ -153,6 +153,10 @@ activemq-data/
 .env
 .envrc
 .venv
+
+# Node
+node_modules/
+dist/
 env/
 venv/
 ENV/

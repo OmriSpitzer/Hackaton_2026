@@ -1,12 +1,12 @@
 # app
 
-`app` is the official client for Hackaton_2026. Police, municipalities, Pikud HaOref, and similar bodies use this app to submit flood notifications to `spyder_web` and to receive the notifications that `spyder_web` delivers.
+`app` is the official client for Adva. Police, municipalities, Pikud HaOref, and similar bodies use this app to submit flood notifications to `adva_server` and to receive the notifications that `adva_server` delivers.
 
-The client is a React project built with Vite. Tailwind styles the UI. An Express server serves the client and forwards notification traffic to `spyder_web`.
+The client is a React project built with Vite. Tailwind styles the UI. An Express server serves the client and forwards notification traffic to `adva_server`.
 
-`spyder_web` owns notification storage, validation, and delivery. `app` keeps the official workspace, client state, and the screens the official uses.
+`adva_server` owns notification storage, validation, and delivery. `app` keeps the official workspace, client state, and the screens the official uses.
 
-Current repo work is version **0.1**. Official submit and official receive in `app` belong to version **1.0.0**.
+Current repo work is version **0.2**. Official submit and official receive in `app` belong to version **1.0.0**.
 
 ## What the official uses
 
@@ -18,7 +18,7 @@ flowchart LR
     SIGNIN --> WORKSPACE[Official workspace]
     WORKSPACE --> COMPOSE[Compose notification]
     WORKSPACE --> INBOX[Read inbox]
-    COMPOSE --> SUBMIT[Submit to spyder_web]
+    COMPOSE --> SUBMIT[Submit to adva_server]
     INBOX --> BANNER[Incoming notification]
 ```
 
@@ -28,16 +28,18 @@ flowchart LR
 flowchart TB
     subgraph SignIn["Sign in"]
         direction TB
-        TITLE["Flood notifications"]
-        BODY["Official body: police, municipality, or Pikud HaOref"]
-        NAME["Official name"]
+        TITLE["Adva"]
+        USERNAME["Username"]
+        PASSWORD["Password"]
         ACTION["Sign in"]
-        TITLE --> BODY --> NAME --> ACTION
+        TITLE --> USERNAME --> PASSWORD --> ACTION
     end
     ACTION --> WORKSPACE["Official workspace"]
 ```
 
-After sign-in, `app` shows the official workspace for that body.
+The official enters a username and password. Express checks those credentials with the login service, then `app` stores the signed-in user in local storage. On the next open, `app` reads local storage and shows the workspace when that user is still stored.
+
+After sign-in, `app` shows the official workspace.
 
 ### Official workspace
 
@@ -45,7 +47,7 @@ After sign-in, `app` shows the official workspace for that body.
 flowchart TB
     subgraph Workspace["Official workspace"]
         direction TB
-        HEADER["Header: Flood notifications · official body · Sign out"]
+        HEADER["Header: Adva · username · Sign out"]
         subgraph Body["Workspace body"]
             direction LR
             subgraph Compose["New notification"]
@@ -67,16 +69,16 @@ flowchart TB
 ```
 
 - The compose panel collects a flood notification: title, area, severity, and message.
-- **Submit notification** sends that notification to `spyder_web` through the Express server.
-- The inbox lists notifications for that official body. New notifications appear at the top as `spyder_web` delivers them.
+- **Submit notification** sends that notification to `adva_server` through the Express server.
+- The inbox lists notifications for that official body. New notifications appear at the top as `adva_server` delivers them.
 - A live banner marks a notification that just arrived.
-- If the client was offline, the inbox reloads missed notifications from `spyder_web` after reconnect.
+- If the client was offline, the inbox reloads missed notifications from `adva_server` after reconnect.
 
 ### Incoming notification
 
 ```mermaid
 flowchart LR
-    LIVE["spyder_web delivers notification"] --> BANNER["Banner: New flood notification"]
+    LIVE["adva_server delivers notification"] --> BANNER["Banner: New flood notification"]
     BANNER --> INBOX["Inbox shows the new item"]
     BANNER --> STAY["Official stays in the workspace"]
 ```
@@ -89,7 +91,7 @@ The official stays in the workspace. The banner and the inbox update together.
 flowchart LR
     OFF[Official] --> UI[React UI<br/>Vite + Tailwind]
     UI --> EX[Express server]
-    EX -->|submit / catch-up| SW[spyder_web]
+    EX -->|submit / catch-up| SW[adva_server]
     SW -->|live delivery| EX
     EX --> UI
 ```
@@ -99,7 +101,7 @@ sequenceDiagram
     participant Official
     participant UI as React UI
     participant Express
-    participant Service as spyder_web
+    participant Service as adva_server
 
     Official->>UI: Sign in and open workspace
     Official->>UI: Submit flood notification
@@ -116,36 +118,59 @@ sequenceDiagram
 
 1. The official signs in and opens the workspace.
 2. The official submits a flood notification from the compose panel.
-3. Express forwards the submit to `spyder_web`.
-4. `spyder_web` stores the notification and delivers it to connected official clients.
+3. Express forwards the submit to `adva_server`.
+4. `adva_server` stores the notification and delivers it to connected official clients.
 5. Express passes the live notification to the React UI, and the inbox shows it.
-6. After reconnect, Express asks `spyder_web` for notifications the client missed, and the inbox catches up.
+6. After reconnect, Express asks `adva_server` for notifications the client missed, and the inbox catches up.
 
-`app` talks only to `spyder_web`. Notification rules, storage, and fan-out stay in `spyder_web`.
+`app` talks only to `adva_server`. Notification rules, storage, and fan-out stay in `adva_server`.
 
 ## Stack
 
 - React builds the official screens: sign-in, workspace, and inbox.
 - Vite runs the dev server and produces the production bundle.
 - Tailwind CSS styles layout, spacing, and the official workspace.
-- Express serves the client and forwards notification traffic to `spyder_web`.
+- Express serves the client and forwards notification traffic to `adva_server`.
 
 ## Layout
 
 ```
 app/
   README.md
+  Dockerfile
+  compose.yaml
   package.json
-  .env.example
-  server.js
+  .env
+  .dockerignore
+  config.js
   vite.config.js
   tailwind.config.js
   postcss.config.js
   index.html
+  server/
+    server.js
+    middleware/
+      cors.js
+      errors.js
+    routes/
+      api.js
+      health.js
+      login.js
+      notification.js
+      user.js
+    services/
+      advaServer.js
   src/
     main.jsx
     App.jsx
+    api.js
     index.css
+    contexts/
+      AppProviders.jsx
+      UserContext.jsx
+      UiContext.jsx
+      LoadContext.jsx
+      ErrorContext.jsx
     pages/
       SignIn.jsx
       Workspace.jsx
@@ -155,25 +180,52 @@ app/
       IncomingBanner.jsx
 ```
 
-- `server.js` starts Express, serves the React client, and forwards notification calls to `spyder_web`.
+- `Dockerfile` builds the official client image.
+- `compose.yaml` runs the official client.
+- `config.js` holds app settings from the environment.
+- `server/` is the Express application package. `server/server.js` starts Express, loads middleware, mounts routes, and serves the React client.
+- `server/middleware/` holds cross-cutting HTTP behavior such as CORS and error handling.
+- `server/routes/` holds the client-facing HTTP endpoints. `api.js` holds the shared request functions. `login.js` accepts username and password. A route reads the request, calls one service, and returns the response.
+- `server/services/` forwards login, notification, and user calls to `adva_server`.
 - `vite.config.js` builds the React UI.
 - `tailwind.config.js` and `src/index.css` hold Tailwind setup.
+- `src/api.js` holds the client request functions for login and notifications.
+- `src/contexts/` holds `UserContext`, `UiContext`, `LoadContext`, and `ErrorContext`. `UserContext` stores the signed-in user in local storage and restores that user when the app opens.
 - `src/pages/` holds the sign-in screen and the official workspace.
 - `src/components/` holds the compose form, the inbox, and the incoming banner.
 
 ## Run
 
-Start `spyder_web` first so the client has a notification service at http://localhost:8000. See `spyder_web/README.md`.
+Start `adva_server` first so the client has a notification service at http://localhost:8000. See `adva_server/README.md`.
+
+## Run with Docker Compose
 
 From `app/`:
 
 ```powershell
-copy .env.example .env
+docker compose up --build
+```
+
+The official client listens on http://localhost:3000.
+
+Compose loads `APP_NAME`, `APP_VERSION`, `PORT`, `NODE_ENV`, and `ADVA_SERVER_URL` from `.env`. When the client runs in Compose, set `ADVA_SERVER_URL=http://host.docker.internal:8000` so the container can reach `adva_server` on the host.
+
+Stop with:
+
+```powershell
+docker compose down
+```
+
+## Run locally
+
+From `app/`:
+
+```powershell
 npm install
 npm run dev
 ```
 
-In development, Vite serves the React UI and Express forwards notification traffic to `spyder_web`.
+In development, Vite serves the React UI and Express forwards notification traffic to `adva_server`.
 
 The official client listens on http://localhost:3000.
 
@@ -188,19 +240,21 @@ Express then serves the Vite build.
 
 ## Settings
 
-Copy `.env.example` to `.env`. Do not commit `.env`.
+Put settings in `.env`. Do not commit `.env`.
 
 | Variable | Meaning |
 | --- | --- |
+| `APP_NAME` | Client name. Default `app`. |
+| `APP_VERSION` | Client version. Default `0.2`. |
 | `PORT` | Express port. Default `3000`. |
-| `SPYDER_WEB_URL` | `spyder_web` base URL. Use `http://localhost:8000` on the host. |
+| `ADVA_SERVER_URL` | `adva_server` base URL. Use `http://localhost:8000` on the host. Use `http://host.docker.internal:8000` in Compose. |
 
 ## Service contract
 
 | Action | Direction | Result |
 | --- | --- | --- |
-| Submit notification | `app` → `spyder_web` | Service stores the notification and returns its `id` |
-| Live delivery | `spyder_web` → `app` | Connected official clients receive the stored notification |
-| Catch-up fetch | `app` → `spyder_web` | Client loads notifications missed while offline |
+| Submit notification | `app` → `adva_server` | Service stores the notification and returns its `id` |
+| Live delivery | `adva_server` → `app` | Connected official clients receive the stored notification |
+| Catch-up fetch | `app` → `adva_server` | Client loads notifications missed while offline |
 
-The stored record in `spyder_web` is the source of truth. If a live message is missed, the client recovers it with the catch-up fetch.
+The stored record in `adva_server` is the source of truth. If a live message is missed, the client recovers it with the catch-up fetch.

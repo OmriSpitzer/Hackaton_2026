@@ -1,6 +1,6 @@
-# spyder_web
+# adva_server
 
-`spyder_web` is the notification microservice for Hackaton_2026. `app` is the official client that uses this service.
+`adva_server` is the notification microservice for Adva. `app` is the official client that uses this service.
 
 Current work is version **0.1**: FastAPI, Docker, Compose, MongoDB Atlas local, and database connections. Notification submit and delivery belong to version 1.0.0.
 
@@ -9,21 +9,21 @@ Current work is version **0.1**: FastAPI, Docker, Compose, MongoDB Atlas local, 
 Overall folders:
 
 ```
-Hackaton_2026/
+Adva/
   docs/
   app/
-  spyder_web/
+  adva_server/
 ```
 
-`spyder_web` folders and runtime files:
+`adva_server` folders and runtime files:
 
 ```
-spyder_web/
+adva_server/
   README.md
   Dockerfile
   compose.yaml
   requirements.txt
-  .env.example
+  .env
   .dockerignore
   config.py
   server/
@@ -44,6 +44,8 @@ spyder_web/
       user.py
   db/
     connection.py
+    schemas/
+      user.py
 ```
 
 - `Dockerfile` builds the API image.
@@ -56,6 +58,7 @@ spyder_web/
 - `server/schemas/` holds request and response models for users and notifications.
 - `server/services/` holds notification and user logic. A service validates the action, applies the rule, and calls `db/`.
 - `db/connection.py` loads those settings, then opens, checks, and closes the MongoDB client.
+- `db/schemas/` holds the MongoDB collection schemas. The User schema stores `username`, a hashed `password`, and `auth_level` (`0` admin, `1` user). Sign-in uses username and password.
 
 ```mermaid
 flowchart LR
@@ -75,6 +78,7 @@ Resources use plural nouns, HTTP methods, and resource ids in the path.
 | `GET` | `/health` | Service is up |
 | `GET` | `/health/ready` | Service is ready |
 | `POST` | `/users` | Create a user |
+| `POST` | `/users/login` | Sign in with username and password |
 | `GET` | `/users` | List users |
 | `GET` | `/users/{user_id}` | Get one user |
 | `PUT` | `/users/{user_id}` | Update a user |
@@ -90,10 +94,9 @@ Resources use plural nouns, HTTP methods, and resource ids in the path.
 
 ## Run with Docker Compose
 
-From `spyder_web/`:
+From `adva_server/`:
 
 ```powershell
-copy .env.example .env
 docker compose up --build
 ```
 
@@ -111,10 +114,9 @@ docker compose down
 
 ## Run locally
 
-Start the Compose MongoDB Atlas service first, then from `spyder_web/`:
+Start the Compose MongoDB Atlas service first, then from `adva_server/`:
 
 ```powershell
-copy .env.example .env
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -125,14 +127,16 @@ Set `MONGO_HOST=localhost` and `MONGO_PORT=27018` in `.env` when the API runs on
 
 ## Database settings
 
-Copy `.env.example` to `.env`. Do not commit `.env`.
+Put settings in `.env`. Do not commit `.env`.
 
 | Variable | Meaning |
 | --- | --- |
+| `ADVA_SERVER_NAME` | Service name. Default `adva_server`. |
+| `ADVA_SERVER_VERSION` | Service version. Default `0.1`. |
 | `MONGO_HOST` | MongoDB host. Use `mongodb` in Compose and `localhost` on the host. |
 | `MONGO_PORT` | MongoDB port |
 | `MONGO_USER` | MongoDB user |
 | `MONGO_PASSWORD` | MongoDB password |
 | `MONGO_DB` | MongoDB database name |
 
-Version 0.1 opens and checks the connection. Collections and notification storage come later.
+Startup opens the connection and applies the User collection schema. Notification storage comes later.
