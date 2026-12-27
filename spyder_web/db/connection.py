@@ -1,39 +1,52 @@
-from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from urllib.parse import quote_plus
 
-from db.config import DatabaseSettings, build_database_url
+from motor.motor_asyncio import AsyncIOMotorClient
 
-_engine: AsyncEngine | None = None
+from config import CONFIG
+
+_client: AsyncIOMotorClient | None = None
 
 
-def create_database_engine(settings: DatabaseSettings) -> AsyncEngine:
-    return create_async_engine(
-        build_database_url(settings),
-        pool_size=settings.db_pool_size,
-        max_overflow=settings.db_max_overflow,
-        pool_pre_ping=True,
-        pool_recycle=settings.db_pool_recycle_seconds,
+def load_database_settings() -> dict:
+    return CONFIG
+
+
+def build_database_url(settings: dict) -> str:
+    mongo_user = quote_plus(settings["mongo_user"])
+    mongo_password = quote_plus(settings["mongo_password"])
+    mongo_host = settings["mongo_host"]
+    mongo_port = settings["mongo_port"]
+    return (
+        f"mongodb://{mongo_user}:{mongo_password}@{mongo_host}:{mongo_port}/"
+        "?authSource=admin&directConnection=true"
     )
 
 
-async def open_database_connection(settings: DatabaseSettings) -> AsyncEngine:
-    global _engine
-    _engine = create_database_engine(settings)
+def create_database_engine(settings: dict) -> AsyncIOMotorClient:
+    return AsyncIOMotorClient(build_database_url(settings))
+
+
+async def open_database_connection(settings: dict) -> AsyncIOMotorClient:
+    global _client
+    _client = create_database_engine(settings)
     await check_database_connection()
-    return _engine
+    return _client
 
 
 async def close_database_connection() -> None:
-    global _engine
-    if _engine is None:
+    global _client
+    if _client is None:
         return
-    await _engine.dispose()
-    _engine = None
+    _client.close()
+    _client = None
 
 
 async def check_database_connection() -> bool:
-    if _engine is None:
+    if _client is None:
         return False
-    async with _engine.connect() as connection:
-        await connection.execute(text("SELECT 1"))
+    await _client.admin.command("ping")
     return True
+
+
+def get_database_client() -> AsyncIOMotorClient | None:
+    return _client

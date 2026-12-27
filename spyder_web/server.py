@@ -4,9 +4,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from db.config import load_database_settings
-from db.connection import close_database_connection, open_database_connection
+from db.connection import close_database_connection, load_database_settings, open_database_connection
 from routes.health import router as health_router
+from routes.notification import router as notification_router
+from routes.user import router as user_router
 from config import CONFIG
 
 # Start of the server
@@ -37,6 +38,8 @@ def create_app() -> FastAPI:
 
     # Routers
     app.include_router(health_router)
+    app.include_router(notification_router)
+    app.include_router(user_router, prefix="/users")
 
     return app
 
