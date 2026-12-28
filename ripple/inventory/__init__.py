@@ -1,5 +1,5 @@
 """Reusable inventory collectors and graph builders."""
 
-from ripple.inventory.context import NAHARIYA, AreaContext
+from ripple.inventory.context import ASHKELON, NAHARIYA, AreaContext
 
-__all__ = ["AreaContext", "NAHARIYA"]
+__all__ = ["AreaContext", "ASHKELON", "NAHARIYA"]

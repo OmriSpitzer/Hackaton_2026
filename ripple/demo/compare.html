@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Adva · history vs prediction</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root { font-family: Georgia, serif; color: #1b2430; background: #f4efe6; }
+    body { margin: 0 auto; max-width: 1280px; padding: 24px; overflow-x: hidden; }
+    h1 { margin-bottom: 0; }
+    h2 { margin-top: 28px; }
+    .sub { color: #5b6570; margin-top: 4px; }
+    a, button, select, input { font: inherit; }
+    button, a.button { background: #1f4e79; color: white; border: 0; padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-block; margin-right: 8px; }
+    select, input { padding: 8px; border: 1px solid #c8c0b4; background: white; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+    .card { background: white; padding: 12px 14px; border-top: 4px solid #1f4e79; }
+    .card strong { display: block; font-size: 26px; }
+    .card.hit { border-top-color: #2f6f4e; }
+    .card.miss { border-top-color: #8a1c1c; }
+    .card.calm { border-top-color: #1c4f8a; }
+    .card.extra { border-top-color: #8a6a1c; }
+    .note { background: white; padding: 12px 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    #timeline { table-layout: fixed; }
+    #timeline th:first-child, #timeline td:first-child { width: 7.6em; white-space: nowrap; }
+    #timeline th:nth-child(2), #timeline td:nth-child(2) { width: 18%; }
+    #timeline th:nth-child(3), #timeline td:nth-child(3) { width: 22%; }
+    #timeline th:nth-child(4), #timeline td:nth-child(4) { width: 12%; }
+    #timeline th:nth-child(5), #timeline td:nth-child(5) { width: 24%; }
+    #timeline th:nth-child(6), #timeline td:nth-child(6) { width: 16%; }
+    #unrecorded { table-layout: fixed; width: 100%; }
+    #unrecorded th:nth-child(1), #unrecorded td:nth-child(1) { width: 3.2em; }
+    #unrecorded th:nth-child(2), #unrecorded td:nth-child(2) { width: 5.2em; }
+    #unrecorded th:nth-child(3), #unrecorded td:nth-child(3) { width: 4.4em; }
+    #unrecorded th:nth-child(4), #unrecorded td:nth-child(4) { width: 13%; }
+    #unrecorded th:nth-child(5), #unrecorded td:nth-child(5) { width: 12%; }
+    #unrecorded th:nth-child(6), #unrecorded td:nth-child(6) { width: 22%; }
+    #unrecorded th:nth-child(7), #unrecorded td:nth-child(7) { width: 11%; }
+    #unrecorded th:nth-child(8), #unrecorded td:nth-child(8) { width: 8%; }
+    #unrecorded th:nth-child(9), #unrecorded td:nth-child(9) { width: 18%; overflow-wrap: anywhere; }
+    th { background: #efe8dc; }
+    tr.hit td:first-child { box-shadow: inset 4px 0 #2f6f4e; }
+    tr.miss td:first-child { box-shadow: inset 4px 0 #8a1c1c; }
+    tr.calm td:first-child { box-shadow: inset 4px 0 #1c4f8a; }
+    tr.extra td:first-child { box-shadow: inset 4px 0 #8a6a1c; }
+    .muted { color: #5b6570; }
+    .hit-text { color: #2f6f4e; }
+    .miss-text { color: #8a1c1c; }
+    #map { height: 420px; margin-top: 12px; background: #d9e4ef; }
+    .legend span { display: inline-block; margin-right: 12px; }
+    .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; }
+    .split { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Adva · history vs prediction</h1>
+  <p class="sub">Seed only the first historical drop, spread the ripple, then score the alerts against the held-out case. Historical cases do not set arrow chances.</p>
+  <p>
+    <a class="button" href="/">Replay</a>
+    <a class="button" href="/graph">Graph viewer</a>
+    <a class="button" href="/catalog">Data coverage</a>
+  </p>
+  <div class="toolbar">
+    <label>Case
+      <select id="case-id"></select>
+    </label>
+    <label>Fade threshold
+      <input id="fade" type="number" min="0" max="1" step="0.01" value="0.15">
+    </label>
+    <button id="run">Compare</button>
+    <span id="status" class="muted"></span>
+  </div>
+  <div id="case-summary" class="note"></div>
+  <div id="scores" class="cards"></div>
+  <div id="verdict" class="note"></div>
+  <h2>Map</h2>
+  <p class="legend muted">
+    <span><i class="swatch" style="background:#2f6f4e"></i>hit</span>
+    <span><i class="swatch" style="background:#8a1c1c"></i>miss</span>
+    <span><i class="swatch" style="background:#1c4f8a"></i>calm, correctly silent</span>
+    <span><i class="swatch" style="background:#8a6a1c"></i>predicted, not recorded</span>
+  </p>
+  <div id="map"></div>
+  <div class="split">
+    <div>
+      <h2>Historical timeline</h2>
+      <p class="muted">Alerts are ranked by expected lives, then expected ILS, then ripple chance, then node id. Expected lives = ripple chance × potential lives × last-edge lives severity. Expected ILS = ripple chance × potential ILS × last-edge money severity.</p>
+      <table>
+        <thead>
+          <tr><th>Time</th><th>What happened</th><th>Service reaction</th><th>Relevant teams</th><th>Prior expectation</th><th>Prediction</th></tr>
+        </thead>
+        <tbody id="timeline"></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Documented impacts</h2>
+      <table>
+        <thead>
+          <tr><th>Result</th><th>Node</th><th>Rank</th><th>Chance</th><th>Predicted path</th></tr>
+        </thead>
+        <tbody id="impacts"></tbody>
+      </table>
+    </div>
+  </div>
+  <h2>Calm nodes</h2>
+  <table>
+    <thead>
+      <tr><th>Result</th><th>Node</th><th>Historical reason</th></tr>
+    </thead>
+    <tbody id="calm"></tbody>
+  </table>
+  <h2>Predicted, not recorded</h2>
+  <p class="muted" id="unrecorded-findings">These nodes were predicted but are not in the historical happened or did-not-happen lists. They are not scored as false alarms, because the case record is incomplete.</p>
+  <table id="unrecorded">
+    <thead>
+      <tr><th>Rank</th><th>Expected lives</th><th>Chance</th><th>Node</th><th>Name</th><th>Reason</th><th>Last-edge method</th><th>Value basis</th><th>Path</th></tr>
+    </thead>
+    <tbody id="extras"></tbody>
+  </table>
+  <h2>Sources</h2>
+  <ul id="sources"></ul>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    let map;
+    let markerLayer;
+    let nodesById = {};
+    let graphEdges = [];
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    function nodeName(nodeId) {
+      return nodesById[nodeId]?.name || nodeId;
+    }
+
+    function formatTime(value) {
+      if (!value) return "";
+      return value.replace("T", " ").replace("+02:00", "");
+    }
+
+    function formatIsraeliDate(value) {
+      if (!value) return "";
+      const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return String(value);
+      return `${match[3]}-${match[2]}-${match[1]}`;
+    }
+
+    function formatIsraeliDateTime(value) {
+      if (!value) return "";
+      const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+      if (!match) return formatIsraeliDate(value);
+      return `${match[3]}-${match[2]}-${match[1]} ${match[4]}:${match[5]}`;
+    }
+
+    function formatCaseDateRange(caseData) {
+      const start = formatIsraeliDate(caseData.date_start);
+      const end = formatIsraeliDate(caseData.date_end);
+      if (start && end && end !== start) return `${start} to ${end}`;
+      return start || end;
+    }
+
+    function sortRippleStepsByTime(steps) {
+      return [...(steps || [])].sort((left, right) => {
+        if (!left.time && !right.time) return 0;
+        if (!left.time) return 1;
+        if (!right.time) return -1;
+        return String(left.time).localeCompare(String(right.time));
+      });
+    }
+
+    function formatServiceReaction(step) {
+      const hours = step.service_reaction_hours;
+      const hoursText = hours == null ? "Hours not recorded" : `${hours} h`;
+      const note = step.service_reaction_note || "";
+      return `<strong>${escapeHtml(hoursText)}</strong>${note ? `<br>${escapeHtml(note)}` : ""}`;
+    }
+
+    function formatRelevantTeams(step) {
+      const teams = step.relevant_teams && step.relevant_teams.length
+        ? step.relevant_teams
+        : (nodesById[step.node_id]?.notify || []);
+      return teams.length ? escapeHtml(teams.join(", ")) : "none recorded";
+    }
+
+    function formatPriorExpectation(step) {
+      const value = step.prior_expectation || "unknown";
+      const note = step.prior_expectation_note || "";
+      return `<strong>${escapeHtml(value)}</strong>${note ? `<br>${escapeHtml(note)}` : ""}`;
+    }
+
+    function formatPredictionCell(nodeId, alert, rank) {
+      const node = nodesById[nodeId] || {};
+      const potentialLives = alert ? alert.lives : node.lives;
+      const potentialMoney = alert ? alert.money_nis : node.money_nis;
+      const expectedLives = alert ? alert.expected_lives : null;
+      const expectedMoney = alert ? alert.expected_money_nis : null;
+      const status = alert
+        ? `<span class="hit-text">Hit · rank ${rank[nodeId]} · chance ${alert.ripple_chance}</span>`
+        : `<span class="miss-text">Miss</span>`;
+      return `${status}<br>Potential lives: ${potentialLives ?? "—"}<br>Expected lives: ${expectedLives ?? "—"}<br>Potential ILS: ${potentialMoney ?? "—"}<br>Expected ILS: ${expectedMoney ?? "—"}`;
+    }
+
+    const CASE_RECORD_GAPS = {
+      nahariya_2020_01_08: {
+        nahariya_senior_home: "The senior-home building flooded and was evacuated; the case recorded power loss and evacuation, not this facility node.",
+        river_199511: "Inventory twin of the labeled Ga'aton River flood.",
+        river_199515: "Water Authority reported medium, rising flow in Nahal Beit HaEmek.",
+        river_199500: "Water Authority reported low then rising flow in Nahal Kziv.",
+        river_199510: "Water Authority reported low then rising flow in Nahal Shaal.",
+        hydrometric_4106: "Ga'aton gauge beside the labeled river flood.",
+        hydrometric_4110: "Ga'aton gauge beside the labeled river flood.",
+        hydrometric_4115: "Ga'aton gauge beside the labeled river flood.",
+        hydrometric_2165: "Kziv gauge beside the Water Authority flow report.",
+        hydrometric_3110: "Shaal gauge beside the Water Authority flow report."
+      },
+      barzilai_2015_11_09: {
+        ambulance_access_ashkelon: "Overlay service node for Ashkelon ambulance access; MDA was on high alert, and the case file never wrote this node into happened."
+      }
+    };
+
+    function lastEdgeOnPath(path, edges) {
+      if (!path || path.length < 2) return null;
+      const source = path[path.length - 2];
+      const target = path[path.length - 1];
+      const matches = (edges || []).filter(edge => edge.source === source && edge.target === target);
+      return matches.find(edge => edge.relation === "causes") || matches[0] || null;
+    }
+
+    function placeKey(node) {
+      const raw = String(node?.name || "");
+      return raw
+        .split(" (")[0]
+        .replace(/^Nahal\s+/i, "")
+        .replace(/^נחל\s+/, "")
+        .replace(/['׳`]/g, "")
+        .trim()
+        .toLowerCase();
+    }
+
+    function labeledPlaceKeys(caseData, nodesById) {
+      const keys = new Set();
+      (caseData.happened || []).forEach(nodeId => {
+        const node = nodesById[nodeId];
+        const key = placeKey(node);
+        if (key) keys.add(key);
+        if (nodeId === "gaaton_flood" || key.includes("gaaton") || key.includes("געתון") || key.includes("עתון")) {
+          keys.add("gaaton");
+          keys.add("געתון");
+          keys.add("עתון");
+        }
+      });
+      return keys;
+    }
+
+    function sharesLabeledPlace(node, labeledKeys) {
+      const key = placeKey(node);
+      if (!key) return false;
+      if (labeledKeys.has(key)) return true;
+      if ((key.includes("gaaton") || key.includes("געתון") || key.includes("עתון")) && (labeledKeys.has("gaaton") || labeledKeys.has("געתון"))) {
+        return true;
+      }
+      return false;
+    }
+
+    function classifyUnrecordedAlert(alert, caseData, nodesById, edges) {
+      const node = nodesById[alert.node_id] || {};
+      const lastEdge = lastEdgeOnPath(alert.path, edges);
+      const reasons = [];
+      const gapNote = CASE_RECORD_GAPS[caseData.case_id]?.[alert.node_id];
+      if (gapNote) reasons.push("case record gap");
+      const dataType = node.data_type || "";
+      const labeledKeys = labeledPlaceKeys(caseData, nodesById);
+      if ((dataType === "road_section" || dataType === "river_section" || dataType === "rail_section") && sharesLabeledPlace(node, labeledKeys)) {
+        reasons.push("same place, other map segment");
+      }
+      const unnamedAsset = ["school", "road_section", "rail_section", "river_section", "river"].includes(dataType);
+      if (unnamedAsset && !gapNote && !reasons.includes("same place, other map segment")) {
+        reasons.push("city flood, asset not named");
+      }
+      if (lastEdge?.method === "kirpich_tc") reasons.push("rain-to-river heuristic");
+      if (["osm_intersection", "floodplain_distance", "depth_damage"].includes(lastEdge?.method)) {
+        reasons.push("floodplain or frontage heuristic");
+      }
+      if (!reasons.length) reasons.push("predicted outside the case record");
+      return {
+        reasons,
+        note: gapNote || "",
+        method: lastEdge?.method || "unknown",
+        valueBasis: lastEdge?.value_basis || "unknown"
+      };
+    }
+
+    function formatUnrecordedFindings(caseData, extras, classified) {
+      const counts = {};
+      classified.forEach(item => item.reasons.forEach(reason => {
+        counts[reason] = (counts[reason] || 0) + 1;
+      }));
+      const countText = Object.entries(counts).map(([reason, count]) => `${count} ${reason}`).join("; ");
+      const theoryCount = classified.filter(item => item.valueBasis === "theory").length;
+      if (caseData.case_id === "nahariya_2020_01_08") {
+        return `These ${extras.length} predicted nodes are outside the historical scorecard, so they are not scored as false alarms. The case file omitted the senior-home building, the inventory Ga'aton river and gauges, and the Beit HaEmek, Kziv, and Shaal flows named by the Water Authority. Many extras are other OSM segments of labeled streets or Ga'aton channel pieces. Other schools and low-lives road segments sit below the news threshold: papers named the Sprinzak kindergarten and Ussishkin, and said many streets were blocked, without listing every campus or OSM id. ${theoryCount} of ${extras.length} last edges are theory heuristics: kirpich_tc fans rain onto every local river at chance 0.78, and floodplain or frontage formulas spread onto roads and schools. Reason counts: ${countText}.`;
+      }
+      if (caseData.case_id === "barzilai_2015_11_09") {
+        return `These ${extras.length} predicted nodes are outside the historical scorecard, so they are not scored as false alarms. The case file omitted ambulance_access_ashkelon. Predicted extras are mostly wadi sections and HaYotsrim / HaKormim segments reached by rain-to-river and floodplain heuristics. Ynet named Rabin Street and Olei HaGardom; those roads stayed silent, so they are inventory misses rather than unrecorded alerts. Times of Israel reported hundreds of power outages, and the graph never predicted Ashkelon power nodes. ${theoryCount} of ${extras.length} last edges are theory heuristics. Reason counts: ${countText}.`;
+      }
+      return `These ${extras.length} predicted nodes are outside the historical scorecard, so they are not scored as false alarms. ${theoryCount} of ${extras.length} last edges are theory heuristics. Reason counts: ${countText}.`;
+    }
+
+    function ensureMap() {
+      if (map) return;
+      map = L.map("map");
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+      markerLayer = L.layerGroup().addTo(map);
+    }
+
+    function plot(nodeId, color, label) {
+      const node = nodesById[nodeId];
+      if (!node || !node.location) return null;
+      const marker = L.circleMarker([node.location.lat, node.location.lon], {
+        radius: 7,
+        color: "#fff",
+        weight: 1,
+        fillColor: color,
+        fillOpacity: 0.9
+      }).bindTooltip(`${label}: ${node.name || nodeId}`);
+      markerLayer.addLayer(marker);
+      return marker.getLatLng();
+    }
+
+    async function loadCases() {
+      const [casesResponse, graphResponse] = await Promise.all([
+        fetch("/api/cases"),
+        fetch("/api/graph")
+      ]);
+      const cases = await casesResponse.json();
+      const graph = await graphResponse.json();
+      nodesById = Object.fromEntries(graph.nodes.map(node => [node.node_id, node]));
+      graphEdges = graph.edges || [];
+      const select = document.getElementById("case-id");
+      select.innerHTML = cases.map(item =>
+        `<option value="${escapeHtml(item.case_id)}" ${item.replayable ? "" : "disabled"}>${escapeHtml(item.title)}${item.replayable ? "" : " (not on this graph)"}</option>`
+      ).join("");
+      const replayable = cases.find(item => item.replayable);
+      if (replayable) select.value = replayable.case_id;
+    }
+
+    async function compare() {
+      const caseId = document.getElementById("case-id").value;
+      const fade = Number(document.getElementById("fade").value || 0.15);
+      document.getElementById("status").textContent = "Scoring…";
+      const [caseResponse, replayResponse] = await Promise.all([
+        fetch(`/api/case?case_id=${encodeURIComponent(caseId)}`),
+        fetch("/api/replay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ case_id: caseId, fade_threshold: fade, seed_first_drop_only: true })
+        })
+      ]);
+      const caseData = await caseResponse.json();
+      const replay = await replayResponse.json();
+      if (caseData.error || replay.error) {
+        document.getElementById("status").textContent = caseData.error || replay.error;
+        return;
+      }
+      render(caseData, replay);
+      document.getElementById("status").textContent = "";
+    }
+
+    function render(caseData, replay) {
+      const alerts = replay.steps[0].alerts;
+      const byId = Object.fromEntries(alerts.map(alert => [alert.node_id, alert]));
+      const rank = Object.fromEntries(alerts.map((alert, index) => [alert.node_id, index + 1]));
+      const seed = caseData.first_drop.node_id;
+      const happened = caseData.happened.filter(nodeId => nodeId !== seed);
+      const hits = new Set(replay.hit_node_ids);
+      const misses = new Set(replay.missed_node_ids);
+      const calm = new Set(replay.calm_node_ids);
+      const falseAlarms = new Set(replay.false_alarm_node_ids);
+      const labeled = new Set([...caseData.happened, ...caseData.did_not_happen.map(item => item.node_id)]);
+      const extras = alerts.filter(alert => !labeled.has(alert.node_id));
+      const hitRanks = replay.hit_node_ids.map(nodeId => rank[nodeId]).filter(Boolean).sort((a, b) => a - b);
+      const medianRank = hitRanks.length ? hitRanks[Math.floor(hitRanks.length / 2)] : "none";
+      const top25Hits = hitRanks.filter(value => value <= 25).length;
+      const lateHits = hitRanks.filter(value => value > 25).length;
+      const recall = happened.length ? replay.hit_node_ids.length / happened.length : 0;
+
+      document.getElementById("case-summary").innerHTML = `
+        <p><strong>${escapeHtml(caseData.title)}</strong> · ${escapeHtml(caseData.place || "")} · ${escapeHtml(formatCaseDateRange(caseData))}</p>
+        <p>${escapeHtml(caseData.summary || "")}</p>
+        <p class="muted">First drop: ${escapeHtml(seed)} · ${escapeHtml(caseData.first_drop.description || "")}</p>
+        <p class="muted">${escapeHtml(caseData.notes || "")}</p>
+      `;
+      document.getElementById("scores").innerHTML = `
+        <div class="card hit"><span class="muted">Documented recall</span><strong>${Math.round(recall * 100)}%</strong>${replay.hit_node_ids.length} of ${happened.length} impacts</div>
+        <div class="card hit"><span class="muted">Hits</span><strong>${replay.hit_node_ids.length}</strong>predicted and happened</div>
+        <div class="card miss"><span class="muted">Misses</span><strong>${replay.missed_node_ids.length}</strong>happened, not predicted</div>
+        <div class="card calm"><span class="muted">Calm held</span><strong>${replay.calm_node_ids.length}</strong>of ${caseData.did_not_happen.length} silent nodes</div>
+        <div class="card miss"><span class="muted">False alarms</span><strong>${replay.false_alarm_node_ids.length}</strong>predicted a calm node</div>
+        <div class="card extra"><span class="muted">Predicted, not recorded</span><strong>${extras.length}</strong>of ${alerts.length} alerts</div>
+        <div class="card"><span class="muted">Hit rank</span><strong>${medianRank}</strong>median rank of hits</div>
+        <div class="card"><span class="muted">Top 25</span><strong>${top25Hits}</strong>hits in the first 25 alerts</div>
+      `;
+      document.getElementById("verdict").innerHTML = `
+        <p>The model recovered ${replay.hit_node_ids.length} of ${happened.length} documented impacts and kept ${replay.calm_node_ids.length} of ${caseData.did_not_happen.length} calm nodes silent. It missed ${replay.missed_node_ids.map(escapeHtml).join(", ") || "none"}.</p>
+        <p>The weak point is ranking and breadth: ${extras.length} of ${alerts.length} alerts are outside the historical scorecard, and ${lateHits} documented hits rank below 25. A short notify list would still bury some real impacts.</p>
+      `;
+
+      document.getElementById("timeline").innerHTML = sortRippleStepsByTime(caseData.ripple_steps).map(step => {
+        const alert = byId[step.node_id];
+        const result = hits.has(step.node_id) ? "hit" : misses.has(step.node_id) ? "miss" : "unscored";
+        return `<tr class="${result === "unscored" ? "" : result}">
+          <td>${escapeHtml(formatIsraeliDateTime(step.time))}</td>
+          <td><strong>${escapeHtml(nodeName(step.node_id))}</strong><br><span class="muted">${escapeHtml(step.node_id)}</span><br>${escapeHtml(step.description)}</td>
+          <td>${formatServiceReaction(step)}</td>
+          <td>${formatRelevantTeams(step)}</td>
+          <td>${formatPriorExpectation(step)}</td>
+          <td>${formatPredictionCell(step.node_id, alert, rank)}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("impacts").innerHTML = happened.map(nodeId => {
+        const alert = byId[nodeId];
+        const result = hits.has(nodeId) ? "hit" : "miss";
+        return `<tr class="${result}">
+          <td>${result}</td>
+          <td>${escapeHtml(nodeName(nodeId))}<br><span class="muted">${escapeHtml(nodeId)}</span></td>
+          <td>${alert ? rank[nodeId] : "—"}</td>
+          <td>${alert ? alert.ripple_chance : "—"}</td>
+          <td>${alert ? escapeHtml(alert.path.join(" → ")) : "not reached"}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("calm").innerHTML = caseData.did_not_happen.map(item => {
+        const predicted = Boolean(byId[item.node_id]);
+        const result = falseAlarms.has(item.node_id) ? "false alarm" : "calm held";
+        return `<tr class="${predicted ? "miss" : "calm"}">
+          <td>${result}</td>
+          <td>${escapeHtml(nodeName(item.node_id))}<br><span class="muted">${escapeHtml(item.node_id)}</span></td>
+          <td>${escapeHtml(item.reason)}</td>
+        </tr>`;
+      }).join("");
+
+      const classified = extras.map(alert => classifyUnrecordedAlert(alert, caseData, nodesById, graphEdges));
+      document.getElementById("unrecorded-findings").textContent = formatUnrecordedFindings(caseData, extras, classified);
+      document.getElementById("extras").innerHTML = extras.map((alert, index) => {
+        const item = classified[index];
+        const reasonText = item.reasons.join("; ") + (item.note ? ` — ${item.note}` : "");
+        return `<tr class="extra">
+          <td>${rank[alert.node_id]}</td>
+          <td>${alert.expected_lives}</td>
+          <td>${alert.ripple_chance}</td>
+          <td>${escapeHtml(alert.node_id)}</td>
+          <td>${escapeHtml(nodeName(alert.node_id))}</td>
+          <td>${escapeHtml(reasonText)}</td>
+          <td>${escapeHtml(item.method)}</td>
+          <td>${escapeHtml(item.valueBasis)}</td>
+          <td>${escapeHtml(alert.path.join(" → "))}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("sources").innerHTML = (caseData.sources || []).map(source =>
+        `<li>${source.url ? `<a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a>` : escapeHtml(source.title)}</li>`
+      ).join("");
+
+      ensureMap();
+      markerLayer.clearLayers();
+      const points = [];
+      extras.forEach(alert => {
+        const latlng = plot(alert.node_id, "#8a6a1c", "predicted, not recorded");
+        if (latlng) points.push(latlng);
+      });
+      replay.hit_node_ids.forEach(nodeId => {
+        const latlng = plot(nodeId, "#2f6f4e", "hit");
+        if (latlng) points.push(latlng);
+      });
+      replay.missed_node_ids.forEach(nodeId => {
+        const latlng = plot(nodeId, "#8a1c1c", "miss");
+        if (latlng) points.push(latlng);
+      });
+      replay.calm_node_ids.forEach(nodeId => {
+        const latlng = plot(nodeId, "#1c4f8a", "calm");
+        if (latlng) points.push(latlng);
+      });
+      if (points.length) map.fitBounds(L.latLngBounds(points).pad(0.12));
+      setTimeout(() => map.invalidateSize(), 0);
+    }
+
+    document.getElementById("run").onclick = compare;
+    loadCases().then(compare);
+  </script>
+</body>
+</html>

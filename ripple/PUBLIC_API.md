@@ -104,9 +104,12 @@ python ripple/server.py
 - `GET /` demo replay page
 - `GET /graph` graph viewer
 - `GET /catalog` data coverage tables
+- `GET /compare` historical case versus prediction
 - `GET /api/nodes`
 - `GET /api/graph`
 - `GET /api/coverage` node-type and edge-method coverage matrix
+- `GET /api/cases` historical case list, with `replayable` for the loaded graph
+- `GET /api/case?case_id=` one historical case record
 - `POST /api/drop` body: `{node_id, timestamp or time, source, severity?, fade_threshold?}`
 - `POST /api/calm` body: `{node_id, timestamp}`
 - `POST /api/replay` body: `{case_id, fade_threshold?, seed_first_drop_only?}`
@@ -122,6 +125,8 @@ Inbound microservice drop shape: `{source, time, node_id or geo, type, severity,
 ## Data files
 
 - Graph: `ripple/data/graph/nahariya_2020.json`
+- Combined demo graph: `ripple/data/graph/nahariya_ashkelon.json` (Nahariya plus Ashkelon / Barzilai 2015)
+- Ashkelon graph: `ripple/data/graph/ashkelon_2015.json`
 - Cases: `ripple/data/examples/`
 - Sources, inventory sources, and notify map: `ripple/data/sources.json`
 - Data types: `ripple/data/catalog/data_types.json`

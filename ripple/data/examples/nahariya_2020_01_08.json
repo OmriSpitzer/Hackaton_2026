@@ -18,77 +18,122 @@
       "node_id": "gaaton_flood",
       "from_node_id": "extreme_rain_western_galilee",
       "relation": "causes",
-      "description": "Ga'aton River overflowed through Nahariya; the narrowed concrete channel could not hold the flow."
+      "description": "Ga'aton River overflowed through Nahariya; the narrowed concrete channel could not hold the flow.",
+      "service_reaction_note": "Fire and Rescue later reported Lehava divers deployed from the morning. The State Comptroller found that the Nahariya operating center was not prepared and that municipal hotline 106 did not operate for several hours. Sources do not record an hour-by-hour arrival time for the first crews.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "The drainage authority had asked Nahariya to remove pedestrian barriers over the Ga'aton, and the city had a history of Ga'aton floods. The municipality had no drainage master plan, no comprehensive flood procedure, and an unprepared operating center, so the municipal team was not ready for this hit.",
+      "relevant_teams": ["drainage_authority", "municipality", "police", "fire_rescue"]
     },
     {
       "time": "2020-01-08T11:30:00+02:00",
       "node_id": "road_26755670",
       "from_node_id": "gaaton_flood",
       "relation": "causes",
-      "description": "Ga'aton Boulevard and downtown streets became impassable."
+      "description": "Ga'aton Boulevard and downtown streets became impassable.",
+      "service_reaction_note": "The municipality said crews were working with security and rescue forces on blocked streets. Sources do not record how long it took those teams to reach Ga'aton Boulevard.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "The State Comptroller found Nahariya drainage was not maintained to the updated rainfall scenarios, and the municipal flood defense plan was unfinished.",
+      "relevant_teams": ["police", "MDA", "municipality"]
     },
     {
       "time": "2020-01-08T12:00:00+02:00",
       "node_id": "nahariya_north_south_split",
       "from_node_id": "road_116805919",
       "relation": "causes",
-      "description": "The city was closed from north to south of the Ga'aton; only rescue teams could cross."
+      "description": "The city was closed from north to south of the Ga'aton; only rescue teams could cross.",
+      "service_reaction_note": "The mayor said police were in charge and rescue teams were the only crossing. IDF Galilee Division trucks later evacuated 172 residents from a compound near the Ga'aton. Sources do not record the hour those teams first closed the crossing.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "The municipality had not exercised its emergency array for floods, and the operating center moved to the police building during the event.",
+      "relevant_teams": ["municipality", "police", "MDA"]
     },
     {
       "time": "2020-01-08T12:30:00+02:00",
       "node_id": "nahariya_rail",
       "from_node_id": "gaaton_flood",
       "relation": "causes",
-      "description": "Israel Railways stopped Haifa-Akko-Nahariya service because of flooded tracks."
+      "description": "Israel Railways stopped Haifa-Akko-Nahariya service because of flooded tracks.",
+      "service_reaction_note": "Israel Railways said crews were on site draining tracks and working to restore service. Sources do not record how long after the flooding those crews arrived.",
+      "prior_expectation": "unknown",
+      "prior_expectation_note": "National storm warnings were in force, but the cited reports do not say Israel Railways expected the Nahariya station tracks to flood.",
+      "relevant_teams": ["Israel_Railways", "police"]
     },
     {
       "time": "2020-01-08T12:30:00+02:00",
       "node_id": "nahariya_kindergarten",
       "from_node_id": "nahariya_urban_flood",
       "relation": "causes",
-      "description": "A kindergarten in Sprinzak flooded; 15 children were rescued."
+      "description": "A kindergarten in Sprinzak flooded; 15 children were rescued.",
+      "service_reaction_note": "Firefighters rescued 15 children and staff from the flooded Sprinzak kindergarten. Sources do not record how long after the flooding the rescue teams arrived.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "The municipality had not mapped drainage or prepared a flood master plan. Later municipal notes listed education sites as standing flood points, but that mapping came after this event.",
+      "relevant_teams": ["municipality", "fire_rescue"]
     },
     {
       "time": "2020-01-08T13:00:00+02:00",
       "node_id": "nahariya_elementary_school",
       "from_node_id": "road_26755876",
       "relation": "causes",
-      "description": "About 100 elementary students at Ussishkin were trapped for hours because parents could not reach the school."
-    },
-    {
-      "time": "2020-01-08T14:00:00+02:00",
-      "node_id": "ambulance_access_nahariya",
-      "from_node_id": "road_26755670",
-      "relation": "causes",
-      "description": "Ambulance and rescue access depended on military trucks and local tractors."
-    },
-    {
-      "time": "2020-01-09T10:00:00+02:00",
-      "node_id": "power_senior_home",
-      "from_node_id": "nahariya_urban_flood",
-      "relation": "causes",
-      "description": "A senior residence lost power and flooded."
-    },
-    {
-      "time": "2020-01-09T11:00:00+02:00",
-      "node_id": "senior_home_evacuation",
-      "from_node_id": "power_senior_home",
-      "relation": "causes",
-      "description": "More than 50 dependent elderly residents were evacuated by ambulance teams."
-    },
-    {
-      "time": "2020-01-08T15:00:00+02:00",
-      "node_id": "delayed_care_nahariya",
-      "from_node_id": "ambulance_access_nahariya",
-      "relation": "causes",
-      "description": "Rescue of people trapped in floodwater was delayed by impassable streets; one rescuer drowned."
+      "description": "About 100 elementary students at Ussishkin were trapped for hours because parents could not reach the school.",
+      "service_reaction_note": "Firefighters worked to evacuate students trapped at Ussishkin. A later municipal follow-up recorded 117 students rescued. Sources say the children were trapped for hours, and do not record the arrival delay of the rescue teams.",
+      "prior_expectation": "unknown",
+      "prior_expectation_note": "The cited reports do not say the municipality or fire service expected Ussishkin to be cut off.",
+      "relevant_teams": ["municipality", "fire_rescue"]
     },
     {
       "time": "2020-01-08T13:00:00+02:00",
       "node_id": "galilee_medical_center_access",
       "from_node_id": "road_35549655",
       "relation": "causes",
-      "description": "Hospital access risk rose because the city was cut off, even though the campus sits outside the Ga'aton channel."
+      "description": "Hospital access risk rose because the city was cut off, even though the campus sits outside the Ga'aton channel.",
+      "service_reaction_note": "Walla reported Road 89 near the hospital among the blocked routes. Sources do not record a hospital or MDA arrival time for that closure.",
+      "prior_expectation": "unknown",
+      "prior_expectation_note": "The cited reports do not say the hospital or Health Ministry expected access roads to be cut.",
+      "relevant_teams": ["Health_Ministry", "hospital", "MDA"]
+    },
+    {
+      "time": "2020-01-08T14:00:00+02:00",
+      "node_id": "ambulance_access_nahariya",
+      "from_node_id": "road_26755670",
+      "relation": "causes",
+      "description": "Ambulance and rescue access depended on military trucks and local tractors.",
+      "service_reaction_note": "MDA used a jeep-ambulance to reach the flood edge and joined fire boats and divers. IDF trucks later moved residents. Sources do not record how long it took MDA to reach the flooded streets.",
+      "prior_expectation": "yes",
+      "prior_expectation_note": "After earlier storm deaths that week, police, fire, and MDA had reinforced rescue units for the expected heavy rain. That was a national storm posture, not a Nahariya street-level forecast.",
+      "relevant_teams": ["MDA"]
+    },
+    {
+      "time": "2020-01-08T15:00:00+02:00",
+      "node_id": "delayed_care_nahariya",
+      "from_node_id": "ambulance_access_nahariya",
+      "relation": "causes",
+      "description": "Rescue of people trapped in floodwater was delayed by impassable streets; one rescuer drowned.",
+      "service_reaction_hours": 2,
+      "service_reaction_note": "Firefighters and rescue workers spent about two hours searching for the missing man before his body was found near the marina. MDA then treated him on the beach.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "The municipal hotline was down for several hours and the operating center was unprepared, so delayed rescue in the flooded streets was not a prepared municipal scenario.",
+      "relevant_teams": ["MDA", "fire_rescue"]
+    },
+    {
+      "time": "2020-01-09T10:00:00+02:00",
+      "node_id": "power_senior_home",
+      "from_node_id": "nahariya_urban_flood",
+      "relation": "causes",
+      "description": "A senior residence lost power and flooded.",
+      "service_reaction_note": "The cited senior-home report records flooding and loss of power on 9 January. Sources do not record how long IEC or the municipality took to react.",
+      "prior_expectation": "unknown",
+      "prior_expectation_note": "The cited reports do not say IEC or the municipality expected this senior home to lose power.",
+      "relevant_teams": ["IEC", "MDA", "Health_Ministry", "municipality"]
+    },
+    {
+      "time": "2020-01-09T11:00:00+02:00",
+      "node_id": "senior_home_evacuation",
+      "from_node_id": "power_senior_home",
+      "relation": "causes",
+      "description": "More than 50 dependent elderly residents were evacuated by ambulance teams.",
+      "service_reaction_note": "Ambulance teams evacuated more than 50 dependent residents. Sources do not record the hours from the first call to the end of the evacuation.",
+      "prior_expectation": "unknown",
+      "prior_expectation_note": "The cited reports do not say MDA or the municipality expected this senior-home evacuation.",
+      "relevant_teams": ["municipality", "police", "MDA"]
     }
   ],
   "happened": [
@@ -137,6 +182,14 @@
     {
       "title": "Evacuation of elderly residents in Nahariya due to flooding and loss of power",
       "url": "https://matzav.com/evacuation-of-elderly-residents-in-nahariya-due-to-flooding-and-loss-of-power/"
+    },
+    {
+      "title": "Northern floods: man drowned in Nahariya, residents asked to stay home",
+      "url": "https://www.walla.co.il/news/israel/3333757"
+    },
+    {
+      "title": "Man killed trying to save family from flood near Nahariya",
+      "url": "https://www.israelhayom.com/2020/01/08/man-killed-trying-to-save-family-from-flood-near-nahariya/"
     }
   ],
   "notes": "Replay seeds only the first drop. Hospital building flood and hospital power loss are the calm nodes."

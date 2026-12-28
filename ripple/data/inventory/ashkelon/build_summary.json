@@ -1,0 +1,23 @@
+{
+  "nodes": 2747,
+  "edges": 14967,
+  "by_type": {
+    "hospital": 2,
+    "locality": 1,
+    "river": 3,
+    "school": 436,
+    "senior_home": 5,
+    "rail_station": 1,
+    "road_section": 2154,
+    "rail_section": 46,
+    "river_section": 16,
+    "power_tower": 55,
+    "substation": 3,
+    "power_line_section": 18,
+    "rain_station": 1,
+    "driver": 1,
+    "hazard": 2,
+    "service": 2,
+    "outcome": 1
+  }
+}

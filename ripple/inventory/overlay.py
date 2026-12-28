@@ -358,3 +358,204 @@ def enrich_event_overlay(context: AreaContext, drafts: list[NodeDraft]) -> list[
             draft.address = locality_address
         draft.source_ids = tuple(dict.fromkeys(draft.source_ids + ("historical_cases",)))
     return drafts
+
+
+def apply_ashkelon_aliases(context: AreaContext, drafts: list[NodeDraft]) -> list[NodeDraft]:
+    hospital = _find(
+        drafts,
+        lambda item: item.data_type == "hospital"
+        and (
+            "barzilai" in item.name.lower()
+            or "barzilay" in item.name.lower()
+            or "ברזילי" in item.name
+        ),
+    ) or _find(drafts, lambda item: item.data_type == "hospital")
+    if hospital is None:
+        drafts.append(
+            NodeDraft(
+                node_id="barzilai_hospital",
+                node_type="asset",
+                name="Barzilai Medical Center",
+                data_type="hospital",
+                source_ids=("osm_hot", "historical_cases"),
+                lat=31.6619,
+                lon=34.5597,
+                address="Ha-Histadrut 2, Ashkelon",
+                cbs_locality_code=context.cbs_locality_code,
+                lives=400,
+                money_nis=800000000,
+                geo_scope=context.scope,
+                notify=("Health_Ministry", "MDA"),
+                value_basis="documented",
+                evidence_ids=("barzilai_2015_11_09",),
+            )
+        )
+        hospital = drafts[-1]
+    else:
+        _rename(hospital, "barzilai_hospital", "Barzilai Medical Center")
+        if not hospital.address or hospital.address.strip() in {context.name, "Ashkelon", "אשקלון"}:
+            hospital.address = "Ha-Histadrut 2, Ashkelon"
+        hospital.source_ids = tuple(dict.fromkeys(hospital.source_ids + ("osm_hot",)))
+        hospital.evidence_ids = tuple(dict.fromkeys(hospital.evidence_ids + ("barzilai_2015_11_09",)))
+        hospital.value_basis = "documented"
+        if hospital.lat is None:
+            hospital.lat, hospital.lon = 31.6619, 34.5597
+    drafts[:] = [hospital] + [item for item in drafts if item is not hospital]
+
+    rain = _find(drafts, lambda item: item.data_type == "rain_station")
+    if rain is None:
+        drafts.append(
+            NodeDraft(
+                node_id="rain_station_ashkelon",
+                node_type="asset",
+                name="Ashkelon rain station",
+                data_type="rain_station",
+                source_ids=("ims_stations",),
+                lat=31.6685,
+                lon=34.5742,
+                cbs_locality_code=context.cbs_locality_code,
+                geo_scope=context.scope,
+            )
+        )
+    return drafts
+
+
+def ashkelon_event_overlay(context: AreaContext, drafts: list[NodeDraft]) -> list[NodeDraft]:
+    rain_station = _find(drafts, lambda item: item.data_type == "rain_station")
+    lat = rain_station.lat if rain_station and rain_station.lat else 31.6685
+    lon = rain_station.lon if rain_station and rain_station.lon else 34.5742
+    hospital = _find(drafts, lambda item: item.node_id == "barzilai_hospital")
+    hlat = hospital.lat if hospital and hospital.lat else 31.6619
+    hlon = hospital.lon if hospital and hospital.lon else 34.5597
+    haddr = hospital.address if hospital and hospital.address else "Ha-Histadrut 2, Ashkelon"
+    locality = _find(drafts, lambda item: item.data_type == "locality")
+    clat = locality.lat if locality and locality.lat else 31.6688
+    clon = locality.lon if locality and locality.lon else 34.5743
+
+    overlay = [
+        NodeDraft(
+            node_id="ashkelon_november_storm",
+            node_type="driver",
+            name="Ashkelon November storm",
+            data_type="driver",
+            source_ids=("ims", "ims_stations", "historical_cases"),
+            lat=lat,
+            lon=lon,
+            geometry="polygon",
+            cbs_locality_code=context.cbs_locality_code,
+            geo_scope=context.scope,
+        ),
+        NodeDraft(
+            node_id="ashkelon_cloudburst_2015",
+            node_type="hazard",
+            name="Ashkelon cloudburst rain",
+            data_type="hazard",
+            source_ids=("ims", "ims_stations", "historical_cases"),
+            lat=lat,
+            lon=lon,
+            geometry="polygon",
+            cbs_locality_code=context.cbs_locality_code,
+            lives=2,
+            money_nis=4000000,
+            geo_scope=context.scope,
+            notify=("IMS", "drainage_authority", "municipality"),
+            evidence_ids=("barzilai_2015_11_09",),
+        ),
+        NodeDraft(
+            node_id="ashkelon_street_flood",
+            node_type="hazard",
+            name="Ashkelon street flood",
+            data_type="hazard",
+            source_ids=("cbs_localities", "historical_cases"),
+            lat=clat,
+            lon=clon,
+            geometry="polygon",
+            address="Ashkelon",
+            cbs_locality_code=context.cbs_locality_code,
+            lives=20,
+            money_nis=40000000,
+            geo_scope=context.scope,
+            notify=("municipality", "fire_rescue", "police"),
+            evidence_ids=("barzilai_2015_11_09",),
+        ),
+        NodeDraft(
+            node_id="barzilai_building_flood",
+            node_type="asset",
+            name="Barzilai Medical Center building flood",
+            data_type="hospital",
+            source_ids=("historical_cases",),
+            lat=hlat,
+            lon=hlon,
+            address=haddr,
+            lives=400,
+            money_nis=800000000,
+            geo_scope=context.scope,
+            evidence_ids=("barzilai_2015_11_09",),
+        ),
+        NodeDraft(
+            node_id="barzilai_staff_access_loss",
+            node_type="service",
+            name="Barzilai staff access",
+            data_type="service",
+            source_ids=("historical_cases",),
+            lat=hlat,
+            lon=hlon,
+            lives=80,
+            money_nis=5000000,
+            geo_scope=context.scope,
+            notify=("Health_Ministry", "hospital", "MDA"),
+            evidence_ids=("barzilai_2015_11_09",),
+        ),
+        NodeDraft(
+            node_id="ambulance_access_ashkelon",
+            node_type="service",
+            name="Ambulance access in Ashkelon",
+            data_type="service",
+            source_ids=("historical_cases", "mda_news"),
+            lat=clat,
+            lon=clon,
+            lives=25,
+            money_nis=2000000,
+            geo_scope=context.scope,
+            notify=("MDA",),
+        ),
+        NodeDraft(
+            node_id="barzilai_mass_casualty",
+            node_type="outcome",
+            name="Barzilai mass casualty",
+            data_type="outcome",
+            source_ids=("historical_cases",),
+            lat=hlat,
+            lon=hlon,
+            lives=40,
+            money_nis=10000000,
+            geo_scope=context.scope,
+            evidence_ids=("barzilai_2015_11_09",),
+        ),
+    ]
+    return drafts + overlay
+
+
+def enrich_ashkelon_overlay(context: AreaContext, drafts: list[NodeDraft]) -> list[NodeDraft]:
+    hospital = _find(drafts, lambda item: item.node_id == "barzilai_hospital")
+    locality = _find(drafts, lambda item: item.data_type == "locality")
+    hospital_address = (hospital.address if hospital and hospital.address else None) or f"Barzilai Medical Center, {context.name}"
+    locality_address = (locality.address if locality and locality.address else None) or context.name
+    overlay_types = {"hazard", "service", "outcome"}
+    for draft in drafts:
+        if draft.data_type not in overlay_types and draft.node_id != "barzilai_building_flood":
+            continue
+        if draft.evidence_ids:
+            draft.value_basis = "documented"
+        if draft.address:
+            continue
+        if draft.node_id in {
+            "barzilai_building_flood",
+            "barzilai_staff_access_loss",
+            "barzilai_mass_casualty",
+        }:
+            draft.address = hospital_address
+        elif draft.data_type in {"hazard", "service", "outcome"}:
+            draft.address = locality_address
+        draft.source_ids = tuple(dict.fromkeys(draft.source_ids + ("historical_cases",)))
+    return drafts

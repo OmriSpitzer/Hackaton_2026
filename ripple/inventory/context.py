@@ -40,3 +40,12 @@ NAHARIYA = AreaContext(
     cache_dir=PACKAGE_ROOT / "data" / "inventory" / "nahariya",
     geo_scope="nahariya",
 )
+
+ASHKELON = AreaContext(
+    name="Ashkelon",
+    cbs_locality_code=7100,
+    osm_relation_id=1376782,
+    bbox=(31.628, 34.520, 31.698, 34.620),
+    cache_dir=PACKAGE_ROOT / "data" / "inventory" / "ashkelon",
+    geo_scope="ashkelon",
+)

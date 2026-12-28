@@ -3,36 +3,57 @@
 <head>
   <meta charset="utf-8">
   <title>Adva · graph viewer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
   <style>
     :root { font-family: Georgia, serif; color: #1b2430; background: #f4efe6; }
-    body { margin: 0; }
-    header { padding: 16px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    header { padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     h1 { margin: 0; font-size: 22px; }
+    h2 { margin: 0 0 8px; font-size: 18px; }
+    h3 { margin: 16px 0 8px; font-size: 15px; }
     a, button, select, input { font: inherit; }
     button, a.button { background: #1f4e79; color: white; border: 0; padding: 8px 12px; cursor: pointer; text-decoration: none; }
-    #layout { display: grid; grid-template-columns: 1fr 340px; min-height: calc(100vh - 70px); }
-    #canvas-wrap { overflow: auto; background: #d9e4ef; border-top: 1px solid #ddd; }
-    canvas { display: block; width: 100%; height: calc(100vh - 90px); }
-    aside { border-left: 1px solid #ddd; border-top: 1px solid #ddd; padding: 16px; background: white; overflow: auto; }
+    button.secondary { background: #5b6570; }
+    input, select { padding: 6px 8px; border: 1px solid #c8c0b4; background: white; }
+    #filters { padding: 0 16px 10px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-bottom: 1px solid #ddd; }
+    #filters label { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+    #layout { display: grid; grid-template-columns: 1fr 360px; flex: 1; min-height: 0; }
+    #map { height: 100%; background: #d9e4ef; }
+    aside { border-left: 1px solid #ddd; padding: 16px; background: white; overflow: auto; }
     .muted { color: #5b6570; }
+    #drop-status { white-space: nowrap; }
     .legend span { display: inline-block; margin-right: 10px; }
     .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; }
     .pick { display: block; width: 100%; text-align: left; background: #f4efe6; color: #1b2430; margin: 4px 0; }
     .pick.hit-node { outline: 2px solid #8a1c1c; }
+    .pick.selected { outline: 2px solid #1f4e79; }
+    .node-dot { display: block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(27,36,48,0.35); }
+    .node-dot.alert { box-shadow: 0 0 0 2px #8a1c1c; }
+    .node-dot.selected { box-shadow: 0 0 0 2px #1b2430; }
+    .node-dot.neighbor { box-shadow: 0 0 0 2px #1f4e79; }
+    .leaflet-div-icon { background: transparent; border: 0; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+    .count { font-weight: bold; }
   </style>
 </head>
 <body>
   <header>
     <h1>Adva graph</h1>
     <a class="button" href="/">Replay</a>
+    <a class="button" href="/compare">Compare</a>
     <a class="button" href="/catalog">Data coverage</a>
     <label>Drop
-      <select id="drop-node"></select>
+      <input id="drop-node" list="node-ids" value="extreme_rain_western_galilee" size="28">
     </label>
+    <datalist id="node-ids"></datalist>
     <button id="run-drop">Spread drop</button>
     <button id="clear-drop">Clear highlight</button>
     <span id="drop-status" class="muted"></span>
     <label>Find <input id="filter" placeholder="node id or name"></label>
+    <button id="find-go">Go</button>
     <div class="legend muted">
       <span><i class="swatch" style="background:#6b4c9a"></i>driver</span>
       <span><i class="swatch" style="background:#1c4f8a"></i>hazard</span>
@@ -42,17 +63,39 @@
       <span><i class="swatch" style="background:#8a6a1c"></i>barrier</span>
     </div>
   </header>
+  <div id="filters">
+    <span class="count" id="visible-count">Loading graph…</span>
+    <span class="muted">Area</span>
+    <div class="filter-group" id="scope-filters"></div>
+    <span class="muted">Data type</span>
+    <div class="filter-group" id="data-type-filters"></div>
+    <span class="muted">Node type</span>
+    <div class="filter-group" id="node-type-filters"></div>
+    <span class="muted">Edges</span>
+    <div class="filter-group" id="relation-filters"></div>
+    <button id="roads-off" class="secondary" type="button">Hide roads</button>
+    <button id="filters-reset" class="secondary" type="button">Reset filters</button>
+  </div>
   <div id="layout">
-    <div id="canvas-wrap"><canvas id="canvas"></canvas></div>
+    <div id="map"></div>
     <aside>
       <h2 id="detail-title">Select a node or edge</h2>
-      <div id="detail" class="muted">Click a node to see data type, coordinates, address, lives, money, notify list, and sources. Click near an edge is not required; use the lists. Cascade nodes are outlined after a drop.</div>
+      <div id="detail" class="muted">Click a node to see data type, coordinates, address, lives, money, notify list, and sources. Search or filter to cut the 1000-node inventory down to a neighborhood. Cascade nodes are outlined after a drop.</div>
+      <p>
+        <button id="expand-neighborhood" type="button">Expand neighborhood</button>
+        <button id="clear-selection" class="secondary" type="button">Clear selection</button>
+      </p>
+      <p id="neighborhood-status" class="muted">No node selected.</p>
+      <h3>Neighbors</h3>
+      <div id="neighbor-list"></div>
       <h3>Nodes</h3>
       <div id="node-list"></div>
       <h3>Edges</h3>
       <div id="edge-list"></div>
     </aside>
   </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     const COLORS = {
       driver: "#6b4c9a",
@@ -62,205 +105,403 @@
       outcome: "#8a1c1c",
       barrier: "#8a6a1c"
     };
+    const DEFAULT_RELATIONS = { causes: true, correlates: true, located_in: false };
     let graph = { nodes: [], edges: [] };
+    let nodesById = {};
+    let outgoing = {};
+    let incoming = {};
     let alertsById = {};
-    let projected = {};
+    let selectedNodeId = null;
+    let neighborhoodHops = 1;
+    let visibleDataTypes = {};
+    let visibleNodeTypes = {};
+    let visibleScopes = {};
+    let visibleRelations = { ...DEFAULT_RELATIONS };
+    let map;
+    let clusterGroup;
+    let edgeLayer;
+    let markersById = {};
 
-    function bounds(nodes) {
-      const lats = nodes.map(node => node.location.lat);
-      const lons = nodes.map(node => node.location.lon);
-      return {
-        minLat: Math.min(...lats),
-        maxLat: Math.max(...lats),
-        minLon: Math.min(...lons),
-        maxLon: Math.max(...lons)
-      };
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
     }
 
-    function project() {
-      const canvas = document.getElementById("canvas");
-      const width = canvas.clientWidth || 900;
-      const height = canvas.clientHeight || 700;
-      canvas.width = width;
-      canvas.height = height;
-      const box = bounds(graph.nodes);
-      const pad = 24;
-      projected = {};
-      graph.nodes.forEach(node => {
-        const x = pad + (node.location.lon - box.minLon) / Math.max(0.0001, box.maxLon - box.minLon) * (width - pad * 2);
-        const y = pad + (box.maxLat - node.location.lat) / Math.max(0.0001, box.maxLat - box.minLat) * (height - pad * 2);
-        projected[node.node_id] = { x, y };
-      });
+    function nodeMatchesSearch(node, needle) {
+      if (!needle) return true;
+      return node.node_id.toLowerCase().includes(needle) || (node.name || "").toLowerCase().includes(needle);
     }
 
-    function draw() {
-      project();
-      const canvas = document.getElementById("canvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#eef4ea";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      if (Object.keys(alertsById).length) {
-        graph.edges.forEach(edge => {
-          if (!alertsById[edge.target]) return;
-          const from = projected[edge.source];
-          const to = projected[edge.target];
-          if (!from || !to) return;
-          ctx.beginPath();
-          ctx.moveTo(from.x, from.y);
-          ctx.lineTo(to.x, to.y);
-          ctx.strokeStyle = "#8a1c1c";
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
+    function nodePassesFilters(node) {
+      const scope = node.geo_scope || "unknown";
+      return visibleDataTypes[node.data_type] !== false
+        && visibleNodeTypes[node.node_type] !== false
+        && visibleScopes[scope] !== false;
+    }
+
+    function visibleNodes() {
+      return graph.nodes.filter(nodePassesFilters);
+    }
+
+    function neighborsOf(nodeId, hops) {
+      const seen = new Set([nodeId]);
+      let frontier = [nodeId];
+      for (let hop = 0; hop < hops; hop += 1) {
+        const next = [];
+        frontier.forEach(id => {
+          (outgoing[id] || []).concat(incoming[id] || []).forEach(edge => {
+            if (!visibleRelations[edge.relation]) return;
+            const other = edge.source === id ? edge.target : edge.source;
+            if (!seen.has(other)) {
+              seen.add(other);
+              next.push(other);
+            }
+          });
         });
+        frontier = next;
       }
-      graph.nodes.forEach(node => {
-        const pos = projected[node.node_id];
-        ctx.beginPath();
-        ctx.fillStyle = COLORS[node.node_type] || "#1f4e79";
-        ctx.arc(pos.x, pos.y, alertsById[node.node_id] ? 5.5 : 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        if (alertsById[node.node_id]) {
-          ctx.strokeStyle = "#8a1c1c";
-          ctx.lineWidth = 2;
-          ctx.stroke();
+      seen.delete(nodeId);
+      return [...seen];
+    }
+
+    function neighborhoodEdges(nodeId, hops) {
+      const ids = new Set([nodeId, ...neighborsOf(nodeId, hops)]);
+      return graph.edges.filter(edge =>
+        visibleRelations[edge.relation] && ids.has(edge.source) && ids.has(edge.target)
+      );
+    }
+
+    function cascadeEdges() {
+      const edges = [];
+      const seen = new Set();
+      Object.values(alertsById).forEach(alert => {
+        const path = alert.path || [];
+        for (let i = 0; i < path.length - 1; i += 1) {
+          const key = `${path[i]}→${path[i + 1]}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const match = graph.edges.find(edge => edge.source === path[i] && edge.target === path[i + 1]);
+          if (match && visibleRelations[match.relation] !== false) edges.push(match);
         }
       });
-      const labels = [
-        "extreme_rain_western_galilee",
-        "gaaton_flood",
-        "road_26755670",
-        "road_28090254",
-        "road_26755876",
-        "road_54358399",
-        "road_116805919",
-        "nahariya_kindergarten",
-        "nahariya_elementary_school",
-        "nahariya_senior_home",
-        "galilee_medical_center",
-        "galilee_medical_center_access"
-      ];
-      ctx.font = "12px Georgia";
-      ctx.fillStyle = "#1b2430";
-      labels.forEach(nodeId => {
-        const node = graph.nodes.find(item => item.node_id === nodeId);
-        const pos = projected[nodeId];
-        if (!node || !pos) return;
-        ctx.fillText(node.name, pos.x + 7, pos.y - 6);
+      return edges;
+    }
+
+    function markerClass(node) {
+      const classes = ["node-dot"];
+      if (alertsById[node.node_id]) classes.push("alert");
+      if (selectedNodeId === node.node_id) classes.push("selected");
+      else if (selectedNodeId && neighborsOf(selectedNodeId, neighborhoodHops).includes(node.node_id)) classes.push("neighbor");
+      return classes.join(" ");
+    }
+
+    function makeIcon(node) {
+      const size = selectedNodeId === node.node_id || alertsById[node.node_id] ? 16 : 12;
+      return L.divIcon({
+        className: "",
+        html: `<span class="${markerClass(node)}" style="background:${COLORS[node.node_type] || "#1f4e79"};width:${size}px;height:${size}px"></span>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2]
       });
-      document.querySelectorAll(".pick").forEach(button => {
-        button.classList.toggle("hit-node", Boolean(alertsById[button.dataset.nodeId]));
+    }
+
+    function drawEdges() {
+      edgeLayer.clearLayers();
+      const edges = [];
+      if (selectedNodeId) edges.push(...neighborhoodEdges(selectedNodeId, neighborhoodHops));
+      if (Object.keys(alertsById).length) edges.push(...cascadeEdges());
+      const drawn = new Set();
+      edges.forEach(edge => {
+        const key = `${edge.source}|${edge.target}|${edge.relation}`;
+        if (drawn.has(key)) return;
+        drawn.add(key);
+        const from = nodesById[edge.source];
+        const to = nodesById[edge.target];
+        if (!from || !to || !from.location || !to.location) return;
+        const cascade = Boolean(alertsById[edge.target] || alertsById[edge.source]);
+        const line = L.polyline(
+          [[from.location.lat, from.location.lon], [to.location.lat, to.location.lon]],
+          {
+            color: cascade ? "#8a1c1c" : edge.relation === "correlates" ? "#1c4f8a" : "#1f4e79",
+            weight: cascade ? 3 : 2,
+            opacity: 0.75
+          }
+        );
+        line.on("click", () => showEdge(edge));
+        line.bindTooltip(`${edge.source} → ${edge.target} (${edge.relation})`);
+        edgeLayer.addLayer(line);
       });
+    }
+
+    function drawMarkers() {
+      clusterGroup.clearLayers();
+      markersById = {};
+      const nodes = visibleNodes();
+      nodes.forEach(node => {
+        if (!node.location) return;
+        const marker = L.marker([node.location.lat, node.location.lon], { icon: makeIcon(node), title: node.name || node.node_id });
+        marker.bindTooltip(`${node.name || node.node_id}<br>${node.node_id} · ${node.data_type || node.node_type}`);
+        marker.on("click", () => selectNode(node.node_id, false));
+        markersById[node.node_id] = marker;
+        clusterGroup.addLayer(marker);
+      });
+      document.getElementById("visible-count").textContent = `Showing ${nodes.length} of ${graph.nodes.length} nodes`;
+      drawEdges();
     }
 
     function showNode(node) {
       const alert = alertsById[node.node_id];
       document.getElementById("detail-title").textContent = node.name;
       document.getElementById("detail").innerHTML = `
-        <p><strong>Id:</strong> ${node.node_id}</p>
-        <p><strong>Type:</strong> ${node.node_type}</p>
-        <p><strong>Data type:</strong> ${node.data_type || "none"}</p>
+        <p><strong>Id:</strong> ${escapeHtml(node.node_id)}</p>
+        <p><strong>Type:</strong> ${escapeHtml(node.node_type)}</p>
+        <p><strong>Data type:</strong> ${escapeHtml(node.data_type || "none")}</p>
         <p><strong>Coordinates:</strong> ${node.location ? `${node.location.lat}, ${node.location.lon}` : "none"}</p>
         <p><strong>ITM:</strong> ${node.location && node.location.itm_x != null ? `${node.location.itm_x}, ${node.location.itm_y}` : "none"}</p>
-        <p><strong>Address:</strong> ${node.location && node.location.address ? node.location.address : "none"}</p>
-        <p><strong>Geometry:</strong> ${node.location && node.location.geometry ? node.location.geometry : "none"}</p>
-        <p><strong>Inventory:</strong> ${node.inventory_status || "ready"}</p>
+        <p><strong>Address:</strong> ${node.location && node.location.address ? escapeHtml(node.location.address) : "none"}</p>
+        <p><strong>Geometry:</strong> ${node.location && node.location.geometry ? escapeHtml(node.location.geometry) : "none"}</p>
+        <p><strong>Inventory:</strong> ${escapeHtml(node.inventory_status || "ready")}</p>
         <p><strong>Lives:</strong> ${node.lives ?? "unvalued"}</p>
         <p><strong>Money NIS:</strong> ${node.money_nis ?? "unvalued"}</p>
-        <p><strong>Basis:</strong> ${node.value_basis || "none"}</p>
-        <p><strong>Notify:</strong> ${(node.notify || []).join(", ") || "none"}</p>
-        <p><strong>Sources:</strong> ${(node.source_ids || []).join(", ") || "none"}</p>
-        <p><strong>Evidence:</strong> ${(node.evidence_ids || []).join(", ") || "none"}</p>
+        <p><strong>Basis:</strong> ${escapeHtml(node.value_basis || "none")}</p>
+        <p><strong>Notify:</strong> ${escapeHtml((node.notify || []).join(", ") || "none")}</p>
+        <p><strong>Sources:</strong> ${escapeHtml((node.source_ids || []).join(", ") || "none")}</p>
+        <p><strong>Evidence:</strong> ${escapeHtml((node.evidence_ids || []).join(", ") || "none")}</p>
         ${alert ? `<p><strong>Expected lives:</strong> ${alert.expected_lives}</p>
         <p><strong>Expected NIS:</strong> ${alert.expected_money_nis}</p>
-        <p><strong>Path:</strong> ${alert.path.join(" → ")}</p>` : ""}
+        <p><strong>Path:</strong> ${escapeHtml(alert.path.join(" → "))}</p>` : ""}
       `;
     }
 
     function showEdge(edge) {
       document.getElementById("detail-title").textContent = `${edge.source} → ${edge.target}`;
       document.getElementById("detail").innerHTML = `
-        <p><strong>Relation:</strong> ${edge.relation}</p>
+        <p><strong>Relation:</strong> ${escapeHtml(edge.relation)}</p>
         <p><strong>Chance:</strong> ${edge.chance}</p>
         <p><strong>Severity lives:</strong> ${edge.severity_lives}</p>
         <p><strong>Severity money:</strong> ${edge.severity_money}</p>
         <p><strong>Lag hours:</strong> ${edge.lag_hours ?? "none"}</p>
         <p><strong>Confidence:</strong> ${edge.confidence}</p>
-        <p><strong>Basis:</strong> ${edge.value_basis || "none"}</p>
-        <p><strong>Method:</strong> ${edge.method || "none"}</p>
-        <p><strong>Sources:</strong> ${(edge.source_ids || []).join(", ") || "none"}</p>
-        <p><strong>Evidence:</strong> ${(edge.evidence_ids || []).join(", ") || "none"}</p>
+        <p><strong>Basis:</strong> ${escapeHtml(edge.value_basis || "none")}</p>
+        <p><strong>Method:</strong> ${escapeHtml(edge.method || "none")}</p>
+        <p><strong>Sources:</strong> ${escapeHtml((edge.source_ids || []).join(", ") || "none")}</p>
+        <p><strong>Evidence:</strong> ${escapeHtml((edge.evidence_ids || []).join(", ") || "none")}</p>
       `;
     }
 
     function fillLists() {
       const needle = (document.getElementById("filter").value || "").toLowerCase();
-      const nodes = graph.nodes.filter(node =>
-        !needle || node.node_id.toLowerCase().includes(needle) || (node.name || "").toLowerCase().includes(needle)
-      ).slice(0, 80);
-      document.getElementById("node-list").innerHTML = nodes.map(node =>
-        `<button class="pick" data-node-id="${node.node_id}">${node.node_id}</button>`
-      ).join("");
-      document.getElementById("edge-list").innerHTML = graph.edges.slice(0, 80).map((edge, index) =>
-        `<button class="pick" data-edge-index="${index}">${edge.source} → ${edge.target} (${edge.relation})</button>`
-      ).join("");
+      const nodes = visibleNodes().filter(node => nodeMatchesSearch(node, needle));
+      const shownNodes = nodes.slice(0, 120);
+      document.getElementById("node-list").innerHTML = (shownNodes.map(node =>
+        `<button class="pick${selectedNodeId === node.node_id ? " selected" : ""}" data-node-id="${escapeHtml(node.node_id)}">${escapeHtml(node.node_id)}</button>`
+      ).join("") || `<p class="muted">No matching nodes.</p>`) + (nodes.length > shownNodes.length
+        ? `<p class="muted">Showing ${shownNodes.length} of ${nodes.length} matching nodes. Search or click the map for the rest.</p>`
+        : "");
+      const neighborIds = selectedNodeId ? neighborsOf(selectedNodeId, neighborhoodHops) : [];
+      document.getElementById("neighbor-list").innerHTML = neighborIds.map(nodeId =>
+        `<button class="pick" data-node-id="${escapeHtml(nodeId)}">${escapeHtml(nodeId)}</button>`
+      ).join("") || `<p class="muted">${selectedNodeId ? "No neighbors under the current edge filters." : "Select a node to list neighbors."}</p>`;
+      const visibleIds = new Set(visibleNodes().map(node => node.node_id));
+      const edges = selectedNodeId
+        ? neighborhoodEdges(selectedNodeId, neighborhoodHops)
+        : graph.edges.filter(edge => visibleRelations[edge.relation] && visibleIds.has(edge.source) && visibleIds.has(edge.target)).slice(0, 80);
+      document.getElementById("edge-list").innerHTML = edges.map((edge, index) =>
+        `<button class="pick" data-edge-index="${index}">${escapeHtml(edge.source)} → ${escapeHtml(edge.target)} (${escapeHtml(edge.relation)})</button>`
+      ).join("") || `<p class="muted">No edges to show.</p>`;
       document.querySelectorAll("[data-node-id]").forEach(button => {
-        button.onclick = () => showNode(graph.nodes.find(node => node.node_id === button.dataset.nodeId));
+        button.onclick = () => selectNode(button.dataset.nodeId, true);
       });
       document.querySelectorAll("[data-edge-index]").forEach(button => {
-        button.onclick = () => showEdge(graph.edges[Number(button.dataset.edgeIndex)]);
+        button.onclick = () => showEdge(edges[Number(button.dataset.edgeIndex)]);
       });
       document.querySelectorAll(".pick").forEach(button => {
         button.classList.toggle("hit-node", Boolean(alertsById[button.dataset.nodeId]));
+      });
+      document.getElementById("neighborhood-status").textContent = selectedNodeId
+        ? `${neighborhoodHops}-hop neighborhood of ${selectedNodeId}: ${neighborIds.length} neighbors`
+        : "No node selected.";
+    }
+
+    function selectNode(nodeId, fly) {
+      const node = nodesById[nodeId];
+      if (!node) return;
+      selectedNodeId = nodeId;
+      neighborhoodHops = 1;
+      showNode(node);
+      fillLists();
+      drawMarkers();
+      if (fly && node.location) {
+        map.flyTo([node.location.lat, node.location.lon], Math.max(map.getZoom(), 16));
+      }
+      const marker = markersById[nodeId];
+      if (marker) clusterGroup.zoomToShowLayer(marker, () => marker.openTooltip());
+    }
+
+    function findFirstMatch() {
+      const needle = (document.getElementById("filter").value || "").toLowerCase();
+      const match = visibleNodes().find(node => nodeMatchesSearch(node, needle))
+        || graph.nodes.find(node => nodeMatchesSearch(node, needle));
+      if (match) selectNode(match.node_id, true);
+    }
+
+    function buildFilterControls() {
+      const dataTypes = [...new Set(graph.nodes.map(node => node.data_type || "unknown"))].sort();
+      const nodeTypes = [...new Set(graph.nodes.map(node => node.node_type || "unknown"))].sort();
+      const scopes = [...new Set(graph.nodes.map(node => node.geo_scope || "unknown"))].sort();
+      dataTypes.forEach(type => { visibleDataTypes[type] = true; });
+      nodeTypes.forEach(type => { visibleNodeTypes[type] = true; });
+      scopes.forEach(scope => { visibleScopes[scope] = true; });
+      document.getElementById("scope-filters").innerHTML = scopes.map(scope => {
+        const count = graph.nodes.filter(node => (node.geo_scope || "unknown") === scope).length;
+        return `<label><input type="checkbox" data-scope="${escapeHtml(scope)}" checked> ${escapeHtml(scope)} (${count})</label>`;
+      }).join("");
+      document.getElementById("data-type-filters").innerHTML = dataTypes.map(type => {
+        const count = graph.nodes.filter(node => (node.data_type || "unknown") === type).length;
+        return `<label><input type="checkbox" data-data-type="${escapeHtml(type)}" checked> ${escapeHtml(type)} (${count})</label>`;
+      }).join("");
+      document.getElementById("node-type-filters").innerHTML = nodeTypes.map(type => {
+        const count = graph.nodes.filter(node => (node.node_type || "unknown") === type).length;
+        return `<label><input type="checkbox" data-node-type="${escapeHtml(type)}" checked> ${escapeHtml(type)} (${count})</label>`;
+      }).join("");
+      document.getElementById("relation-filters").innerHTML = ["causes", "correlates", "located_in"].map(relation =>
+        `<label><input type="checkbox" data-relation="${relation}" ${visibleRelations[relation] ? "checked" : ""}> ${relation}</label>`
+      ).join("");
+      document.querySelectorAll("[data-scope]").forEach(input => {
+        input.onchange = () => {
+          visibleScopes[input.dataset.scope] = input.checked;
+          fillLists();
+          drawMarkers();
+        };
+      });
+      document.querySelectorAll("[data-data-type]").forEach(input => {
+        input.onchange = () => {
+          visibleDataTypes[input.dataset.dataType] = input.checked;
+          fillLists();
+          drawMarkers();
+        };
+      });
+      document.querySelectorAll("[data-node-type]").forEach(input => {
+        input.onchange = () => {
+          visibleNodeTypes[input.dataset.nodeType] = input.checked;
+          fillLists();
+          drawMarkers();
+        };
+      });
+      document.querySelectorAll("[data-relation]").forEach(input => {
+        input.onchange = () => {
+          visibleRelations[input.dataset.relation] = input.checked;
+          fillLists();
+          drawEdges();
+        };
+      });
+    }
+
+    function indexGraph() {
+      nodesById = {};
+      outgoing = {};
+      incoming = {};
+      graph.nodes.forEach(node => { nodesById[node.node_id] = node; });
+      graph.edges.forEach(edge => {
+        (outgoing[edge.source] ||= []).push(edge);
+        (incoming[edge.target] ||= []).push(edge);
       });
     }
 
     async function loadGraph() {
       const response = await fetch("/api/graph");
       graph = await response.json();
-      const select = document.getElementById("drop-node");
-      select.innerHTML = graph.nodes.map(node => `<option value="${node.node_id}">${node.node_id}</option>`).join("");
-      select.value = "extreme_rain_western_galilee";
+      indexGraph();
+      document.getElementById("node-ids").innerHTML = graph.nodes.map(node =>
+        `<option value="${escapeHtml(node.node_id)}">${escapeHtml(node.name || node.node_id)}</option>`
+      ).join("");
+      map = L.map("map", { preferCanvas: true });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+      clusterGroup = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        maxClusterRadius: 48,
+        disableClusteringAtZoom: 17,
+        spiderfyOnMaxZoom: true
+      });
+      edgeLayer = L.layerGroup().addTo(map);
+      map.addLayer(clusterGroup);
+      const bounds = L.latLngBounds(graph.nodes.filter(node => node.location).map(node => [node.location.lat, node.location.lon]));
+      map.fitBounds(bounds.pad(0.08));
+      buildFilterControls();
       fillLists();
-      draw();
+      drawMarkers();
+      setTimeout(() => map.invalidateSize(), 0);
     }
 
-    document.getElementById("canvas").onclick = event => {
-      const canvas = document.getElementById("canvas");
-      const rect = canvas.getBoundingClientRect();
-      const x = (event.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (event.clientY - rect.top) * (canvas.height / rect.height);
-      let best = null;
-      let bestDist = 12;
-      graph.nodes.forEach(node => {
-        const pos = projected[node.node_id];
-        const dist = Math.hypot(pos.x - x, pos.y - y);
-        if (dist < bestDist) {
-          best = node;
-          bestDist = dist;
-        }
-      });
-      if (best) showNode(best);
-    };
     document.getElementById("filter").oninput = fillLists;
+    document.getElementById("filter").onkeydown = event => {
+      if (event.key === "Enter") findFirstMatch();
+    };
+    document.getElementById("find-go").onclick = findFirstMatch;
+    document.getElementById("expand-neighborhood").onclick = () => {
+      if (!selectedNodeId) return;
+      neighborhoodHops = Math.min(2, neighborhoodHops + 1);
+      fillLists();
+      drawMarkers();
+    };
+    document.getElementById("clear-selection").onclick = () => {
+      selectedNodeId = null;
+      neighborhoodHops = 1;
+      document.getElementById("detail-title").textContent = "Select a node or edge";
+      document.getElementById("detail").textContent = "Click a node to see data type, coordinates, address, lives, money, notify list, and sources.";
+      fillLists();
+      drawMarkers();
+    };
+    document.getElementById("roads-off").onclick = () => {
+      visibleDataTypes.road_section = false;
+      const box = document.querySelector('[data-data-type="road_section"]');
+      if (box) box.checked = false;
+      fillLists();
+      drawMarkers();
+    };
+    document.getElementById("filters-reset").onclick = () => {
+      Object.keys(visibleDataTypes).forEach(type => { visibleDataTypes[type] = true; });
+      Object.keys(visibleNodeTypes).forEach(type => { visibleNodeTypes[type] = true; });
+      Object.keys(visibleScopes).forEach(scope => { visibleScopes[scope] = true; });
+      visibleRelations = { ...DEFAULT_RELATIONS };
+      document.querySelectorAll("[data-data-type], [data-node-type], [data-scope]").forEach(input => { input.checked = true; });
+      document.querySelectorAll("[data-relation]").forEach(input => {
+        input.checked = Boolean(visibleRelations[input.dataset.relation]);
+      });
+      fillLists();
+      drawMarkers();
+    };
     document.getElementById("run-drop").onclick = async () => {
-      const node_id = document.getElementById("drop-node").value;
+      const node_id = document.getElementById("drop-node").value.trim();
       const response = await fetch("/api/drop", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ node_id, timestamp: new Date().toISOString(), source: "graph-viewer" })
       });
       const alerts = await response.json();
+      if (!Array.isArray(alerts)) {
+        document.getElementById("drop-status").textContent = alerts.error || "Drop failed";
+        return;
+      }
       alertsById = Object.fromEntries(alerts.map(alert => [alert.node_id, alert]));
       document.getElementById("drop-status").textContent = `${alerts.length} alerts`;
-      draw();
+      if (nodesById[node_id]) selectNode(node_id, true);
+      else {
+        fillLists();
+        drawMarkers();
+      }
     };
     document.getElementById("clear-drop").onclick = () => {
       alertsById = {};
       document.getElementById("drop-status").textContent = "";
-      draw();
+      fillLists();
+      drawMarkers();
     };
-    window.addEventListener("resize", draw);
+    window.addEventListener("resize", () => { if (map) map.invalidateSize(); });
     loadGraph();
   </script>
 </body>

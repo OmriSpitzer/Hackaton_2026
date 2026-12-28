@@ -13,22 +13,36 @@
   },
   "ripple_steps": [
     {
+      "time": "2015-11-09T09:00:00+02:00",
       "node_id": "barzilai_building_flood",
       "from_node_id": "ashkelon_cloudburst_2015",
       "relation": "causes",
-      "description": "ER, operating rooms, children's ward, NICU, and corridors flooded."
+      "description": "ER, operating rooms, children's ward, NICU, and corridors flooded.",
+      "service_reaction_hours": 1,
+      "service_reaction_note": "Hospital staff said the water entered within seconds. Maintenance opened drain pits, and for more than an hour the hospital was nearly shut while doctors and nurses drained water. MDA told crews to send only urgent cases to Barzilai. By 11:44 the hospital had opened an emergency headquarters with the Health Ministry and MDA.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "Veteran doctors and a long-serving staff member said they had never seen flooding like this, and that the drainage system was otherwise sound but could not take the cloudburst.",
+      "relevant_teams": ["hospital", "Health_Ministry", "MDA"]
     },
     {
       "node_id": "ashkelon_street_flood",
       "from_node_id": "ashkelon_cloudburst_2015",
       "relation": "causes",
-      "description": "City streets flooded; drivers trapped; a baby rescued from a car."
+      "description": "City streets flooded; drivers trapped; a baby rescued from a car.",
+      "service_reaction_note": "By the 10:50 Ynet report, police, Lachish District Police, and the marine police were checking flooded streets, and a mother and baby had been rescued from a flooded car on Rabin Street. The municipality opened an extra emergency desk after the 106 hotline collapsed. Sources do not record the hour those teams first arrived.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "The mayor called the rainfall exceptional and unlike anything remembered in the city. The Times of Israel described an unexpected deluge. IMS issued flash-flood warnings for the northern Negev, not a street-level Ashkelon forecast.",
+      "relevant_teams": ["municipality", "fire_rescue", "police", "MDA"]
     },
     {
       "node_id": "barzilai_staff_access_loss",
       "from_node_id": "ashkelon_street_flood",
       "relation": "causes",
-      "description": "Doctors stuck in traffic and floods on the way to the hospital."
+      "description": "Doctors stuck in traffic and floods on the way to the hospital.",
+      "service_reaction_note": "The hospital said doctors who lived in the city were stuck in flooded streets. Sources do not record how long it took police or MDA to clear those routes.",
+      "prior_expectation": "no",
+      "prior_expectation_note": "Hospital staff described a sudden cloudburst. The cited reports do not show the hospital or MDA expecting staff access to fail.",
+      "relevant_teams": ["Health_Ministry", "hospital", "MDA"]
     }
   ],
   "happened": [
@@ -47,6 +61,18 @@
     {
       "title": "Heavy rains flood Ashkelon hospital",
       "url": "https://jewishpress.com/heavy-rains-flood-ashkelon-hospital-video/"
+    },
+    {
+      "title": "Ashkelon under water: road collapse and flooding at Barzilai Hospital",
+      "url": "https://www.ynet.co.il/articles/0,7340,L-4722960,00.html"
+    },
+    {
+      "title": "Flooding at Barzilai Hospital in Ashkelon; some activity stopped",
+      "url": "https://www.walla.co.il/news/breaking-news/2905060"
+    },
+    {
+      "title": "Flash floods wreak havoc in Ashkelon",
+      "url": "https://www.timesofisrael.com/watch-flash-floods-wreak-havoc-in-ashkelon/"
     }
   ]
 }

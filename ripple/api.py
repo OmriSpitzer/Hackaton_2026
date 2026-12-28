@@ -28,6 +28,7 @@ DEFAULT_EXAMPLES = PACKAGE_ROOT / "data" / "examples"
 DEFAULT_SOURCES = PACKAGE_ROOT / "data" / "sources.json"
 DEFAULT_DATA_TYPES = PACKAGE_ROOT / "data" / "catalog" / "data_types.json"
 DEFAULT_LOCATION_TYPES = PACKAGE_ROOT / "data" / "catalog" / "location_types.json"
+INVENTORY_GRAPH_IDS = {"nahariya_2020", "ashkelon_2015", "nahariya_ashkelon"}
 
 
 def _resolve(path: str | Path) -> Path:
@@ -62,7 +63,7 @@ class Adva:
         self.data_types = load_json(self.data_types_path)
         self.location_types = load_json(self.location_types_path)
         validate_catalogs(self.data_types, self.location_types, self.sources)
-        require_location = self.graph.graph_id == "nahariya_2020"
+        require_location = self.graph.graph_id in INVENTORY_GRAPH_IDS
         for node in self.graph.list_nodes():
             validate_node_catalog(
                 node,
@@ -150,7 +151,7 @@ class Adva:
             preview,
             self.data_types,
             self.sources,
-            require_location=self.graph.graph_id == "nahariya_2020",
+            require_location=self.graph.graph_id in INVENTORY_GRAPH_IDS,
         )
         return self.graph.update_node(node_id, **changes)
 

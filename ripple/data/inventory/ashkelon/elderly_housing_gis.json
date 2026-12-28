@@ -1,0 +1,72 @@
+[
+  {
+    "_id": 2,
+    "CompanyName": "עמיגור",
+    "CityCode": 7100,
+    "CityName": "אשקלון",
+    "HomeName": "זהבית",
+    "Address": "הטייסים 64",
+    "Zip": 7847569,
+    "HousingUnits": 151,
+    "X": 158146.9312,
+    "Y": 620561.5844,
+    "Longitude": 34.55788182,
+    "Latitude": 31.67589604
+  },
+  {
+    "_id": 14,
+    "CompanyName": "עמיגור",
+    "CityCode": 7100,
+    "CityName": "אשקלון",
+    "HomeName": "אקדמאים",
+    "Address": "שד' בן גוריון 20",
+    "Zip": 7828133,
+    "HousingUnits": 102,
+    "X": 158897.8085,
+    "Y": 619071.1349,
+    "Longitude": 34.56589191,
+    "Latitude": 31.66249489
+  },
+  {
+    "_id": 33,
+    "CompanyName": "שחק",
+    "CityCode": 7100,
+    "CityName": "אשקלון",
+    "HomeName": "נווה דקלים",
+    "Address": "עמישב 6",
+    "Zip": 7868709,
+    "HousingUnits": 126,
+    "X": 161014.2521,
+    "Y": 620459.164,
+    "Longitude": 34.5881244,
+    "Latitude": 31.67512203
+  },
+  {
+    "_id": 64,
+    "CompanyName": "שחק",
+    "CityCode": 7100,
+    "CityName": "אשקלון",
+    "HomeName": "נווה אביב",
+    "Address": "דוד רמז  10  נווה אביב",
+    "Zip": 7853310,
+    "HousingUnits": 132,
+    "X": 160640.719,
+    "Y": 619158.8902,
+    "Longitude": 34.58426336,
+    "Latitude": 31.6633769
+  },
+  {
+    "_id": 117,
+    "CompanyName": "עמיגור",
+    "CityCode": 7100,
+    "CityName": "אשקלון",
+    "HomeName": "בית ספרא",
+    "Address": "יואל 13",
+    "Zip": null,
+    "HousingUnits": 471,
+    "X": 160093.8015,
+    "Y": 618827.6819,
+    "Longitude": 34.5785168,
+    "Latitude": 31.66036187
+  }
+]

@@ -52,7 +52,15 @@
               "serves"
             ]
           },
-          "description": { "type": "string" }
+          "description": { "type": "string" },
+          "service_reaction_hours": { "type": "number" },
+          "service_reaction_note": { "type": "string" },
+          "prior_expectation": { "type": "string", "enum": ["yes", "no", "unknown"] },
+          "prior_expectation_note": { "type": "string" },
+          "relevant_teams": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
         }
       }
     },

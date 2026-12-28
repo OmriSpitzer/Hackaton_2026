@@ -8,13 +8,14 @@ from dataclasses import asdict, is_dataclass
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ripple.api import load_adva
+from ripple.algo.replay import load_case
+from ripple.api import DEFAULT_GRAPH, load_adva
 from ripple.api_types import Drop
 from ripple.inventory.coverage import build_coverage
 
@@ -23,7 +24,28 @@ PORT = 8765
 DEMO = Path(__file__).resolve().parent / "demo" / "index.html"
 GRAPH_VIEW = Path(__file__).resolve().parent / "demo" / "graph.html"
 CATALOG_VIEW = Path(__file__).resolve().parent / "demo" / "catalog.html"
-ADVA = load_adva()
+COMPARE_VIEW = Path(__file__).resolve().parent / "demo" / "compare.html"
+COMBINED_GRAPH = Path(__file__).resolve().parent / "data" / "graph" / "nahariya_ashkelon.json"
+ADVA = load_adva(str(COMBINED_GRAPH if COMBINED_GRAPH.exists() else DEFAULT_GRAPH))
+
+
+def list_cases() -> list[dict]:
+    index = json.loads((ADVA.examples_dir / "index.json").read_text(encoding="utf-8"))
+    cases = []
+    for entry in index["cases"]:
+        case = load_case(ADVA.examples_dir, entry["case_id"])
+        drop_id = case.get("first_drop", {}).get("node_id")
+        cases.append(
+            {
+                "case_id": case["case_id"],
+                "title": case.get("title", case["case_id"]),
+                "place": case.get("place"),
+                "date_start": case.get("date_start"),
+                "first_drop_id": drop_id,
+                "replayable": bool(drop_id and ADVA.graph.has_node(drop_id)),
+            }
+        )
+    return cases
 
 
 def _json_default(value):
@@ -56,7 +78,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:
-        path = urlparse(self.path).path
+        parsed = urlparse(self.path)
+        path = parsed.path
+        query = parse_qs(parsed.query)
         if path in {"/", "/demo"}:
             self._send(200, DEMO.read_bytes(), "text/html; charset=utf-8")
             return
@@ -65,6 +89,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/catalog":
             self._send(200, CATALOG_VIEW.read_bytes(), "text/html; charset=utf-8")
+            return
+        if path == "/compare":
+            self._send(200, COMPARE_VIEW.read_bytes(), "text/html; charset=utf-8")
             return
         if path == "/api/coverage":
             self._send(200, build_coverage(ADVA.list_nodes(), ADVA.graph.list_edges()))
@@ -82,6 +109,16 @@ class Handler(BaseHTTPRequestHandler):
                     "edges": [asdict(edge) for edge in ADVA.graph.list_edges()],
                 },
             )
+            return
+        if path == "/api/cases":
+            self._send(200, list_cases())
+            return
+        if path == "/api/case":
+            case_id = (query.get("case_id") or ["nahariya_2020_01_08"])[0]
+            try:
+                self._send(200, load_case(ADVA.examples_dir, case_id))
+            except Exception as exc:  # noqa: BLE001 - demo server returns the error text
+                self._send(400, {"error": str(exc)})
             return
         self._send(404, {"error": "not found"})
 
