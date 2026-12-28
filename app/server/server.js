@@ -7,7 +7,6 @@ import { createCorsMiddleware } from "./middleware/cors.js";
 import { errorHandler, notFoundHandler } from "./middleware/errors.js";
 import healthRouter from "./routes/health.js";
 import loginRouter from "./routes/login.js";
-import notificationRouter from "./routes/notification.js";
 import userRouter from "./routes/user.js";
 
 async function attachClient(app) {
@@ -36,7 +35,6 @@ async function startServer() {
 
   app.use("/health", healthRouter);
   app.use("/login", loginRouter);
-  app.use("/notifications", notificationRouter);
   app.use("/users", userRouter);
 
   await attachClient(app);

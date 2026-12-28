@@ -74,31 +74,3 @@ export async function deleteUser(userId) {
     method: "DELETE",
   });
 }
-
-export async function createNotification(notification) {
-  return requestAdvaServer("/notifications", {
-    method: "POST",
-    body: JSON.stringify(notification),
-  });
-}
-
-export async function listNotifications() {
-  return requestAdvaServer("/notifications");
-}
-
-export async function getNotification(notificationId) {
-  return requestAdvaServer(`/notifications/${notificationId}`);
-}
-
-export async function updateNotification(notificationId, notification) {
-  return requestAdvaServer(`/notifications/${notificationId}`, {
-    method: "PUT",
-    body: JSON.stringify(notification),
-  });
-}
-
-export async function deleteNotification(notificationId) {
-  return requestAdvaServer(`/notifications/${notificationId}`, {
-    method: "DELETE",
-  });
-}

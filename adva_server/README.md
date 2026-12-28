@@ -1,8 +1,8 @@
 # adva_server
 
-`adva_server` is the notification microservice for Adva. `app` is the official client that uses this service.
+`adva_server` is the backend service for Adva. `app` is the official client that uses this service.
 
-Current work is version **0.1**: FastAPI, Docker, Compose, MongoDB Atlas local, and database connections. Notification submit and delivery belong to version 1.0.0.
+Current work is version **0.1**: FastAPI, Docker, Compose, MongoDB Atlas local, and database connections.
 
 ## Layout
 
@@ -34,13 +34,10 @@ adva_server/
       errors.py
     routes/
       health.py
-      notification.py
       user.py
     schemas/
-      notification.py
       user.py
     services/
-      notification.py
       user.py
   db/
     connection.py
@@ -55,8 +52,8 @@ adva_server/
 - `server/middleware/` holds cross-cutting HTTP behavior such as CORS and error handling.
 - `server/dependencies.py` holds shared request dependencies, including the database client.
 - `server/routes/` holds RESTful HTTP endpoints. A route reads the request, calls one service, and returns the response.
-- `server/schemas/` holds request and response models for users and notifications.
-- `server/services/` holds notification and user logic. A service validates the action, applies the rule, and calls `db/`.
+- `server/schemas/` holds request and response models for users.
+- `server/services/` holds user logic. A service validates the action, applies the rule, and calls `db/`.
 - `db/connection.py` loads those settings, then opens, checks, and closes the MongoDB client.
 - `db/schemas/` holds the MongoDB collection schemas. The User schema stores `username`, a hashed `password`, and `auth_level` (`0` admin, `1` user). Sign-in uses username and password.
 
@@ -83,11 +80,6 @@ Resources use plural nouns, HTTP methods, and resource ids in the path.
 | `GET` | `/users/{user_id}` | Get one user |
 | `PUT` | `/users/{user_id}` | Update a user |
 | `DELETE` | `/users/{user_id}` | Delete a user |
-| `POST` | `/notifications` | Create a notification |
-| `GET` | `/notifications` | List notifications |
-| `GET` | `/notifications/{notification_id}` | Get one notification |
-| `PUT` | `/notifications/{notification_id}` | Update a notification |
-| `DELETE` | `/notifications/{notification_id}` | Delete a notification |
 | `GET` | `/docs` | OpenAPI UI |
 
 `POST` creates a resource and returns `201` with the new id. `GET` returns `200`. `PUT` updates the resource named in the path. `DELETE` removes that resource. A missing id returns `404`. Invalid input returns `400`.
@@ -139,7 +131,7 @@ Put settings in `.env`. Do not commit `.env`.
 | `MONGO_PASSWORD` | MongoDB password |
 | `MONGO_DB` | MongoDB database name |
 
-Startup opens the connection and runs `initialize_database` in `db/initialize.py`, which applies the User collection schema and seeds the demo users. Seeding is idempotent, so restarts do not duplicate users. Notification storage comes later.
+Startup opens the connection and runs `initialize_database` in `db/initialize.py`, which applies the User collection schema and seeds the demo users. Seeding is idempotent, so restarts do not duplicate users.
 
 ## Seed users
 

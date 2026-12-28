@@ -10,16 +10,6 @@ export interface AdvaUser {
   created_at: string;
 }
 
-export interface NotificationItem {
-  id?: string;
-  title?: string;
-  area?: string;
-  severity?: string;
-  message?: string;
-  submitted_by?: string;
-  created_at?: string;
-}
-
 interface RequestError extends Error {
   status?: number;
   body?: unknown;
@@ -51,16 +41,5 @@ export async function loginUser(credentials: LoginCredentials): Promise<AdvaUser
   return requestApp<AdvaUser>("/login", {
     method: "POST",
     body: JSON.stringify(credentials),
-  });
-}
-
-export async function listNotifications(): Promise<NotificationItem[] | { notifications?: NotificationItem[] }> {
-  return requestApp("/notifications");
-}
-
-export async function createNotification(notification: NotificationItem): Promise<{ id?: string } | null> {
-  return requestApp("/notifications", {
-    method: "POST",
-    body: JSON.stringify(notification),
   });
 }

@@ -7,7 +7,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from db.connection import close_database_connection, load_database_settings, open_database_connection
 from db.initialize import initialize_database
 from routes.health import router as health_router
-from routes.notification import router as notification_router
 from routes.user import router as user_router
 from config import CONFIG
 
@@ -40,7 +39,6 @@ def create_app() -> FastAPI:
 
     # Routers
     app.include_router(health_router, prefix="")
-    app.include_router(notification_router, prefix="/notifications")
     app.include_router(user_router, prefix="/users")
 
     return app

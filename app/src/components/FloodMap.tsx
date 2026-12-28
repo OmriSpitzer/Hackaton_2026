@@ -5,19 +5,13 @@ import "leaflet/dist/leaflet.css";
 
 import israelGeo from "../data/israel.json";
 import westBankGeo from "../data/westbank.json";
-import { mapCities, mapRegions, type AlertItem } from "../data/snapshot";
+import { mapCities, mapRegions } from "../data/snapshot";
 import { riskHex } from "../utils/riskColors";
-import AlertList from "./AlertList";
 import RiskLegend from "./RiskLegend";
 
 interface FloodMapProps {
-  notificationCount: number;
   selectedId: string | null;
   onSelect: (regionId: string) => void;
-  alerts: AlertItem[];
-  alertsLoading: boolean;
-  selectedAlertId: string | null;
-  onSelectAlert: (alertId: string) => void;
 }
 
 interface IsraelGeoJson {
@@ -108,15 +102,7 @@ function cityIcon() {
   });
 }
 
-export default function FloodMap({
-  notificationCount,
-  selectedId,
-  onSelect,
-  alerts,
-  alertsLoading,
-  selectedAlertId,
-  onSelectAlert,
-}: FloodMapProps) {
+export default function FloodMap({ selectedId, onSelect }: FloodMapProps) {
   const selectedRegion = mapRegions.find((region) => region.id === selectedId) ?? null;
 
   function selectRegion(regionId: string) {
@@ -127,19 +113,11 @@ export default function FloodMap({
     <section className="flex h-full min-h-[520px] flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4 lg:min-h-0">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-bold text-hamal-text">מפת סיכון שיטפונות</h2>
-        <span className="text-xs text-hamal-muted">{notificationCount} התראות</span>
       </div>
       <div className="mt-3">
         <RiskLegend />
       </div>
-      <div className="mt-3 flex min-h-[460px] flex-1 gap-3 overflow-hidden lg:min-h-0">
-        <AlertList
-          alerts={alerts}
-          loading={alertsLoading}
-          selectedId={selectedAlertId}
-          onSelect={onSelectAlert}
-        />
-        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg" dir="ltr">
+      <div className="relative mt-3 min-h-[460px] flex-1 overflow-hidden rounded-lg lg:min-h-0" dir="ltr">
         <MapContainer
           bounds={israelBounds}
           minZoom={6}
@@ -234,7 +212,6 @@ export default function FloodMap({
             );
           })}
         </MapContainer>
-        </div>
       </div>
       <p className="mt-2 text-xs text-hamal-muted">
         {selectedRegion
