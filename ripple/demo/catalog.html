@@ -46,7 +46,7 @@
 </head>
 <body>
   <h1>Adva · data coverage</h1>
-  <p class="sub">Node types and edge methods collected so far. Each cell names the source and the function. Color shows whether the value came from an official fetch, OSM, a paper or theory, a local rule, the event overlay, or is still missing. Nahariya counts are collected/available in the local source extract. Country is the national source total when that extract is national; OSM rows stay blank because the cache is area-only.</p>
+  <p class="sub" id="coverage-copy">Node types and edge methods collected so far. Each cell names the source and the function. Color shows whether the value came from an official fetch, OSM, a paper or theory, a local rule, the event overlay, or is still missing. Counts are collected/available in the local source extract for the loaded graph. Country is the national source total when that extract is national; OSM rows stay blank because the cache is area-only.</p>
   <p>
     <a class="button" href="/">Replay</a>
     <a class="button" href="/compare">Compare with history</a>
@@ -57,14 +57,14 @@
   <h2>Nodes</h2>
   <table>
     <thead>
-      <tr><th>Type</th><th>Nahariya collected/available</th><th>Country</th><th>Existence</th><th>Enrichment</th></tr>
+      <tr><th>Type</th><th id="nodes-count-header">Collected/available</th><th>Country</th><th>Existence</th><th>Enrichment</th></tr>
     </thead>
     <tbody id="nodes"></tbody>
   </table>
   <h2>Edges</h2>
   <table>
     <thead>
-      <tr><th>Method</th><th>Nahariya count</th><th>Existence</th><th>Enrichment</th></tr>
+      <tr><th>Method</th><th id="edges-count-header">Count</th><th>Existence</th><th>Enrichment</th></tr>
     </thead>
     <tbody id="edges"></tbody>
   </table>
@@ -96,6 +96,12 @@
     async function loadCoverage() {
       const response = await fetch("/api/coverage");
       const data = await response.json();
+      const scope = data.scope || "Nahariya";
+      document.getElementById("coverage-copy").textContent =
+        "Node types and edge methods collected so far. Each cell names the source and the function. Color shows whether the value came from an official fetch, OSM, a paper or theory, a local rule, the event overlay, or is still missing. "
+        + scope + " counts are collected/available in the local source extract. Country is the national source total when that extract is national; OSM rows stay blank because the cache is area-only.";
+      document.getElementById("nodes-count-header").textContent = scope + " collected/available";
+      document.getElementById("edges-count-header").textContent = scope + " count";
       document.getElementById("legend").innerHTML = Object.entries(data.kinds).map(([kind, label]) => {
         const help = KIND_HELP[kind] || "";
         return `<span tabindex="0" title="${help}" data-help="${help}"><i class="swatch kind-${kind}"></i>${label}</span>`;

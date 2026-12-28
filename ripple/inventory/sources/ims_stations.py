@@ -9,14 +9,9 @@ from ripple.inventory.http import fetch_text, load_cached_json, save_cached_json
 
 IMS_CSV = "https://ims.gov.il/sites/default/files/ims_data/map_levels/stations.xml"
 
-
-def fetch_ims_stations(context: AreaContext, force: bool = False) -> list[dict]:
-    cache = context.cache_path("ims_stations")
-    cached = None if force else load_cached_json(cache)
-    if cached is not None:
-        return cached
-    # Fallback table used when the live IMS dump is unavailable.
-    records = [
+# Fallback table used when the live IMS dump is unavailable.
+FALLBACK_STATIONS: dict[str, list[dict]] = {
+    "nahariya": [
         {
             "stn_num": "110390",
             "stn_name": "Nahariyya Rasko",
@@ -26,7 +21,43 @@ def fetch_ims_stations(context: AreaContext, force: bool = False) -> list[dict]:
             "itm_y": 769170,
             "elevation_m": 10,
         }
-    ]
+    ],
+    "ashkelon": [
+        {
+            "stn_num": "141625",
+            "stn_name": "Ashqelon",
+            "lat": 31.6668,
+            "lon": 34.5968,
+            "itm_x": 161830,
+            "itm_y": 619540,
+            "elevation_m": 40,
+        }
+    ],
+}
+
+
+def _fallback_records(context: AreaContext) -> list[dict]:
+    return [dict(row) for row in FALLBACK_STATIONS.get(context.scope, [])]
+
+
+def _cache_in_bbox(records: list[dict], context: AreaContext) -> bool:
+    for row in records:
+        try:
+            lat = float(row["lat"])
+            lon = float(row["lon"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if in_bbox(lat, lon, context.bbox):
+            return True
+    return False
+
+
+def fetch_ims_stations(context: AreaContext, force: bool = False) -> list[dict]:
+    cache = context.cache_path("ims_stations")
+    cached = None if force else load_cached_json(cache)
+    if isinstance(cached, list) and _cache_in_bbox(cached, context):
+        return cached
+    records = _fallback_records(context)
     try:
         fetch_text("https://ims.gov.il/en/ObservationData", timeout=15)
     except Exception:

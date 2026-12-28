@@ -19,7 +19,7 @@ from ripple.inventory.overlay import (
     enrich_event_overlay,
     event_overlay,
 )
-from ripple.inventory.populate import populate_drafts
+from ripple.inventory.populate import _merge_rail_stations, populate_drafts
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GRAPH = PACKAGE_ROOT / "data" / "graph" / "nahariya_2020.json"
@@ -27,22 +27,10 @@ ASHKELON_GRAPH = PACKAGE_ROOT / "data" / "graph" / "ashkelon_2015.json"
 COMBINED_GRAPH = PACKAGE_ROOT / "data" / "graph" / "nahariya_ashkelon.json"
 
 
-def _merge_rail_stations(drafts):
-    rails = [draft for draft in drafts if draft.data_type == "rail_station"]
-    missing = [draft for draft in rails if draft.lat is None]
-    located = [draft for draft in rails if draft.lat is not None]
-    if len(missing) == 1 and located:
-        missing[0].enrich_from(located[0])
-        located[0].node_id = missing[0].node_id
-        located[0].source_ids = missing[0].source_ids
-        located[0].address = missing[0].address or located[0].address
-    return drafts
-
-
 def build_inventory_graph(context: AreaContext, graph_id: str, title: str) -> dict:
     drafts = populate_drafts(context)
     drafts = merge_drafts(drafts)
-    _merge_rail_stations(drafts)
+    drafts = _merge_rail_stations(drafts)
     enrich_missing_coordinates(drafts)
     drafts = [draft for draft in drafts if draft.lat is not None and draft.lon is not None]
     drafts = apply_replay_aliases(context, drafts)
@@ -104,7 +92,7 @@ def _write_graph_summary(context: AreaContext, payload: dict) -> None:
 def build_ashkelon_inventory_graph(context: AreaContext, graph_id: str, title: str) -> dict:
     drafts = populate_drafts(context)
     drafts = merge_drafts(drafts)
-    _merge_rail_stations(drafts)
+    drafts = _merge_rail_stations(drafts)
     enrich_missing_coordinates(drafts)
     drafts = [draft for draft in drafts if draft.lat is not None and draft.lon is not None]
     drafts = apply_ashkelon_aliases(context, drafts)

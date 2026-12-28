@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import io
 
-from ripple.inventory.context import AreaContext
+from ripple.inventory.context import AreaContext, text_matches_locality
 from ripple.inventory.draft import NodeDraft
 from ripple.inventory.http import fetch_text, load_cached_json, save_cached_json
 
@@ -37,7 +37,7 @@ def fetch_molsa_nursing_homes(context: AreaContext, force: bool = False) -> list
 
 def _city_match(row: dict, context: AreaContext) -> bool:
     values = " ".join(str(value) for value in row.values() if value)
-    return context.name in values or str(context.cbs_locality_code) in values or "נהרי" in values
+    return text_matches_locality(values, context)
 
 
 def collect_molsa_nursing_homes(context: AreaContext, records: list[dict] | None = None) -> list[NodeDraft]:

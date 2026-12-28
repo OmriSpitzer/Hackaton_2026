@@ -4,11 +4,11 @@
   "by_type": {
     "locality": 1,
     "river": 5,
+    "rail_station": 1,
     "rain_station": 1,
     "hydrometric_station": 5,
     "school": 184,
     "senior_home": 3,
-    "rail_station": 1,
     "road_section": 783,
     "hospital": 2,
     "rail_section": 9,

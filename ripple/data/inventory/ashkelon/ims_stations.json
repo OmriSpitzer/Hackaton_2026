@@ -1,11 +1,11 @@
 [
   {
-    "stn_num": "110390",
-    "stn_name": "Nahariyya Rasko",
-    "lat": 33.0176,
-    "lon": 35.0996,
-    "itm_x": 209650,
-    "itm_y": 769170,
-    "elevation_m": 10
+    "stn_num": "141625",
+    "stn_name": "Ashqelon",
+    "lat": 31.6668,
+    "lon": 34.5968,
+    "itm_x": 161830,
+    "itm_y": 619540,
+    "elevation_m": 40
   }
 ]

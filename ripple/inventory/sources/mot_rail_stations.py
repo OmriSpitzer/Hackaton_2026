@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ripple.inventory.context import AreaContext
+from ripple.inventory.context import AreaContext, text_matches_locality
 from ripple.inventory.draft import NodeDraft
 from ripple.inventory.geo import in_bbox, itm_to_wgs84
 from ripple.inventory.http import ckan_search, load_cached_json, save_cached_json
@@ -33,8 +33,8 @@ def collect_mot_rail_stations(context: AreaContext, records: list[dict] | None =
         name_hint = str(row.get("ASSET_NAME") or row.get("name") or "")
         if lat_f is not None and lon_f is not None and not in_bbox(lat_f, lon_f, context.bbox):
             continue
-        if lat_f is None and context.name not in name_hint and "נהרי" not in name_hint:
-            # Keep unmatched national rows out unless the context name appears.
+        if lat_f is None and not text_matches_locality(name_hint, context):
+            # Keep unmatched national rows out unless the current locality appears.
             if context.cbs_locality_code and name_hint:
                 continue
         raw_id = row.get("ASSET_NO") or row.get("station_id") or row.get("id")

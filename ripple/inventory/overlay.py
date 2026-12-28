@@ -402,15 +402,26 @@ def apply_ashkelon_aliases(context: AreaContext, drafts: list[NodeDraft]) -> lis
             hospital.lat, hospital.lon = 31.6619, 34.5597
     drafts[:] = [hospital] + [item for item in drafts if item is not hospital]
 
+    rails = [item for item in drafts if item.data_type == "rail_station"]
+    rail = next(
+        (item for item in rails if str(item.source_feature_id) in {"5900", "5900.0"}),
+        None,
+    ) or (rails[0] if rails else None)
+    if rail:
+        drafts[:] = [item for item in drafts if item.data_type != "rail_station" or item is rail]
+        rail.source_ids = tuple(dict.fromkeys(rail.source_ids + ("mot_rail_stations",)))
+
     rain = _find(drafts, lambda item: item.data_type == "rain_station")
-    if rain is None:
+    if rain is not None:
+        _rename(rain, "rain_station_ashkelon")
+    else:
         drafts.append(
             NodeDraft(
                 node_id="rain_station_ashkelon",
                 node_type="asset",
                 name="Ashkelon rain station",
                 data_type="rain_station",
-                source_ids=("ims_stations",),
+                source_ids=("historical_cases",),
                 lat=31.6685,
                 lon=34.5742,
                 cbs_locality_code=context.cbs_locality_code,

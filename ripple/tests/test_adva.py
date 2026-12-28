@@ -13,10 +13,13 @@ from ripple.inventory.arrows.geometry import address_matches_road
 from ripple.inventory.arrows.osm_topology import collect_osm_topology
 from ripple.inventory.arrows.power import collect_power_topology
 from ripple.inventory.arrows.templates import collect_consequence_templates
-from ripple.inventory.context import AreaContext
+from ripple.inventory.context import ASHKELON, NAHARIYA, AreaContext
 from ripple.inventory.coverage import build_coverage
 from ripple.inventory.draft import NodeDraft
+from ripple.inventory.sources.ims_stations import collect_ims_stations, fetch_ims_stations
+from ripple.inventory.sources.molsa_nursing_homes import collect_molsa_nursing_homes
 from ripple.inventory.sources.mosdot_edu import collect_mosdot_edu
+from ripple.inventory.sources.mot_rail_stations import collect_mot_rail_stations
 
 ROOT = Path(__file__).resolve().parents[2]
 GRAPH = ROOT / "ripple" / "data" / "graph" / "nahariya_2020.json"
@@ -427,7 +430,7 @@ class AdvaTests(unittest.TestCase):
 
     def test_coverage_matrix_lists_collected_and_missing_types(self):
         adva = make_adva()
-        payload = build_coverage(adva.list_nodes(), adva.graph.list_edges())
+        payload = build_coverage(adva.list_nodes(), adva.graph.list_edges(), graph_id=adva.graph.graph_id)
         nodes = {row["id"]: row for row in payload["nodes"]}
         edges = {row["id"]: row for row in payload["edges"]}
         self.assertIn("school", nodes)
@@ -506,6 +509,47 @@ class AdvaTests(unittest.TestCase):
         ]
         self.assertTrue(gaaton_parents)
         self.assertTrue(all(edge.source == "river_199511" for edge in gaaton_parents))
+
+    def test_ims_fallback_is_city_specific(self):
+        nahariya = fetch_ims_stations(NAHARIYA)
+        ashkelon = fetch_ims_stations(ASHKELON)
+        self.assertEqual(nahariya[0]["stn_num"], "110390")
+        self.assertEqual(ashkelon[0]["stn_num"], "141625")
+        self.assertEqual([draft.node_id for draft in collect_ims_stations(ASHKELON, nahariya)], [])
+        ashkelon_drafts = collect_ims_stations(ASHKELON, ashkelon)
+        self.assertEqual(len(ashkelon_drafts), 1)
+        self.assertEqual(ashkelon_drafts[0].source_feature_id, "141625")
+        self.assertIn("ims_stations", ashkelon_drafts[0].source_ids)
+
+    def test_mot_rail_matches_hebrew_locality_names(self):
+        records = [
+            {"ASSET_NO": 1600, "ASSET_NAME": "נהריה"},
+            {"ASSET_NO": 5900, "ASSET_NAME": "אשקלון"},
+            {"ASSET_NO": 3300, "ASSET_NAME": "נתניה"},
+        ]
+        nahariya = collect_mot_rail_stations(NAHARIYA, records)
+        ashkelon = collect_mot_rail_stations(ASHKELON, records)
+        self.assertEqual([draft.source_feature_id for draft in nahariya], ["1600"])
+        self.assertEqual([draft.source_feature_id for draft in ashkelon], ["5900"])
+
+    def test_molsa_city_match_stays_inside_the_current_city(self):
+        records = [
+            {"HomeName": "Nahariya home", "city": "נהריה"},
+            {"HomeName": "Ashkelon home", "city": "אשקלון"},
+        ]
+        nahariya = collect_molsa_nursing_homes(NAHARIYA, records)
+        ashkelon = collect_molsa_nursing_homes(ASHKELON, records)
+        self.assertEqual([draft.name for draft in nahariya], ["Nahariya home"])
+        self.assertEqual([draft.name for draft in ashkelon], ["Ashkelon home"])
+
+    def test_combined_coverage_uses_both_city_extracts(self):
+        graph = ROOT / "ripple" / "data" / "graph" / "nahariya_ashkelon.json"
+        adva = load_adva(str(graph), str(EXAMPLES), str(SOURCES))
+        payload = build_coverage(adva.list_nodes(), adva.graph.list_edges(), graph_id=adva.graph.graph_id)
+        nodes = {row["id"]: row for row in payload["nodes"]}
+        self.assertEqual(payload["scope"], "Nahariya and Ashkelon")
+        self.assertGreaterEqual(nodes["school"]["available"], nodes["school"]["count"])
+        self.assertGreater(nodes["school"]["available"], 184)
 
 
 if __name__ == "__main__":

@@ -388,7 +388,11 @@
       const labeled = new Set([...caseData.happened, ...caseData.did_not_happen.map(item => item.node_id)]);
       const extras = alerts.filter(alert => !labeled.has(alert.node_id));
       const hitRanks = replay.hit_node_ids.map(nodeId => rank[nodeId]).filter(Boolean).sort((a, b) => a - b);
-      const medianRank = hitRanks.length ? hitRanks[Math.floor(hitRanks.length / 2)] : "none";
+      const medianRank = !hitRanks.length
+        ? "none"
+        : hitRanks.length % 2
+          ? hitRanks[Math.floor(hitRanks.length / 2)]
+          : (hitRanks[hitRanks.length / 2 - 1] + hitRanks[hitRanks.length / 2]) / 2;
       const top25Hits = hitRanks.filter(value => value <= 25).length;
       const lateHits = hitRanks.filter(value => value > 25).length;
       const recall = happened.length ? replay.hit_node_ids.length / happened.length : 0;

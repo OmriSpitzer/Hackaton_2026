@@ -141,6 +141,59 @@
       ]
     },
     {
+      "node_id": "rail_station_5900",
+      "node_type": "asset",
+      "name": "אשקלון",
+      "lives": 4,
+      "money_nis": 25000000,
+      "geo_scope": "ashkelon",
+      "notify": [
+        "Israel_Railways",
+        "police"
+      ],
+      "value_basis": "estimate",
+      "evidence_ids": [],
+      "data_type": "rail_station",
+      "location": {
+        "lat": 31.675934,
+        "lon": 34.604492,
+        "geometry": "point",
+        "itm_x": 162632.02,
+        "itm_y": 620581.7,
+        "address": "אשקלון, Ashkelon",
+        "source_feature_id": "5900"
+      },
+      "source_ids": [
+        "mot_rail_stations",
+        "osm_hot"
+      ]
+    },
+    {
+      "node_id": "rain_station_ashkelon",
+      "node_type": "asset",
+      "name": "Ashqelon",
+      "lives": null,
+      "money_nis": null,
+      "geo_scope": "ashkelon",
+      "notify": [],
+      "value_basis": "estimate",
+      "evidence_ids": [],
+      "data_type": "rain_station",
+      "location": {
+        "lat": 31.6668,
+        "lon": 34.5968,
+        "geometry": "point",
+        "itm_x": 161830.0,
+        "itm_y": 619540.0,
+        "cbs_locality_code": 7100,
+        "source_feature_id": "141625",
+        "elevation_m": 40.0
+      },
+      "source_ids": [
+        "ims_stations"
+      ]
+    },
+    {
       "node_id": "school_10148",
       "node_type": "asset",
       "name": "פעוטון שרה\"לה",
@@ -12975,33 +13028,6 @@
       },
       "source_ids": [
         "elderly_housing_gis"
-      ]
-    },
-    {
-      "node_id": "osm_rail_station_2930618423",
-      "node_type": "asset",
-      "name": "Ashkelon",
-      "lives": 4,
-      "money_nis": 25000000,
-      "geo_scope": "ashkelon",
-      "notify": [
-        "Israel_Railways",
-        "police"
-      ],
-      "value_basis": "estimate",
-      "evidence_ids": [],
-      "data_type": "rail_station",
-      "location": {
-        "lat": 31.675934,
-        "lon": 34.604492,
-        "geometry": "point",
-        "itm_x": 162632.02,
-        "itm_y": 620581.7,
-        "address": "Ashkelon",
-        "source_feature_id": "node/2930618423"
-      },
-      "source_ids": [
-        "osm_hot"
       ]
     },
     {
@@ -74688,29 +74714,6 @@
       ]
     },
     {
-      "node_id": "rain_station_ashkelon",
-      "node_type": "asset",
-      "name": "Ashkelon rain station",
-      "lives": null,
-      "money_nis": null,
-      "geo_scope": "ashkelon",
-      "notify": [],
-      "value_basis": "estimate",
-      "evidence_ids": [],
-      "data_type": "rain_station",
-      "location": {
-        "lat": 31.6685,
-        "lon": 34.5742,
-        "geometry": "point",
-        "itm_x": 159754.71,
-        "itm_y": 619773.57,
-        "cbs_locality_code": 7100
-      },
-      "source_ids": [
-        "ims_stations"
-      ]
-    },
-    {
       "node_id": "ashkelon_november_storm",
       "node_type": "driver",
       "name": "Ashkelon November storm",
@@ -74722,11 +74725,11 @@
       "evidence_ids": [],
       "data_type": "driver",
       "location": {
-        "lat": 31.6685,
-        "lon": 34.5742,
+        "lat": 31.6668,
+        "lon": 34.5968,
         "geometry": "polygon",
-        "itm_x": 159754.71,
-        "itm_y": 619773.57,
+        "itm_x": 161896.93,
+        "itm_y": 619572.91,
         "cbs_locality_code": 7100
       },
       "source_ids": [
@@ -74753,11 +74756,11 @@
       ],
       "data_type": "hazard",
       "location": {
-        "lat": 31.6685,
-        "lon": 34.5742,
+        "lat": 31.6668,
+        "lon": 34.5968,
         "geometry": "polygon",
-        "itm_x": 159754.71,
-        "itm_y": 619773.57,
+        "itm_x": 161896.93,
+        "itm_y": 619572.91,
         "address": "Ashkelon",
         "cbs_locality_code": 7100
       },
@@ -74905,6 +74908,2742 @@
     }
   ],
   "edges": [
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_95999276",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_95999276",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_95999276",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_95999276",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_95999276",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_section_484328496",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328496",
+      "target": "rail_section_95999276",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_95999277",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_95999277",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_95999277",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_95999277",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_95999277",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_section_484328497",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328497",
+      "target": "rail_section_95999277",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_203247515",
+      "target": "rail_section_203247516",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_203247516",
+      "target": "rail_section_203247515",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_203247515",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_203247515",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_203247515",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_203247515",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_203247516",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_203247516",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_203247516",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_203247516",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_310449189",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_310449189",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_310449189",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_310449189",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_310449189",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_310449189",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_310449189",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_310449189",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_310449189",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_310449189",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_310449189",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_310449189",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_484328495",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328495",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_325076976",
+      "target": "rail_section_1320954560",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954560",
+      "target": "rail_section_325076976",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_412545598",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_412545599",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_412545600",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_484328495",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328495",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_section_1320954560",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954560",
+      "target": "rail_section_412545602",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_412545603",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_484328495",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328495",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_section_1320954560",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954560",
+      "target": "rail_section_412545605",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328494",
+      "target": "rail_section_1320550453",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550453",
+      "target": "rail_section_484328494",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328495",
+      "target": "rail_section_1320954560",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954560",
+      "target": "rail_section_484328495",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_484328496",
+      "target": "rail_section_1320954559",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954559",
+      "target": "rail_section_484328496",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320487410",
+      "target": "rail_section_1320711250",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711250",
+      "target": "rail_section_1320487410",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550453",
+      "target": "rail_section_1320550455",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550455",
+      "target": "rail_section_1320550453",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550453",
+      "target": "rail_section_1320550456",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550456",
+      "target": "rail_section_1320550453",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550454",
+      "target": "rail_section_1320550455",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550455",
+      "target": "rail_section_1320550454",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550454",
+      "target": "rail_section_1320550462",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550462",
+      "target": "rail_section_1320550454",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550455",
+      "target": "rail_section_1320550456",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550456",
+      "target": "rail_section_1320550455",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550458",
+      "target": "rail_section_1320550459",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550459",
+      "target": "rail_section_1320550458",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550459",
+      "target": "rail_section_1320550460",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550460",
+      "target": "rail_section_1320550459",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550459",
+      "target": "rail_section_1320550461",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550461",
+      "target": "rail_section_1320550459",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550460",
+      "target": "rail_section_1320550461",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320550461",
+      "target": "rail_section_1320550460",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711245",
+      "target": "rail_section_1320711246",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711246",
+      "target": "rail_section_1320711245",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711249",
+      "target": "rail_section_1320711250",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711250",
+      "target": "rail_section_1320711249",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711252",
+      "target": "rail_section_1320711255",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711255",
+      "target": "rail_section_1320711252",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711252",
+      "target": "rail_section_1320954556",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954556",
+      "target": "rail_section_1320711252",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711252",
+      "target": "rail_section_1320954558",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954558",
+      "target": "rail_section_1320711252",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711253",
+      "target": "rail_section_1320711255",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711255",
+      "target": "rail_section_1320711253",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711253",
+      "target": "rail_section_1320954556",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954556",
+      "target": "rail_section_1320711253",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711254",
+      "target": "rail_section_1320711255",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711255",
+      "target": "rail_section_1320711254",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320711271",
+      "target": "rail_section_1320958165",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320958165",
+      "target": "rail_section_1320711271",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954556",
+      "target": "rail_section_1320954558",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
+    {
+      "source": "rail_section_1320954558",
+      "target": "rail_section_1320954556",
+      "relation": "correlates",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.6,
+      "evidence_ids": [],
+      "severity_lives": 1.0,
+      "severity_money": 1.0,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot"
+      ],
+      "method": "osm_shared_endpoint"
+    },
     {
       "source": "river_section_529995083",
       "target": "river_section_1096359647",
@@ -247742,2742 +250481,6 @@
       "method": "osm_shared_endpoint"
     },
     {
-      "source": "rail_section_95999276",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_95999276",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999276",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_95999276",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999276",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_95999276",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999276",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_95999276",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999276",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_95999276",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999276",
-      "target": "rail_section_484328496",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328496",
-      "target": "rail_section_95999276",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_95999277",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_95999277",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_95999277",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_95999277",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_95999277",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "rail_section_484328497",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328497",
-      "target": "rail_section_95999277",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_203247515",
-      "target": "rail_section_203247516",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_203247516",
-      "target": "rail_section_203247515",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_203247515",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_203247515",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_203247515",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_203247515",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_203247516",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_203247516",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_203247516",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_203247516",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_310449189",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_310449189",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_310449189",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_310449189",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_310449189",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_310449189",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_310449189",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_310449189",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_310449189",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_310449189",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_310449189",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_310449189",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_484328495",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328495",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_325076976",
-      "target": "rail_section_1320954560",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954560",
-      "target": "rail_section_325076976",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_412545598",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_412545599",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_412545600",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_484328495",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328495",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "rail_section_1320954560",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954560",
-      "target": "rail_section_412545602",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_412545603",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_484328495",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328495",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "rail_section_1320954560",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954560",
-      "target": "rail_section_412545605",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328494",
-      "target": "rail_section_1320550453",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550453",
-      "target": "rail_section_484328494",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328495",
-      "target": "rail_section_1320954560",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954560",
-      "target": "rail_section_484328495",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_484328496",
-      "target": "rail_section_1320954559",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954559",
-      "target": "rail_section_484328496",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320487410",
-      "target": "rail_section_1320711250",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711250",
-      "target": "rail_section_1320487410",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550453",
-      "target": "rail_section_1320550455",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550455",
-      "target": "rail_section_1320550453",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550453",
-      "target": "rail_section_1320550456",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550456",
-      "target": "rail_section_1320550453",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550454",
-      "target": "rail_section_1320550455",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550455",
-      "target": "rail_section_1320550454",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550454",
-      "target": "rail_section_1320550462",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550462",
-      "target": "rail_section_1320550454",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550455",
-      "target": "rail_section_1320550456",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550456",
-      "target": "rail_section_1320550455",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550458",
-      "target": "rail_section_1320550459",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550459",
-      "target": "rail_section_1320550458",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550459",
-      "target": "rail_section_1320550460",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550460",
-      "target": "rail_section_1320550459",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550459",
-      "target": "rail_section_1320550461",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550461",
-      "target": "rail_section_1320550459",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550460",
-      "target": "rail_section_1320550461",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320550461",
-      "target": "rail_section_1320550460",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711245",
-      "target": "rail_section_1320711246",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711246",
-      "target": "rail_section_1320711245",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711249",
-      "target": "rail_section_1320711250",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711250",
-      "target": "rail_section_1320711249",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711252",
-      "target": "rail_section_1320711255",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711255",
-      "target": "rail_section_1320711252",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711252",
-      "target": "rail_section_1320954556",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954556",
-      "target": "rail_section_1320711252",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711252",
-      "target": "rail_section_1320954558",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954558",
-      "target": "rail_section_1320711252",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711253",
-      "target": "rail_section_1320711255",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711255",
-      "target": "rail_section_1320711253",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711253",
-      "target": "rail_section_1320954556",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954556",
-      "target": "rail_section_1320711253",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711254",
-      "target": "rail_section_1320711255",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711255",
-      "target": "rail_section_1320711254",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320711271",
-      "target": "rail_section_1320958165",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320958165",
-      "target": "rail_section_1320711271",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954556",
-      "target": "rail_section_1320954558",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
-      "source": "rail_section_1320954558",
-      "target": "rail_section_1320954556",
-      "relation": "correlates",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.6,
-      "evidence_ids": [],
-      "severity_lives": 1.0,
-      "severity_money": 1.0,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot"
-      ],
-      "method": "osm_shared_endpoint"
-    },
-    {
       "source": "river_section_174163780",
       "target": "rail_section_203247515",
       "relation": "causes",
@@ -251932,6 +251935,538 @@
       "evidence_ids": [],
       "severity_lives": 0.7,
       "severity_money": 0.9,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_169640934",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_963656629",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_1366048320",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_1060559700",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_801577229",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_801577228",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_1505872157",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_341400701",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_713512682",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_763373745",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_763373737",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_713512683",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_713512684",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_713512686",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "road_341400699",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_95999276",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.55,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_95999277",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.493,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_412545598",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.622,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_412545599",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.672,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_412545600",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.605,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_412545602",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.628,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_412545603",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.49,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_412545605",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.547,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_1320487410",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.365,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_1320550454",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.452,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_1320550456",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.412,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_1320550457",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.141,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
+      "value_basis": "theory",
+      "source_ids": [
+        "osm_topology",
+        "osm_hot",
+        "depth_damage"
+      ],
+      "method": "depth_damage"
+    },
+    {
+      "source": "rail_section_1320550462",
+      "target": "rail_station_5900",
+      "relation": "causes",
+      "chance": 0.12,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 0.72,
+      "evidence_ids": [],
+      "severity_lives": 0.4,
+      "severity_money": 0.8,
       "value_basis": "theory",
       "source_ids": [
         "osm_topology",
@@ -285419,538 +285954,6 @@
       "method": "depth_damage"
     },
     {
-      "source": "road_169640934",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_963656629",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_1366048320",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_1060559700",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_801577229",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_801577228",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_1505872157",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_341400701",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_713512682",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_763373745",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_763373737",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_713512683",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_713512684",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_713512686",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "road_341400699",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_95999276",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.55,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_95999277",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.493,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_412545598",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.622,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_412545599",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.672,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_412545600",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.605,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_412545602",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.628,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_412545603",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.49,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_412545605",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.547,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_1320487410",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.365,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_1320550454",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.452,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_1320550456",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.412,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_1320550457",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.141,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
-      "source": "rail_section_1320550462",
-      "target": "osm_rail_station_2930618423",
-      "relation": "causes",
-      "chance": 0.12,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 0.72,
-      "evidence_ids": [],
-      "severity_lives": 0.4,
-      "severity_money": 0.8,
-      "value_basis": "theory",
-      "source_ids": [
-        "osm_topology",
-        "osm_hot",
-        "depth_damage"
-      ],
-      "method": "depth_damage"
-    },
-    {
       "source": "road_206382478",
       "target": "barzilai_building_flood",
       "relation": "causes",
@@ -296450,6 +296453,40 @@
       "method": "locality_membership"
     },
     {
+      "source": "rail_station_5900",
+      "target": "locality_7100",
+      "relation": "located_in",
+      "chance": 0.99,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 1.0,
+      "evidence_ids": [],
+      "severity_lives": 0.0,
+      "severity_money": 0.0,
+      "value_basis": "documented",
+      "source_ids": [
+        "cbs_localities"
+      ],
+      "method": "locality_membership"
+    },
+    {
+      "source": "rain_station_ashkelon",
+      "target": "locality_7100",
+      "relation": "located_in",
+      "chance": 0.99,
+      "lag_hours": null,
+      "geo_scope": "ashkelon",
+      "confidence": 1.0,
+      "evidence_ids": [],
+      "severity_lives": 0.0,
+      "severity_money": 0.0,
+      "value_basis": "documented",
+      "source_ids": [
+        "cbs_localities"
+      ],
+      "method": "locality_membership"
+    },
+    {
       "source": "school_10148",
       "target": "locality_7100",
       "relation": "located_in",
@@ -303931,23 +303968,6 @@
     },
     {
       "source": "senior_home_בית_ספרא_יואל_13",
-      "target": "locality_7100",
-      "relation": "located_in",
-      "chance": 0.99,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 1.0,
-      "evidence_ids": [],
-      "severity_lives": 0.0,
-      "severity_money": 0.0,
-      "value_basis": "documented",
-      "source_ids": [
-        "cbs_localities"
-      ],
-      "method": "locality_membership"
-    },
-    {
-      "source": "osm_rail_station_2930618423",
       "target": "locality_7100",
       "relation": "located_in",
       "chance": 0.99,
@@ -342912,23 +342932,6 @@
     },
     {
       "source": "power_line_1383661715",
-      "target": "locality_7100",
-      "relation": "located_in",
-      "chance": 0.99,
-      "lag_hours": null,
-      "geo_scope": "ashkelon",
-      "confidence": 1.0,
-      "evidence_ids": [],
-      "severity_lives": 0.0,
-      "severity_money": 0.0,
-      "value_basis": "documented",
-      "source_ids": [
-        "cbs_localities"
-      ],
-      "method": "locality_membership"
-    },
-    {
-      "source": "rain_station_ashkelon",
       "target": "locality_7100",
       "relation": "located_in",
       "chance": 0.99,

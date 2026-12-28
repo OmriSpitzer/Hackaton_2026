@@ -94,7 +94,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, COMPARE_VIEW.read_bytes(), "text/html; charset=utf-8")
             return
         if path == "/api/coverage":
-            self._send(200, build_coverage(ADVA.list_nodes(), ADVA.graph.list_edges()))
+            self._send(
+                200,
+                build_coverage(
+                    ADVA.list_nodes(),
+                    ADVA.graph.list_edges(),
+                    graph_id=ADVA.graph.graph_id,
+                ),
+            )
             return
         if path == "/api/nodes":
             self._send(200, [asdict(node) for node in ADVA.list_nodes()])

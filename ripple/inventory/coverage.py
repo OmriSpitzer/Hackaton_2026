@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from ripple.inventory.context import NAHARIYA
+from ripple.inventory.context import ASHKELON, NAHARIYA, AreaContext
 from ripple.inventory.http import fetch_json
 from ripple.inventory.populate import populate_drafts
 
@@ -244,7 +244,19 @@ CKAN_COUNTRY_RESOURCES = {
 }
 
 _CKAN_TOTALS: dict[str, int | None] = {}
-_AVAILABLE_COUNTS: dict[str, int] | None = None
+_AVAILABLE_COUNTS: dict[tuple[str, ...], dict[str, int]] = {}
+
+GRAPH_CONTEXTS: dict[str, tuple[AreaContext, ...]] = {
+    "nahariya_2020": (NAHARIYA,),
+    "ashkelon_2015": (ASHKELON,),
+    "nahariya_ashkelon": (NAHARIYA, ASHKELON),
+}
+
+GRAPH_SCOPE_LABELS = {
+    "nahariya_2020": "Nahariya",
+    "ashkelon_2015": "Ashkelon",
+    "nahariya_ashkelon": "Nahariya and Ashkelon",
+}
 
 
 def _load_json(path: Path) -> Any:
@@ -318,12 +330,23 @@ def _ckan_total(resource_id: str) -> int | None:
     return _CKAN_TOTALS[resource_id]
 
 
-def _available_counts() -> dict[str, int]:
-    global _AVAILABLE_COUNTS
-    if _AVAILABLE_COUNTS is None:
-        drafts = populate_drafts(NAHARIYA)
-        _AVAILABLE_COUNTS = dict(Counter(draft.data_type for draft in drafts))
-    return _AVAILABLE_COUNTS
+def _contexts_for_graph(graph_id: str | None) -> tuple[AreaContext, ...]:
+    if graph_id and graph_id in GRAPH_CONTEXTS:
+        return GRAPH_CONTEXTS[graph_id]
+    return (NAHARIYA,)
+
+
+def _available_counts(graph_id: str | None = None) -> dict[str, int]:
+    contexts = _contexts_for_graph(graph_id)
+    cache_key = tuple(context.scope for context in contexts)
+    cached = _AVAILABLE_COUNTS.get(cache_key)
+    if cached is None:
+        counts: Counter[str] = Counter()
+        for context in contexts:
+            counts.update(draft.data_type for draft in populate_drafts(context))
+        cached = dict(counts)
+        _AVAILABLE_COUNTS[cache_key] = cached
+    return cached
 
 
 def _country_count(type_id: str) -> int | None:
@@ -336,12 +359,17 @@ def _country_count(type_id: str) -> int | None:
     return None
 
 
-def build_coverage(nodes: list[Any] | None = None, edges: list[Any] | None = None) -> dict[str, Any]:
+def build_coverage(
+    nodes: list[Any] | None = None,
+    edges: list[Any] | None = None,
+    graph_id: str | None = None,
+) -> dict[str, Any]:
     data_types = _load_json(DATA_TYPES_PATH)
     sources = _source_index(_load_json(SOURCES_PATH))
     node_counts = Counter(getattr(node, "data_type", None) or node.get("data_type") for node in (nodes or []))
     edge_counts = Counter(getattr(edge, "method", None) or edge.get("method") for edge in (edges or []))
-    available = _available_counts()
+    available = _available_counts(graph_id)
+    scope = GRAPH_SCOPE_LABELS.get(graph_id or "", "Nahariya")
 
     node_rows = []
     for item in data_types["types"]:
@@ -349,15 +377,15 @@ def build_coverage(nodes: list[Any] | None = None, edges: list[Any] | None = Non
         pipeline = NODE_PIPELINE.get(type_id, {})
         collected = int(node_counts.get(type_id, 0))
         if type_id in OVERLAY_TYPES:
-            nahariya_available = collected
+            local_available = collected
         else:
-            nahariya_available = int(available.get(type_id, 0))
+            local_available = int(available.get(type_id, 0))
         node_rows.append(
             {
                 "id": type_id,
                 "kind": item.get("kind"),
                 "count": collected,
-                "available": nahariya_available,
+                "available": local_available,
                 "country": _country_count(type_id),
                 "existence": _cell(pipeline.get("existence"), sources, "not collected"),
                 "enrichment": _cell(pipeline.get("enrichment"), sources, "none"),
@@ -387,6 +415,7 @@ def build_coverage(nodes: list[Any] | None = None, edges: list[Any] | None = Non
     return {
         "kinds": KIND_LABELS,
         "relations": ["causes", "correlates", "located_in"],
+        "scope": scope,
         "nodes": node_rows,
         "edges": edge_rows,
     }

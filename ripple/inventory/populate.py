@@ -44,6 +44,23 @@ KEEP_OUTSIDE_BBOX = {
 }
 
 
+def _merge_rail_stations(drafts: list[NodeDraft]) -> list[NodeDraft]:
+    rails = [draft for draft in drafts if draft.data_type == "rail_station"]
+    missing = [draft for draft in rails if draft.lat is None]
+    located = [draft for draft in rails if draft.lat is not None]
+    if len(missing) == 1 and located:
+        missing[0].enrich_from(located[0])
+        located[0].node_id = missing[0].node_id
+        located[0].source_ids = missing[0].source_ids
+        located[0].address = missing[0].address or located[0].address
+        if missing[0].source_feature_id:
+            located[0].source_feature_id = missing[0].source_feature_id
+        if missing[0].name:
+            located[0].name = missing[0].name
+        return [draft for draft in drafts if draft.data_type != "rail_station" or draft is missing[0]]
+    return drafts
+
+
 def _bbox_center(context: AreaContext) -> tuple[float, float] | None:
     if not context.bbox:
         return None
@@ -106,10 +123,17 @@ def populate_drafts(context: AreaContext) -> list[NodeDraft]:
             draft.lat, draft.lon = center
         draft.fill_coordinates()
         if draft.lat is None or draft.lon is None:
+            if draft.data_type == "rail_station":
+                kept.append(draft)
             continue
         if context.bbox and not in_bbox(draft.lat, draft.lon, context.bbox) and draft.data_type not in KEEP_OUTSIDE_BBOX:
             line = geometry.get(draft.source_feature_id or "", [])
             if draft.data_type != "river_section" or not line_intersects_bbox(line, context.bbox):
                 continue
         kept.append(draft)
-    return kept
+    kept = _merge_rail_stations(kept)
+    return [
+        draft
+        for draft in kept
+        if draft.data_type != "rail_station" or (draft.lat is not None and draft.lon is not None)
+    ]
