@@ -1,0 +1,30 @@
+[
+  {
+    "_id": 19,
+    "CompanyName": "עמיגור",
+    "CityCode": 9100,
+    "CityName": "נהריה",
+    "HomeName": "הגלעד",
+    "Address": "הגלעד 3",
+    "Zip": null,
+    "HousingUnits": 78,
+    "X": 209896.6617,
+    "Y": 767931.3258,
+    "Longitude": 35.10213424,
+    "Latitude": 33.00642875
+  },
+  {
+    "_id": 78,
+    "CompanyName": "עמידר",
+    "CityCode": 9100,
+    "CityName": "נהריה",
+    "HomeName": "רגום",
+    "Address": "דרך העצמאות 1",
+    "Zip": null,
+    "HousingUnits": 80,
+    "X": 209871.5407,
+    "Y": 768480.0256,
+    "Longitude": 35.10185969,
+    "Latitude": 33.011376
+  }
+]

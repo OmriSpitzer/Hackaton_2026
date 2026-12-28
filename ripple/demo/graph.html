@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Adva · graph viewer</title>
+  <style>
+    :root { font-family: Georgia, serif; color: #1b2430; background: #f4efe6; }
+    body { margin: 0; }
+    header { padding: 16px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 22px; }
+    a, button, select, input { font: inherit; }
+    button, a.button { background: #1f4e79; color: white; border: 0; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+    #layout { display: grid; grid-template-columns: 1fr 340px; min-height: calc(100vh - 70px); }
+    #canvas-wrap { overflow: auto; background: #d9e4ef; border-top: 1px solid #ddd; }
+    canvas { display: block; width: 100%; height: calc(100vh - 90px); }
+    aside { border-left: 1px solid #ddd; border-top: 1px solid #ddd; padding: 16px; background: white; overflow: auto; }
+    .muted { color: #5b6570; }
+    .legend span { display: inline-block; margin-right: 10px; }
+    .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; }
+    .pick { display: block; width: 100%; text-align: left; background: #f4efe6; color: #1b2430; margin: 4px 0; }
+    .pick.hit-node { outline: 2px solid #8a1c1c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Adva graph</h1>
+    <a class="button" href="/">Replay</a>
+    <a class="button" href="/catalog">Data coverage</a>
+    <label>Drop
+      <select id="drop-node"></select>
+    </label>
+    <button id="run-drop">Spread drop</button>
+    <button id="clear-drop">Clear highlight</button>
+    <span id="drop-status" class="muted"></span>
+    <label>Find <input id="filter" placeholder="node id or name"></label>
+    <div class="legend muted">
+      <span><i class="swatch" style="background:#6b4c9a"></i>driver</span>
+      <span><i class="swatch" style="background:#1c4f8a"></i>hazard</span>
+      <span><i class="swatch" style="background:#1f4e79"></i>asset</span>
+      <span><i class="swatch" style="background:#2f6f4e"></i>service</span>
+      <span><i class="swatch" style="background:#8a1c1c"></i>outcome</span>
+      <span><i class="swatch" style="background:#8a6a1c"></i>barrier</span>
+    </div>
+  </header>
+  <div id="layout">
+    <div id="canvas-wrap"><canvas id="canvas"></canvas></div>
+    <aside>
+      <h2 id="detail-title">Select a node or edge</h2>
+      <div id="detail" class="muted">Click a node to see data type, coordinates, address, lives, money, notify list, and sources. Click near an edge is not required; use the lists. Cascade nodes are outlined after a drop.</div>
+      <h3>Nodes</h3>
+      <div id="node-list"></div>
+      <h3>Edges</h3>
+      <div id="edge-list"></div>
+    </aside>
+  </div>
+  <script>
+    const COLORS = {
+      driver: "#6b4c9a",
+      hazard: "#1c4f8a",
+      asset: "#1f4e79",
+      service: "#2f6f4e",
+      outcome: "#8a1c1c",
+      barrier: "#8a6a1c"
+    };
+    let graph = { nodes: [], edges: [] };
+    let alertsById = {};
+    let projected = {};
+
+    function bounds(nodes) {
+      const lats = nodes.map(node => node.location.lat);
+      const lons = nodes.map(node => node.location.lon);
+      return {
+        minLat: Math.min(...lats),
+        maxLat: Math.max(...lats),
+        minLon: Math.min(...lons),
+        maxLon: Math.max(...lons)
+      };
+    }
+
+    function project() {
+      const canvas = document.getElementById("canvas");
+      const width = canvas.clientWidth || 900;
+      const height = canvas.clientHeight || 700;
+      canvas.width = width;
+      canvas.height = height;
+      const box = bounds(graph.nodes);
+      const pad = 24;
+      projected = {};
+      graph.nodes.forEach(node => {
+        const x = pad + (node.location.lon - box.minLon) / Math.max(0.0001, box.maxLon - box.minLon) * (width - pad * 2);
+        const y = pad + (box.maxLat - node.location.lat) / Math.max(0.0001, box.maxLat - box.minLat) * (height - pad * 2);
+        projected[node.node_id] = { x, y };
+      });
+    }
+
+    function draw() {
+      project();
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#eef4ea";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (Object.keys(alertsById).length) {
+        graph.edges.forEach(edge => {
+          if (!alertsById[edge.target]) return;
+          const from = projected[edge.source];
+          const to = projected[edge.target];
+          if (!from || !to) return;
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(to.x, to.y);
+          ctx.strokeStyle = "#8a1c1c";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        });
+      }
+      graph.nodes.forEach(node => {
+        const pos = projected[node.node_id];
+        ctx.beginPath();
+        ctx.fillStyle = COLORS[node.node_type] || "#1f4e79";
+        ctx.arc(pos.x, pos.y, alertsById[node.node_id] ? 5.5 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        if (alertsById[node.node_id]) {
+          ctx.strokeStyle = "#8a1c1c";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      });
+      const labels = [
+        "extreme_rain_western_galilee",
+        "gaaton_flood",
+        "road_26755670",
+        "road_28090254",
+        "road_26755876",
+        "road_54358399",
+        "road_116805919",
+        "nahariya_kindergarten",
+        "nahariya_elementary_school",
+        "nahariya_senior_home",
+        "galilee_medical_center",
+        "galilee_medical_center_access"
+      ];
+      ctx.font = "12px Georgia";
+      ctx.fillStyle = "#1b2430";
+      labels.forEach(nodeId => {
+        const node = graph.nodes.find(item => item.node_id === nodeId);
+        const pos = projected[nodeId];
+        if (!node || !pos) return;
+        ctx.fillText(node.name, pos.x + 7, pos.y - 6);
+      });
+      document.querySelectorAll(".pick").forEach(button => {
+        button.classList.toggle("hit-node", Boolean(alertsById[button.dataset.nodeId]));
+      });
+    }
+
+    function showNode(node) {
+      const alert = alertsById[node.node_id];
+      document.getElementById("detail-title").textContent = node.name;
+      document.getElementById("detail").innerHTML = `
+        <p><strong>Id:</strong> ${node.node_id}</p>
+        <p><strong>Type:</strong> ${node.node_type}</p>
+        <p><strong>Data type:</strong> ${node.data_type || "none"}</p>
+        <p><strong>Coordinates:</strong> ${node.location ? `${node.location.lat}, ${node.location.lon}` : "none"}</p>
+        <p><strong>ITM:</strong> ${node.location && node.location.itm_x != null ? `${node.location.itm_x}, ${node.location.itm_y}` : "none"}</p>
+        <p><strong>Address:</strong> ${node.location && node.location.address ? node.location.address : "none"}</p>
+        <p><strong>Geometry:</strong> ${node.location && node.location.geometry ? node.location.geometry : "none"}</p>
+        <p><strong>Inventory:</strong> ${node.inventory_status || "ready"}</p>
+        <p><strong>Lives:</strong> ${node.lives ?? "unvalued"}</p>
+        <p><strong>Money NIS:</strong> ${node.money_nis ?? "unvalued"}</p>
+        <p><strong>Basis:</strong> ${node.value_basis || "none"}</p>
+        <p><strong>Notify:</strong> ${(node.notify || []).join(", ") || "none"}</p>
+        <p><strong>Sources:</strong> ${(node.source_ids || []).join(", ") || "none"}</p>
+        <p><strong>Evidence:</strong> ${(node.evidence_ids || []).join(", ") || "none"}</p>
+        ${alert ? `<p><strong>Expected lives:</strong> ${alert.expected_lives}</p>
+        <p><strong>Expected NIS:</strong> ${alert.expected_money_nis}</p>
+        <p><strong>Path:</strong> ${alert.path.join(" → ")}</p>` : ""}
+      `;
+    }
+
+    function showEdge(edge) {
+      document.getElementById("detail-title").textContent = `${edge.source} → ${edge.target}`;
+      document.getElementById("detail").innerHTML = `
+        <p><strong>Relation:</strong> ${edge.relation}</p>
+        <p><strong>Chance:</strong> ${edge.chance}</p>
+        <p><strong>Severity lives:</strong> ${edge.severity_lives}</p>
+        <p><strong>Severity money:</strong> ${edge.severity_money}</p>
+        <p><strong>Lag hours:</strong> ${edge.lag_hours ?? "none"}</p>
+        <p><strong>Confidence:</strong> ${edge.confidence}</p>
+        <p><strong>Basis:</strong> ${edge.value_basis || "none"}</p>
+        <p><strong>Method:</strong> ${edge.method || "none"}</p>
+        <p><strong>Sources:</strong> ${(edge.source_ids || []).join(", ") || "none"}</p>
+        <p><strong>Evidence:</strong> ${(edge.evidence_ids || []).join(", ") || "none"}</p>
+      `;
+    }
+
+    function fillLists() {
+      const needle = (document.getElementById("filter").value || "").toLowerCase();
+      const nodes = graph.nodes.filter(node =>
+        !needle || node.node_id.toLowerCase().includes(needle) || (node.name || "").toLowerCase().includes(needle)
+      ).slice(0, 80);
+      document.getElementById("node-list").innerHTML = nodes.map(node =>
+        `<button class="pick" data-node-id="${node.node_id}">${node.node_id}</button>`
+      ).join("");
+      document.getElementById("edge-list").innerHTML = graph.edges.slice(0, 80).map((edge, index) =>
+        `<button class="pick" data-edge-index="${index}">${edge.source} → ${edge.target} (${edge.relation})</button>`
+      ).join("");
+      document.querySelectorAll("[data-node-id]").forEach(button => {
+        button.onclick = () => showNode(graph.nodes.find(node => node.node_id === button.dataset.nodeId));
+      });
+      document.querySelectorAll("[data-edge-index]").forEach(button => {
+        button.onclick = () => showEdge(graph.edges[Number(button.dataset.edgeIndex)]);
+      });
+      document.querySelectorAll(".pick").forEach(button => {
+        button.classList.toggle("hit-node", Boolean(alertsById[button.dataset.nodeId]));
+      });
+    }
+
+    async function loadGraph() {
+      const response = await fetch("/api/graph");
+      graph = await response.json();
+      const select = document.getElementById("drop-node");
+      select.innerHTML = graph.nodes.map(node => `<option value="${node.node_id}">${node.node_id}</option>`).join("");
+      select.value = "extreme_rain_western_galilee";
+      fillLists();
+      draw();
+    }
+
+    document.getElementById("canvas").onclick = event => {
+      const canvas = document.getElementById("canvas");
+      const rect = canvas.getBoundingClientRect();
+      const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+      let best = null;
+      let bestDist = 12;
+      graph.nodes.forEach(node => {
+        const pos = projected[node.node_id];
+        const dist = Math.hypot(pos.x - x, pos.y - y);
+        if (dist < bestDist) {
+          best = node;
+          bestDist = dist;
+        }
+      });
+      if (best) showNode(best);
+    };
+    document.getElementById("filter").oninput = fillLists;
+    document.getElementById("run-drop").onclick = async () => {
+      const node_id = document.getElementById("drop-node").value;
+      const response = await fetch("/api/drop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ node_id, timestamp: new Date().toISOString(), source: "graph-viewer" })
+      });
+      const alerts = await response.json();
+      alertsById = Object.fromEntries(alerts.map(alert => [alert.node_id, alert]));
+      document.getElementById("drop-status").textContent = `${alerts.length} alerts`;
+      draw();
+    };
+    document.getElementById("clear-drop").onclick = () => {
+      alertsById = {};
+      document.getElementById("drop-status").textContent = "";
+      draw();
+    };
+    window.addEventListener("resize", draw);
+    loadGraph();
+  </script>
+</body>
+</html>

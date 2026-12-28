@@ -1,0 +1,58 @@
+{
+  "case_id": "ayalon_1991_2013",
+  "title": "Ayalon corridor floods, winter 1991-92 and 8 January 2013",
+  "date_start": "1991-12-01",
+  "date_end": "2013-01-08",
+  "place": "Tel Aviv / Gush Dan",
+  "summary": "Rain over the Judean Hills and Gush Dan overflowed Nahal Ayalon, flooded Highway 20, and cut the central rail corridor.",
+  "first_drop": {
+    "node_id": "judean_hills_rain",
+    "timestamp": "1991-12-25T00:00:00+02:00",
+    "source": "IMS / State Comptroller",
+    "severity": 0.9,
+    "description": "Wettest December in about 130 years; Ayalon canal overflowed."
+  },
+  "ripple_steps": [
+    {
+      "node_id": "ayalon_overflow",
+      "from_node_id": "judean_hills_rain",
+      "relation": "causes",
+      "description": "Ayalon and lower Yarkon overflowed into the transport corridor."
+    },
+    {
+      "node_id": "highway_20_closed",
+      "from_node_id": "ayalon_overflow",
+      "relation": "causes",
+      "description": "Highway 20 closed; about 140 cars trapped in the first 1991 flood."
+    },
+    {
+      "node_id": "ayalon_rail_cut",
+      "from_node_id": "ayalon_overflow",
+      "relation": "causes",
+      "description": "Central railway corridor disrupted; in 2013 service stopped between HaHagana and HaShalom."
+    }
+  ],
+  "happened": [
+    "judean_hills_rain",
+    "ayalon_overflow",
+    "highway_20_closed",
+    "ayalon_rail_cut"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "national_desalination",
+      "reason": "Ayalon flooding is a Gush Dan transport ripple, not a national water-production failure."
+    }
+  ],
+  "sources": [
+    {
+      "title": "State Comptroller 1993: Ayalon canal planning, operation, and maintenance",
+      "url": "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/special/special_2004-1990/1993-Ayalon/1993-Ayalon-002.pdf"
+    },
+    {
+      "title": "Ayalon flooded; rail split north from south, 8 January 2013",
+      "url": "https://www.ynet.co.il/articles/0,7340,L-4329866,00.html"
+    }
+  ],
+  "notes": "This is the winter 1991-92 Ayalon case. It is not the March 1991 Nahal Be'er Sheva flood."
+}

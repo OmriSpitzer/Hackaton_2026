@@ -1,0 +1,59 @@
+{
+  "case_id": "herzliya_glilot_2020_11_26",
+  "title": "Herzliya / Glilot flood, 26 November 2020",
+  "date_start": "2020-11-26",
+  "date_end": "2020-11-26",
+  "place": "Herzliya, Glilot, central coast",
+  "summary": "Coastal downpour flooded Herzliya station, closed Route 2 at Glilot, and caused a Bnei Brak outage after a pole collapse.",
+  "first_drop": {
+    "node_id": "coastal_downpour_nov2020",
+    "timestamp": "2020-11-26T06:00:00+02:00",
+    "source": "IMS / news",
+    "severity": 0.85
+  },
+  "ripple_steps": [
+    {
+      "node_id": "herzliya_station_flood",
+      "from_node_id": "coastal_downpour_nov2020",
+      "relation": "causes",
+      "description": "Herzliya railway station flooded; passengers rescued by raft."
+    },
+    {
+      "node_id": "glilot_route2_closed",
+      "from_node_id": "coastal_downpour_nov2020",
+      "relation": "causes",
+      "description": "Glilot interchange and Route 2 closed."
+    },
+    {
+      "node_id": "bnei_brak_outage",
+      "from_node_id": "coastal_downpour_nov2020",
+      "relation": "causes",
+      "description": "Power outages in Bnei Brak after an electricity pole collapsed."
+    },
+    {
+      "node_id": "ashkelon_sinkhole",
+      "from_node_id": "coastal_downpour_nov2020",
+      "relation": "causes",
+      "description": "A road in Ashkelon collapsed into a sinkhole."
+    }
+  ],
+  "happened": [
+    "coastal_downpour_nov2020",
+    "herzliya_station_flood",
+    "glilot_route2_closed",
+    "bnei_brak_outage",
+    "ashkelon_sinkhole"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "national_desalination",
+      "reason": "Local station and road flooding did not stop national desalination."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Heavy rains batter central Israel, cause flooding in cities, highways",
+      "url": "https://www.timesofisrael.com/heavy-rains-batter-central-israel-cause-flooding-in-cities-highways/"
+    }
+  ]
+}

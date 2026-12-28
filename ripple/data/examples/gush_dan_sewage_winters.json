@@ -1,0 +1,62 @@
+{
+  "case_id": "gush_dan_sewage_winters",
+  "title": "Gush Dan combined-sewer overflow, recurring winters",
+  "date_start": "2020-11-04",
+  "date_end": "2022-02-10",
+  "place": "Tel Aviv / Gush Dan",
+  "summary": "Heavy rain enters combined sewers, Shafdan overflows or discharges to sea, beaches close. Shafdan also supplies most northern-Negev irrigation water.",
+  "first_drop": {
+    "node_id": "gush_dan_heavy_rain",
+    "timestamp": "2020-11-04T00:00:00+02:00",
+    "source": "IMS / Igudan",
+    "severity": 0.8
+  },
+  "ripple_steps": [
+    {
+      "node_id": "combined_sewer_overload",
+      "from_node_id": "gush_dan_heavy_rain",
+      "relation": "causes",
+      "description": "Stormwater enters sewage collectors."
+    },
+    {
+      "node_id": "shafdan_sea_discharge",
+      "from_node_id": "combined_sewer_overload",
+      "relation": "causes",
+      "description": "Emergency discharge of diluted sewage to the sea, including Reading outlet."
+    },
+    {
+      "node_id": "tel_aviv_beach_closure",
+      "from_node_id": "shafdan_sea_discharge",
+      "relation": "causes",
+      "description": "Health Ministry warned against bathing; beaches closed."
+    },
+    {
+      "node_id": "negev_irrigation_dependence",
+      "from_node_id": "shafdan_sea_discharge",
+      "relation": "depends_on",
+      "description": "About 70% of northern Negev farmland is irrigated with Shafdan water; treatment stress is a farm-water risk."
+    }
+  ],
+  "happened": [
+    "gush_dan_heavy_rain",
+    "combined_sewer_overload",
+    "shafdan_sea_discharge",
+    "tel_aviv_beach_closure"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "negev_irrigation_halt_2020",
+      "reason": "Beach discharge happened; a full irrigation halt was not reported in the November 2020 event."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sewage paints Tel Aviv seashore black after heavy rains",
+      "url": "https://www.ynetnews.com/environment/article/rye800cWFD"
+    },
+    {
+      "title": "Igudan / Shafdan overview",
+      "url": "https://www.igudan.org.il/en/home-page/"
+    }
+  ]
+}

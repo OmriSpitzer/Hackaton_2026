@@ -1,0 +1,71 @@
+{
+  "case_id": "israel_storm_2020_01_04",
+  "title": "National storm of 4-9 January 2020",
+  "date_start": "2020-01-04",
+  "date_end": "2020-01-09",
+  "place": "Israel, nationwide",
+  "summary": "The same multi-day storm that hit Nahariya also caused a fatal Tel Aviv elevator flood, an Ashdod blackout, and a national EMS surge.",
+  "first_drop": {
+    "node_id": "extreme_rain_national_jan2020",
+    "timestamp": "2020-01-04T10:00:00+02:00",
+    "source": "IMS / news",
+    "severity": 0.9,
+    "description": "Record rainfall across northern and central Israel."
+  },
+  "ripple_steps": [
+    {
+      "node_id": "tel_aviv_basement_flood",
+      "from_node_id": "extreme_rain_national_jan2020",
+      "relation": "causes",
+      "description": "Basement flooding in south Tel Aviv."
+    },
+    {
+      "node_id": "tel_aviv_elevator_power_loss",
+      "from_node_id": "extreme_rain_national_jan2020",
+      "relation": "causes",
+      "description": "Elevator stuck, possibly after a power cut, then flooded."
+    },
+    {
+      "node_id": "tel_aviv_elevator_deaths",
+      "from_node_id": "tel_aviv_basement_flood",
+      "relation": "causes",
+      "description": "Two people drowned; rescue took 30-60 minutes."
+    },
+    {
+      "node_id": "ashdod_power_outage",
+      "from_node_id": "extreme_rain_national_jan2020",
+      "relation": "causes",
+      "description": "Wind and storm left about 60,000 people in Ashdod without electricity; restored by evening."
+    },
+    {
+      "node_id": "mda_national_surge",
+      "from_node_id": "extreme_rain_national_jan2020",
+      "relation": "causes",
+      "description": "MDA received more than 5,000 calls by midday 9 January and transported 200-300 people to hospitals."
+    }
+  ],
+  "happened": [
+    "extreme_rain_national_jan2020",
+    "tel_aviv_basement_flood",
+    "tel_aviv_elevator_power_loss",
+    "tel_aviv_elevator_deaths",
+    "ashdod_power_outage",
+    "mda_national_surge"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "national_desalination",
+      "reason": "The storm caused local urban flooding and outages, not a national desalination shutdown."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Two die in flooded elevator as downpours hit central Israel",
+      "url": "https://www.timesofisrael.com/streets-flood-as-central-israel-lashed-by-downpour-snow-falls-in-parts-of-north/"
+    },
+    {
+      "title": "Major floods and storm in Israel leave seven dead",
+      "url": "https://www.jns.org/culture-and-society/major-floods-and-storm-in-israel-leaves-seven-dead-major-damage-across-country"
+    }
+  ]
+}

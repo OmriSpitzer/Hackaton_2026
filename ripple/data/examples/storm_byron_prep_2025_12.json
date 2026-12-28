@@ -1,0 +1,50 @@
+{
+  "case_id": "storm_byron_prep_2025_12",
+  "title": "Storm Byron hospital preparedness order, December 2025",
+  "date_start": "2025-12-09",
+  "date_end": "2025-12-11",
+  "place": "Israel, hospitals nationwide",
+  "summary": "The Health Ministry ordered hospitals to hold three days of fuel, water, medical gases, and backup, citing power cuts, floods, road closures, and delayed MDA.",
+  "first_drop": {
+    "node_id": "storm_byron_warning",
+    "timestamp": "2025-12-09T12:00:00+02:00",
+    "source": "Health Ministry / IMS",
+    "severity": 0.8
+  },
+  "ripple_steps": [
+    {
+      "node_id": "hospital_independent_ops_order",
+      "from_node_id": "storm_byron_warning",
+      "relation": "causes",
+      "description": "Hospitals told to prepare for three days of independent operation."
+    },
+    {
+      "node_id": "hospital_fuel_road_risk",
+      "from_node_id": "storm_byron_warning",
+      "relation": "depends_on",
+      "description": "Road closures threaten generator fuel delivery and staff arrival."
+    },
+    {
+      "node_id": "home_ventilated_patients",
+      "from_node_id": "storm_byron_warning",
+      "relation": "depends_on",
+      "description": "HMOs told to contact home-ventilated, dialysis, and elderly patients before outages."
+    }
+  ],
+  "happened": [
+    "storm_byron_warning",
+    "hospital_independent_ops_order"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "nationwide_hospital_shutdown",
+      "reason": "The order was preparedness. A nationwide hospital shutdown was not the reported outcome."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Health Ministry emergency guidelines for hospitals ahead of Storm Byron",
+      "url": "https://www.walla.co.il/news/israel/3800302"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Adva location types",
+  "types": [
+    {
+      "id": "wgs84",
+      "fields": ["lat", "lon"],
+      "crs": "EPSG:4326",
+      "required": "every node",
+      "source_ids": ["ims_stations", "moh_health_facilities", "elderly_housing_gis", "osm_hot", "govmap"]
+    },
+    {
+      "id": "itm",
+      "fields": ["itm_x", "itm_y"],
+      "crs": "EPSG:2039",
+      "required": "when the source publishes ITM",
+      "source_ids": ["ims_stations", "water_authority_stations", "moe_schools", "cbs_localities", "mot_rail_stations", "mot_bridges"]
+    },
+    {
+      "id": "address",
+      "fields": ["address"],
+      "crs": null,
+      "required": "buildings and named facilities when the source has it",
+      "source_ids": ["moh_health_facilities", "molsa_nursing_homes", "elderly_housing_gis", "maagal"]
+    },
+    {
+      "id": "geometry",
+      "fields": ["geometry"],
+      "values": ["point", "line", "polygon"],
+      "crs": null,
+      "required": "every located node; roads, rivers, trails, power lines, and drainage channels use line; basins, reservoirs, and localities may use polygon; towers, gauges, bridges, and buildings use point",
+      "source_ids": ["mapi_rivers", "mot_roadnumbers", "osm_hot", "osm_power"]
+    },
+    {
+      "id": "cbs_locality_code",
+      "fields": ["cbs_locality_code"],
+      "crs": null,
+      "required": "locality nodes and facilities that publish a CBS code",
+      "source_ids": ["cbs_localities", "moe_schools", "elderly_housing_gis"]
+    },
+    {
+      "id": "maagal_id",
+      "fields": ["maagal_id"],
+      "crs": null,
+      "required": "when a Maagal id exists for the road, building, address, or junction",
+      "source_ids": ["maagal", "govmap"]
+    },
+    {
+      "id": "source_feature_id",
+      "fields": ["source_feature_id"],
+      "crs": null,
+      "required": "when the supplying dataset has an official feature id",
+      "source_ids": ["water_authority_streams", "water_authority_stations", "ims_stations", "moe_schools", "moh_hospital_directory"]
+    },
+    {
+      "id": "elevation_m",
+      "fields": ["elevation_m"],
+      "crs": null,
+      "required": "optional",
+      "source_ids": ["ims_stations", "cbs_localities"]
+    },
+    {
+      "id": "geo_scope",
+      "fields": ["geo_scope"],
+      "crs": null,
+      "required": "coarse replay grouping label",
+      "source_ids": ["historical_cases"]
+    }
+  ],
+  "rules": [
+    "Coordinates always",
+    "Address when the node is a building or named facility",
+    "Convert ITM to WGS84 when only ITM is published, and keep both",
+    "A representative point is required even for line and polygon nodes"
+  ]
+}

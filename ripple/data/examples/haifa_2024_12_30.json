@@ -1,0 +1,51 @@
+{
+  "case_id": "haifa_2024_12_30",
+  "title": "Haifa record rain, 30 December 2024, negative control",
+  "date_start": "2024-12-30",
+  "date_end": "2024-12-31",
+  "place": "Haifa",
+  "summary": "Haifa received 186 mm in five days, a 55-year record. The municipality reported no floods, injuries, or unusual incidents, unlike Ashdod and Netanya the same week.",
+  "first_drop": {
+    "node_id": "haifa_record_rain_dec2024",
+    "timestamp": "2024-12-30T08:00:00+02:00",
+    "source": "Haifa municipality / IMS",
+    "severity": 0.85
+  },
+  "ripple_steps": [
+    {
+      "node_id": "ashdod_street_flood_dec2024",
+      "from_node_id": "coastal_storm_dec2024",
+      "relation": "common_cause",
+      "description": "Same national storm flooded Ashdod streets and closed roads."
+    },
+    {
+      "node_id": "netanya_street_flood_dec2024",
+      "from_node_id": "coastal_storm_dec2024",
+      "relation": "common_cause",
+      "description": "Netanya streets flooded; a resident rescued from a car roof."
+    }
+  ],
+  "happened": [
+    "haifa_record_rain_dec2024",
+    "coastal_storm_dec2024",
+    "ashdod_street_flood_dec2024",
+    "netanya_street_flood_dec2024"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "haifa_urban_flood_dec2024",
+      "reason": "Haifa municipality said advance preparation kept the city without floods or casualties despite record rain."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Haifa 55-year rain record; Netanya rescues",
+      "url": "https://www.ynet.co.il/news/article/hkefsbx8yg"
+    },
+    {
+      "title": "Record-breaking rainfall paralyzes Israel's coastal region",
+      "url": "https://www.israelhayom.com/2024/12/31/record-breaking-rainfall-paralyzes-israels-coastal-region/"
+    }
+  ],
+  "notes": "Useful negative control: similar rain class, weaker ripple where barriers held."
+}
