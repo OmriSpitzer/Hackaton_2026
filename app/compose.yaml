@@ -4,7 +4,7 @@ services:
       context: .
       args:
         APP_NAME: ${APP_NAME:-app}
-        APP_VERSION: ${APP_VERSION:-0.2}
+        APP_VERSION: ${APP_VERSION:-0.3}
         PORT: ${PORT:-3000}
         NODE_ENV: ${NODE_ENV:-production}
         ADVA_SERVER_URL: ${ADVA_SERVER_URL:-http://host.docker.internal:8000}
@@ -14,10 +14,10 @@ services:
       - "${PORT:-3000}:${PORT:-3000}"
     environment:
       APP_NAME: ${APP_NAME:-app}
-      APP_VERSION: ${APP_VERSION:-0.2}
+      APP_VERSION: ${APP_VERSION:-0.3}
       PORT: ${PORT:-3000}
       NODE_ENV: ${NODE_ENV:-production}
-      ADVA_SERVER_URL: ${ADVA_SERVER_URL:-http://host.docker.internal:8000}
+      ADVA_SERVER_URL: http://host.docker.internal:8000
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped

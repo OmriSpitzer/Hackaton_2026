@@ -139,4 +139,14 @@ Put settings in `.env`. Do not commit `.env`.
 | `MONGO_PASSWORD` | MongoDB password |
 | `MONGO_DB` | MongoDB database name |
 
-Startup opens the connection and applies the User collection schema. Notification storage comes later.
+Startup opens the connection and runs `initialize_database` in `db/initialize.py`, which applies the User collection schema and seeds the demo users. Seeding is idempotent, so restarts do not duplicate users. Notification storage comes later.
+
+## Seed users
+
+On first start the service creates three users if they do not already exist. Passwords are for local and demo use only.
+
+| Username | Password | `auth_level` |
+| --- | --- | --- |
+| `hamal` | `123` | `0` (admin / חמ"ל) |
+| `naharia_police` | `123` | `1` (user) |
+| `pikud_haoref` | `123` | `1` (user) |

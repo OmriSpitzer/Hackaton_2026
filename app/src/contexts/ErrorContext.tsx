@@ -1,11 +1,17 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
-const ErrorContext = createContext(null);
+interface ErrorContextValue {
+  error: string;
+  setError: (nextError: string) => void;
+  clearError: () => void;
+}
 
-export function ErrorProvider({ children }) {
+const ErrorContext = createContext<ErrorContextValue | null>(null);
+
+export function ErrorProvider({ children }: { children: ReactNode }) {
   const [error, setErrorState] = useState("");
 
-  const setError = useCallback((nextError) => {
+  const setError = useCallback((nextError: string) => {
     setErrorState(nextError || "");
   }, []);
 

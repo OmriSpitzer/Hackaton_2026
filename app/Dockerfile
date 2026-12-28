@@ -11,7 +11,7 @@ RUN npm run build
 FROM node:22-alpine
 
 ARG APP_NAME=app
-ARG APP_VERSION=0.2
+ARG APP_VERSION=0.3
 ARG PORT=3000
 ARG NODE_ENV=production
 ARG ADVA_SERVER_URL=http://localhost:8000
