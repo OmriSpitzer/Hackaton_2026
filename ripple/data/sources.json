@@ -1,0 +1,405 @@
+{
+  "inbound": [
+    {
+      "id": "noaa_enso",
+      "name": "NOAA CPC ENSO / ONI",
+      "learns": "El Nino / La Nina driver state",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php"
+    },
+    {
+      "id": "ims",
+      "name": "Israel Meteorological Service",
+      "learns": "Rain observations, warnings, accumulated rain",
+      "url": "https://ims.gov.il/en/AccumulatedRain"
+    },
+    {
+      "id": "data_gov_rain",
+      "name": "data.gov.il IMS rain tables",
+      "learns": "Station rain history",
+      "url": "https://data.gov.il"
+    },
+    {
+      "id": "water_authority",
+      "name": "Water Authority hydrometric network",
+      "learns": "River discharge and flood peaks",
+      "url": "https://floods.online"
+    },
+    {
+      "id": "police_closures",
+      "name": "Israel Police road closures",
+      "learns": "Road closures and flood traffic control"
+    },
+    {
+      "id": "rail",
+      "name": "Israel Railways updates",
+      "learns": "Station and line suspensions",
+      "url": "https://www.rail.co.il/updates"
+    },
+    {
+      "id": "iec",
+      "name": "IEC outage portal",
+      "learns": "Power outages, partial public coverage",
+      "url": "https://eoutages.iec.co.il/"
+    },
+    {
+      "id": "oref",
+      "name": "Home Front Command",
+      "learns": "Civil alerts",
+      "url": "https://www.oref.org.il/"
+    },
+    {
+      "id": "mda_news",
+      "name": "MDA / news / after-action reports",
+      "learns": "EMS surge and rescue outcomes; live MDA is mostly closed"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "ims_stations",
+      "name": "IMS station table",
+      "publisher": "Israel Meteorological Service",
+      "url": "https://data.gov.il/he/datasets/meteorological_service/481",
+      "data_types": ["rain_station"],
+      "location_types": ["wgs84", "itm", "elevation_m", "source_feature_id"],
+      "fields": ["stn_num", "stn_name", "stn_lat", "stn_long", "isr_grid_X", "isr_grid_Y", "stn_hgt"],
+      "notes": "Station id plus WGS84 and ITM."
+    },
+    {
+      "id": "water_authority_stations",
+      "name": "Water Authority hydrometric stations",
+      "publisher": "Water Authority",
+      "url": "https://data.gov.il/he/datasets/water_authority/hydro_station",
+      "data_types": ["hydrometric_station", "drainage_basin"],
+      "location_types": ["itm", "source_feature_id"],
+      "fields": ["station_id", "hebrew_name", "english_name", "catchment_km2", "itm_x", "itm_y", "basin", "status"],
+      "notes": "Published X/Y are ITM even though the column labels say latitude. Convert to WGS84 and keep both."
+    },
+    {
+      "id": "water_authority_streams",
+      "name": "Water Authority named streams",
+      "publisher": "Water Authority",
+      "url": "https://data.gov.il/he/datasets/water_authority/streams",
+      "data_types": ["river", "drainage_basin"],
+      "location_types": ["source_feature_id"],
+      "fields": ["stream_id", "stream_name", "downstream_river", "basin", "catchment_km2"],
+      "notes": "Named נחלים with downstream links. Geometry comes from the Survey of Israel rivers layer."
+    },
+    {
+      "id": "mapi_rivers",
+      "name": "Survey of Israel rivers GIS",
+      "publisher": "Survey of Israel",
+      "url": "https://data.gov.il/he/datasets/israel_mapping_center/rivers",
+      "data_types": ["river", "river_section", "drainage_channel", "culvert"],
+      "location_types": ["geometry", "source_feature_id"],
+      "fields": ["FNAME1", "FTYPE_DESC", "FSTATUS_DE", "STRM_ORD_1", "SHAPE_LEN"],
+      "notes": "Stream geometry, type, flow status, and Strahler order. Split long rivers into sections."
+    },
+    {
+      "id": "water_authority_peaks",
+      "name": "Water Authority peak discharge",
+      "publisher": "Water Authority",
+      "url": "https://data.gov.il/he/datasets/water_authority/hisoricalmaxdischarge",
+      "data_types": ["hydrometric_station", "live_drop"],
+      "location_types": ["source_feature_id"],
+      "fields": ["station_id", "peak_discharge", "date"],
+      "notes": "Historical flood peaks used as drops and evidence."
+    },
+    {
+      "id": "floods_online",
+      "name": "Live river flow",
+      "publisher": "Water Authority",
+      "url": "https://floods.online",
+      "data_types": ["hydrometric_station", "live_drop"],
+      "location_types": ["source_feature_id"],
+      "fields": ["station", "discharge", "forecast"],
+      "notes": "Live river flows and flood forecasts."
+    },
+    {
+      "id": "govmap_streams",
+      "name": "GovMap streams WMS",
+      "publisher": "Survey of Israel",
+      "url": "https://www.govmap.gov.il/",
+      "data_types": ["river", "river_section"],
+      "location_types": ["geometry", "wgs84"],
+      "fields": ["water_flow"],
+      "notes": "WMS layer water_flow."
+    },
+    {
+      "id": "moe_schools",
+      "name": "Education institutions",
+      "publisher": "Survey of Israel / Ministry of Education",
+      "url": "https://data.gov.il/he/datasets/israel_mapping_center/school",
+      "data_types": ["school"],
+      "location_types": ["itm", "cbs_locality_code", "source_feature_id"],
+      "fields": ["UNIQ_ID", "SETL_CODE", "SETL_NAME", "NAME", "USG_CODE", "X", "Y"],
+      "notes": "Kindergartens and schools with ITM coordinates."
+    },
+    {
+      "id": "mosdot_edu",
+      "name": "Ministry of Education institutions with coordinates",
+      "publisher": "Ministry of Education",
+      "url": "https://data.gov.il/he/datasets/ministry_of_education/mosdot_edu",
+      "data_types": ["school"],
+      "location_types": ["itm", "cbs_locality_code", "source_feature_id"],
+      "fields": ["SEMEL_MOSAD", "SHEM_MOSAD", "SEMEL_ISHUV_PNIM", "TEUR_TAT_SUG_MISGERET", "X", "Y"],
+      "notes": "Current official and recognized institutions, including daycares, kindergartens, and schools."
+    },
+    {
+      "id": "moh_health_facilities",
+      "name": "Health facilities",
+      "publisher": "Ministry of Health",
+      "url": "https://data.gov.il/he/datasets/beer-sheva/health-br7",
+      "data_types": ["hospital", "clinic"],
+      "location_types": ["wgs84", "address"],
+      "fields": ["name", "address", "lat", "lon"],
+      "notes": "Clinics and health centers with address and WGS84."
+    },
+    {
+      "id": "moh_hospital_directory",
+      "name": "Hospital directory",
+      "publisher": "Ministry of Health",
+      "url": "https://www.gov.il/he/departments/dynamiccollectors/health-centers-list-db",
+      "data_types": ["hospital"],
+      "location_types": ["source_feature_id"],
+      "fields": ["Hospital_Code", "Heb_Description_Hospital", "Eng_Description_Hospital", "Type"],
+      "notes": "Hospital code and name. No coordinates; join to a located facility source."
+    },
+    {
+      "id": "molsa_nursing_homes",
+      "name": "Welfare nursing homes",
+      "publisher": "Ministry of Welfare and Social Affairs",
+      "url": "https://data.gov.il/he/datasets/ministry_of_social_affairs/molsa-outerhomes-elderly-ar",
+      "data_types": ["senior_home"],
+      "location_types": ["address"],
+      "fields": ["name", "address", "city", "phone"],
+      "notes": "Licensed nursing homes with address and no coordinates."
+    },
+    {
+      "id": "elderly_housing_gis",
+      "name": "Elderly housing GIS",
+      "publisher": "Ministry of Construction and Housing",
+      "url": "https://data.gov.il/he/datasets/ministry_of_housing/hostelsgis",
+      "data_types": ["senior_home"],
+      "location_types": ["wgs84", "itm", "address", "cbs_locality_code"],
+      "fields": ["HomeName", "Address", "CityCode", "HousingUnits", "X", "Y", "Longitude", "Latitude"],
+      "notes": "Address, ITM, WGS84, and housing units."
+    },
+    {
+      "id": "mot_roadnumbers",
+      "name": "Numbered road segments",
+      "publisher": "Ministry of Transport and Road Safety",
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/roadnumbers",
+      "data_types": ["road_section"],
+      "location_types": ["geometry", "source_feature_id"],
+      "fields": ["ROADNUMBER", "ROADCLASS", "ROADNAME", "LENGT_M", "LINKTYPE"],
+      "notes": "One numbered segment per future road_section node. CSV has attributes; SHP/KMZ have geometry."
+    },
+    {
+      "id": "mot_road_authority",
+      "name": "Road traffic authority segments",
+      "publisher": "Ministry of Transport and Road Safety",
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/roadauthority",
+      "data_types": ["road_section"],
+      "location_types": ["geometry", "source_feature_id"],
+      "fields": ["TRAFCODE", "TRAFAUTH", "ROADNUMBER", "ROADNAME"],
+      "notes": "Which authority holds a road segment, including Netivei Israel and Ayalon Highways."
+    },
+    {
+      "id": "mot_rail_stations",
+      "name": "Rail passenger stations",
+      "publisher": "Israel Railways / Ministry of Transport",
+      "url": "https://data.gov.il/he/datasets/ministry_of_transport/rail_stat",
+      "data_types": ["rail_station"],
+      "location_types": ["itm", "geometry", "source_feature_id"],
+      "fields": ["ASSET_NO", "ASSET_NAME", "STATUS"],
+      "notes": "CSV has station number and name; SHP has ITM geometry."
+    },
+    {
+      "id": "cbs_localities",
+      "name": "CBS localities",
+      "publisher": "Central Bureau of Statistics",
+      "url": "https://data.gov.il/he/datasets/lamas/localities-in-israel",
+      "data_types": ["locality", "eoc"],
+      "location_types": ["itm", "cbs_locality_code", "elevation_m"],
+      "fields": ["locality_code", "hebrew_name", "english_name", "population", "itm_coordinates", "elevation"],
+      "notes": "CBS locality code, population, and glued ITM coordinates."
+    },
+    {
+      "id": "govmap",
+      "name": "Survey of Israel / GovMap / Bantal",
+      "publisher": "Survey of Israel",
+      "url": "https://www.govmap.gov.il/",
+      "data_types": ["locality", "road_section", "river"],
+      "location_types": ["wgs84", "itm", "geometry", "maagal_id"],
+      "fields": ["layer", "geometry"],
+      "notes": "National mapping portal for parcels, roads, streams, and emergency layers."
+    },
+    {
+      "id": "maagal",
+      "name": "Maagal national emergency geo aids",
+      "publisher": "Survey of Israel",
+      "url": "https://www.gov.il/BlobFolder/generalpage/maagal-project/he/maagal.pdf",
+      "data_types": ["road_section", "eoc"],
+      "location_types": ["maagal_id", "address", "geometry"],
+      "fields": ["road_id", "building_id", "address_id", "junction_id", "grid_100m"],
+      "notes": "Unique ids for roads, buildings, addresses, junctions, and a 100 m reporting grid."
+    },
+    {
+      "id": "energy_infrastructure",
+      "name": "Ministry of Energy infrastructure assets",
+      "publisher": "Ministry of Energy and Infrastructure",
+      "url": "https://data.gov.il/he/datasets/cio/data-dictionary-asset",
+      "data_types": ["power_plant", "power_line_section", "substation", "switching_station"],
+      "location_types": ["source_feature_id"],
+      "fields": ["asset_code", "asset_type"],
+      "notes": "Codelist: 501 power plant, 502 transmission line, 503 distribution line, 504 substation, 505 switching station. Official tower coordinates are often closed."
+    },
+    {
+      "id": "osm_power",
+      "name": "OSM / OpenInfraMap power",
+      "publisher": "OpenStreetMap",
+      "url": "https://openinframap.org/",
+      "data_types": ["power_plant", "power_line_section", "power_tower", "substation", "switching_station", "power_feed"],
+      "location_types": ["wgs84", "geometry"],
+      "fields": ["power", "voltage", "operator"],
+      "notes": "Secondary open geometry for lines, towers, and substations. Power arrows follow shared OSM geometry, then local feed exposure.",
+      "quality": "secondary"
+    },
+    {
+      "id": "mot_bridges",
+      "name": "MOT bridges GIS specification",
+      "publisher": "Ministry of Transport and Road Safety",
+      "url": "https://www.gov.il/BlobFolder/generalpage/30-12-2025/he/%D7%9E%D7%A4%D7%A8%D7%98%20%D7%9C%D7%94%D7%9B%D7%A0%D7%AA%20%D7%A9%D7%9B%D7%91%D7%AA%20GIS%20%D7%A9%D7%9C%20%D7%92%D7%A9%D7%A8%D7%99%D7%9D.pdf",
+      "data_types": ["bridge"],
+      "location_types": ["itm", "geometry", "source_feature_id"],
+      "fields": ["ID", "NAME", "Road", "Use_Trans", "Function"],
+      "notes": "ITM polygons for road, rail, and pedestrian bridges."
+    },
+    {
+      "id": "inpa_gis",
+      "name": "Nature and Parks Authority GIS",
+      "publisher": "Israel Nature and Parks Authority",
+      "url": "https://www.parks.org.il/gis/",
+      "data_types": ["hiking_trail_section", "channel_occupancy"],
+      "location_types": ["geometry"],
+      "fields": ["reserve", "trail"],
+      "notes": "Official marked-trail GIS is restricted. Use as the authority source; OSM hiking routes are the open fallback."
+    },
+    {
+      "id": "osm_hot",
+      "name": "OSM / HOT exports",
+      "publisher": "OpenStreetMap / HOT",
+      "url": "https://data.humdata.org/",
+      "data_types": ["road_section", "rail_section", "hospital", "school", "river", "hiking_trail_section", "bridge", "culvert"],
+      "location_types": ["wgs84", "geometry"],
+      "fields": ["osm_id", "name", "geometry"],
+      "notes": "Secondary cross-check for roads, health, rail, rivers, trails, and power.",
+      "quality": "secondary"
+    },
+    {
+      "id": "historical_cases",
+      "name": "Adva historical case catalog",
+      "publisher": "Adva",
+      "url": "ripple/data/examples/",
+      "data_types": ["historical_case", "channel_occupancy", "driver", "hazard", "outcome"],
+      "location_types": ["geo_scope", "wgs84"],
+      "fields": ["case_id", "place", "happened", "sources"],
+      "notes": "Replay oracle only. Arrow builders must not read this catalog or copy happened hops into the graph."
+    },
+    {
+      "id": "osm_topology",
+      "name": "OSM shared-node and crossing topology",
+      "publisher": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/",
+      "data_types": ["road_section", "river_section", "rail_section", "school", "hospital", "senior_home", "rail_station"],
+      "location_types": ["wgs84", "geometry"],
+      "fields": ["osm_id", "geometry"],
+      "notes": "Arrow existence from shared OSM endpoints, polyline crossings, nearest facility frontage, and address-named approach roads.",
+      "quality": "secondary"
+    },
+    {
+      "id": "floodplain_distance",
+      "name": "Floodplain distance exposure",
+      "publisher": "Adva theory",
+      "url": "ripple/inventory/arrows/theory.py",
+      "data_types": ["river_section", "road_section", "rail_section"],
+      "location_types": ["wgs84", "geometry"],
+      "fields": ["distance_m", "crossing"],
+      "notes": "Chance falls with polyline distance from the channel. Crossings keep a higher chance."
+    },
+    {
+      "id": "kirpich_tc",
+      "name": "Kirpich time of concentration",
+      "publisher": "Kirpich 1940",
+      "url": "https://en.wikipedia.org/wiki/Time_of_concentration",
+      "data_types": ["river_section", "rain_station", "hazard"],
+      "location_types": ["wgs84", "geometry", "elevation_m"],
+      "fields": ["channel_length_m", "slope"],
+      "notes": "Lag hours from Tc = 0.0195 L^0.77 S^-0.385. Missing slope uses a stated 1 hour default."
+    },
+    {
+      "id": "depth_damage",
+      "name": "Simplified depth-damage exposure",
+      "publisher": "HAZUS / JRC simplified",
+      "url": "ripple/inventory/arrows/theory.py",
+      "data_types": ["road_section", "school", "senior_home", "hospital", "rail_station"],
+      "location_types": ["wgs84", "address"],
+      "fields": ["frontage_m", "facility_type"],
+      "notes": "Severity and chance fall with frontage distance. Schools and senior homes keep higher life severity."
+    },
+    {
+      "id": "israel_climate_risks",
+      "name": "Israel climate-risks portal",
+      "publisher": "Ministry of Environmental Protection",
+      "url": "https://israel-climate-risks.sviva.gov.il/",
+      "data_types": ["locality", "senior_home", "school"],
+      "location_types": ["wgs84", "geometry"],
+      "fields": ["heat_stress", "sea_level_rise", "preparedness"],
+      "notes": "Future enrichment and context only. The live portal currently publishes heat-stress vulnerability, municipal preparedness, and some GIS layers. Flood and extreme-rain maps are announced, not the live core, and this source must not set arrow chances or replay outcomes."
+    }
+  ],
+  "notify_sources": [
+    {
+      "id": "municipal_eoc",
+      "name": "Municipal emergency operations center",
+      "hebrew": "מרכז הפעלה",
+      "role": "Local authority EOC led by the mayor"
+    },
+    {
+      "id": "nema",
+      "name": "National Emergency Management Authority",
+      "role": "National policy and coordination"
+    },
+    {
+      "id": "hfc_liaison",
+      "name": "Home Front Command liaison",
+      "role": "Home Front Command officer embedded in the municipal EOC"
+    }
+  ],
+  "notify_map": [
+    {
+      "when": ["gaaton_flood", "nahariya_urban_flood", "flood"],
+      "notify": ["drainage_authority", "municipality", "police", "fire_rescue", "nature_parks"]
+    },
+    {
+      "when": ["road_26755670", "nahariya_rail", "road_closure"],
+      "notify": ["MDA", "hospitals", "IEC", "fuel_suppliers", "Home_Front_Command"]
+    },
+    {
+      "when": ["power_senior_home", "power_loss"],
+      "notify": ["IEC", "hospitals", "Mekorot", "WWTP", "senior_homes"]
+    },
+    {
+      "when": ["galilee_medical_center_access", "galilee_medical_center_power_loss"],
+      "notify": ["Health_Ministry", "hospital", "MDA"]
+    },
+    {
+      "when": ["combined_sewer_overload", "shafdan_sea_discharge"],
+      "notify": ["Water_Authority", "Environmental_Protection", "Health_Ministry", "farmers"]
+    },
+    {
+      "when": ["nahariya_north_south_split", "senior_home_evacuation"],
+      "notify": ["municipality", "police", "MDA"]
+    }
+  ]
+}

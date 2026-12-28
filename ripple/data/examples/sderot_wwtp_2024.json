@@ -1,0 +1,56 @@
+{
+  "case_id": "sderot_wwtp_2024",
+  "title": "Sderot-Sha'ar HaNegev WWTP failure, May 2024 onward",
+  "date_start": "2024-05-01",
+  "place": "Sderot / Nahal Shikma",
+  "summary": "WWTP reactor walls cracked. Raw sewage reached Nahal Shikma, threatening the Shikma drinking-water facility and wells. Kibbutz farms lost treated effluent.",
+  "first_drop": {
+    "node_id": "sderot_wwtp_failure",
+    "timestamp": "2024-05-15T00:00:00+03:00",
+    "source": "Knesset / news",
+    "severity": 0.9
+  },
+  "ripple_steps": [
+    {
+      "node_id": "shikma_stream_sewage",
+      "from_node_id": "sderot_wwtp_failure",
+      "relation": "causes",
+      "description": "More than 500,000 cubic meters of wastewater flowed to Nahal Shikma."
+    },
+    {
+      "node_id": "shikma_drinking_water_risk",
+      "from_node_id": "shikma_stream_sewage",
+      "relation": "causes",
+      "description": "Shikma facility and nearby wells at risk; Mekorot stopped some groundwater pumping."
+    },
+    {
+      "node_id": "kibbutz_irrigation_loss",
+      "from_node_id": "sderot_wwtp_failure",
+      "relation": "causes",
+      "description": "Farms that used the plant's effluent had to buy replacement water."
+    }
+  ],
+  "happened": [
+    "sderot_wwtp_failure",
+    "shikma_stream_sewage",
+    "shikma_drinking_water_risk",
+    "kibbutz_irrigation_loss"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "confirmed_shikma_aquifer_contamination",
+      "reason": "Authorities said they lacked updated groundwater monitoring and could not confirm contamination extent."
+    }
+  ],
+  "sources": [
+    {
+      "title": "A Reservoir in Peril: Shikma pollution crisis",
+      "url": "https://www.shomrim.news/eng/a-reservoir-in-peril"
+    },
+    {
+      "title": "Residents say state shirking responsibility over sewage pollution",
+      "url": "https://www.timesofisrael.com/residents-say-state-shirking-responsibility-over-sewage-pollution-in-southern-stream/"
+    }
+  ],
+  "notes": "Not climate-initiated, but the same water-ripple pattern."
+}

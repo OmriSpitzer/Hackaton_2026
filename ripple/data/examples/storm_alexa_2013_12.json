@@ -1,0 +1,56 @@
+{
+  "case_id": "storm_alexa_2013_12",
+  "title": "Storm Alexa, 10-13 December 2013",
+  "date_start": "2013-12-10",
+  "date_end": "2013-12-13",
+  "place": "Jerusalem and nationwide",
+  "summary": "Rare snow and ice closed Jerusalem highways, stranded thousands, and cut power after trees fell on lines. Jerusalem hospitals held power on backup.",
+  "first_drop": {
+    "node_id": "jerusalem_snow_alexa",
+    "timestamp": "2013-12-12T18:00:00+02:00",
+    "source": "IMS / news",
+    "severity": 0.95
+  },
+  "ripple_steps": [
+    {
+      "node_id": "highway_1_443_closed",
+      "from_node_id": "jerusalem_snow_alexa",
+      "relation": "causes",
+      "description": "Highway 1 and Road 443 closed; more than 4,000 people rescued from vehicles."
+    },
+    {
+      "node_id": "jerusalem_power_outage",
+      "from_node_id": "jerusalem_snow_alexa",
+      "relation": "causes",
+      "description": "Fallen trees downed lines; up to 60,000 households without power at peak."
+    },
+    {
+      "node_id": "ben_gurion_brief_closure",
+      "from_node_id": "jerusalem_snow_alexa",
+      "relation": "causes",
+      "description": "Ben Gurion Airport closed briefly."
+    }
+  ],
+  "happened": [
+    "jerusalem_snow_alexa",
+    "highway_1_443_closed",
+    "jerusalem_power_outage",
+    "ben_gurion_brief_closure"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "jerusalem_hospital_power_loss",
+      "reason": "Hospitals in the Jerusalem area maintained power on emergency backup."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ben Gurion airport shut down amid unprecedented winter storm",
+      "url": "https://www.timesofisrael.com/ben-gurion-airport-shut-down-amid-unprecedented-winter-storm/"
+    },
+    {
+      "title": "Thousands of Israeli households still without power after snowstorm",
+      "url": "https://www.jta.org/2013/12/15/israel/thousands-of-israeli-households-remain-without-power-after-snow-storm"
+    }
+  ]
+}

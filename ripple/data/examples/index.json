@@ -1,0 +1,20 @@
+{
+  "schema": "schema.json",
+  "templates": "template_subgraphs.json",
+  "cases": [
+    {"case_id": "nahariya_2020_01_08", "file": "nahariya_2020_01_08.json", "mvp": true},
+    {"case_id": "israel_storm_2020_01_04", "file": "israel_storm_2020_01_04.json"},
+    {"case_id": "ayalon_1991_2013", "file": "ayalon_1991_2013.json"},
+    {"case_id": "beer_sheva_hatzerim_1991_03_23", "file": "beer_sheva_hatzerim_1991_03_23.json"},
+    {"case_id": "herzliya_glilot_2020_11_26", "file": "herzliya_glilot_2020_11_26.json"},
+    {"case_id": "nahal_tzafit_2018_04_26", "file": "nahal_tzafit_2018_04_26.json"},
+    {"case_id": "storm_alexa_2013_12", "file": "storm_alexa_2013_12.json"},
+    {"case_id": "barzilai_2015_11_09", "file": "barzilai_2015_11_09.json"},
+    {"case_id": "carmel_fire_2010_12", "file": "carmel_fire_2010_12.json"},
+    {"case_id": "gush_dan_sewage_winters", "file": "gush_dan_sewage_winters.json"},
+    {"case_id": "sderot_wwtp_2024", "file": "sderot_wwtp_2024.json"},
+    {"case_id": "storm_byron_prep_2025_12", "file": "storm_byron_prep_2025_12.json"},
+    {"case_id": "haifa_2024_12_30", "file": "haifa_2024_12_30.json"},
+    {"case_id": "el_nino_context", "file": "el_nino_context.json"}
+  ]
+}

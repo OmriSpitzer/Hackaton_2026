@@ -1,0 +1,67 @@
+{
+  "case_id": "carmel_fire_2010_12",
+  "title": "Mount Carmel fire, 2-5 December 2010",
+  "date_start": "2010-12-02",
+  "date_end": "2010-12-05",
+  "place": "Mount Carmel / Haifa",
+  "summary": "Long drought, heat, and east wind drove Israel's deadliest forest fire. Road 721 was cut, Damon Prison evacuation failed in part, and 17,000 people were evacuated.",
+  "first_drop": {
+    "node_id": "carmel_drought_heat_wind",
+    "timestamp": "2010-12-02T11:00:00+02:00",
+    "source": "IMS / fire reports",
+    "severity": 0.95
+  },
+  "ripple_steps": [
+    {
+      "node_id": "carmel_wildfire",
+      "from_node_id": "carmel_drought_heat_wind",
+      "relation": "causes",
+      "description": "Fire spread rapidly across about 2,180-2,500 ha."
+    },
+    {
+      "node_id": "road_721_cut",
+      "from_node_id": "carmel_wildfire",
+      "relation": "causes",
+      "description": "Road 721 closed by fire; evacuation routes changed."
+    },
+    {
+      "node_id": "damon_prison_evacuation",
+      "from_node_id": "road_721_cut",
+      "relation": "causes",
+      "description": "Prison evacuation used Road 721 then switched; a Prison Service bus was trapped."
+    },
+    {
+      "node_id": "carmel_mass_evacuation",
+      "from_node_id": "carmel_wildfire",
+      "relation": "causes",
+      "description": "Over 17,000 people evacuated, including prisons, villages, and the University of Haifa."
+    }
+  ],
+  "happened": [
+    "carmel_drought_heat_wind",
+    "carmel_wildfire",
+    "road_721_cut",
+    "damon_prison_evacuation",
+    "carmel_mass_evacuation"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "haifa_citywide_abandonment",
+      "reason": "Parts of Haifa were evacuated, but the city as a whole was not abandoned."
+    }
+  ],
+  "sources": [
+    {
+      "title": "2010 Mount Carmel forest fire",
+      "url": "https://en.wikipedia.org/wiki/2010_Mount_Carmel_forest_fire"
+    },
+    {
+      "title": "Paz et al. 2011, post-fire analysis of Carmel fire-risk mapping",
+      "url": "https://doi.org/10.1016/j.foreco.2011.06.011"
+    },
+    {
+      "title": "Turco et al. 2017, drought and wildfires in Israel",
+      "url": "https://doi.org/10.1016/j.gloplacha.2016.09.002"
+    }
+  ]
+}

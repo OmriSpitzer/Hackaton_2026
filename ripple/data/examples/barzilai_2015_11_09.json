@@ -1,0 +1,52 @@
+{
+  "case_id": "barzilai_2015_11_09",
+  "title": "Barzilai Hospital flood, Ashkelon, 9 November 2015",
+  "date_start": "2015-11-09",
+  "date_end": "2015-11-09",
+  "place": "Ashkelon",
+  "summary": "A cloudburst flooded Barzilai Hospital, including the ER and operating rooms, while staff were stuck in flooded streets.",
+  "first_drop": {
+    "node_id": "ashkelon_cloudburst_2015",
+    "timestamp": "2015-11-09T09:00:00+02:00",
+    "source": "news / Ashkelon municipality",
+    "severity": 0.9
+  },
+  "ripple_steps": [
+    {
+      "node_id": "barzilai_building_flood",
+      "from_node_id": "ashkelon_cloudburst_2015",
+      "relation": "causes",
+      "description": "ER, operating rooms, children's ward, NICU, and corridors flooded."
+    },
+    {
+      "node_id": "ashkelon_street_flood",
+      "from_node_id": "ashkelon_cloudburst_2015",
+      "relation": "causes",
+      "description": "City streets flooded; drivers trapped; a baby rescued from a car."
+    },
+    {
+      "node_id": "barzilai_staff_access_loss",
+      "from_node_id": "ashkelon_street_flood",
+      "relation": "causes",
+      "description": "Doctors stuck in traffic and floods on the way to the hospital."
+    }
+  ],
+  "happened": [
+    "ashkelon_cloudburst_2015",
+    "barzilai_building_flood",
+    "ashkelon_street_flood",
+    "barzilai_staff_access_loss"
+  ],
+  "did_not_happen": [
+    {
+      "node_id": "barzilai_mass_casualty",
+      "reason": "Damage was heavy, but no injuries were reported from the hospital flood itself."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Heavy rains flood Ashkelon hospital",
+      "url": "https://jewishpress.com/heavy-rains-flood-ashkelon-hospital-video/"
+    }
+  ]
+}

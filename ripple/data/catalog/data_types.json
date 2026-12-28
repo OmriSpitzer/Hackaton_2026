@@ -1,0 +1,345 @@
+{
+  "title": "Adva standing and event data types",
+  "types": [
+    {
+      "id": "locality",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "cbs_locality_code"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["cbs_localities", "govmap"]
+    },
+    {
+      "id": "hospital",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["moh_hospital_directory", "moh_health_facilities", "osm_hot"]
+    },
+    {
+      "id": "clinic",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["moh_health_facilities"]
+    },
+    {
+      "id": "school",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["moe_schools", "mosdot_edu", "osm_hot"]
+    },
+    {
+      "id": "senior_home",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["molsa_nursing_homes", "elderly_housing_gis"]
+    },
+    {
+      "id": "eoc",
+      "kind": "standing",
+      "node_types": ["asset", "service"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives"],
+      "source_ids": ["oref", "cbs_localities"]
+    },
+    {
+      "id": "river",
+      "kind": "standing",
+      "node_types": ["asset", "hazard"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority_streams", "mapi_rivers", "govmap_streams"]
+    },
+    {
+      "id": "river_section",
+      "kind": "standing",
+      "node_types": ["asset", "hazard"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mapi_rivers", "water_authority_streams", "govmap_streams"]
+    },
+    {
+      "id": "hydrometric_station",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "itm"],
+      "exposure_fields": ["money_nis"],
+      "source_ids": ["water_authority_stations", "water_authority_peaks", "floods_online"]
+    },
+    {
+      "id": "drainage_basin",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority_streams", "water_authority_stations"]
+    },
+    {
+      "id": "hiking_trail_section",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives"],
+      "source_ids": ["inpa_gis", "osm_hot"]
+    },
+    {
+      "id": "channel_occupancy",
+      "kind": "standing",
+      "node_types": ["asset", "outcome"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives"],
+      "source_ids": ["historical_cases", "mda_news", "inpa_gis"]
+    },
+    {
+      "id": "road_section",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mot_roadnumbers", "mot_road_authority", "maagal", "osm_hot"]
+    },
+    {
+      "id": "rail_station",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mot_rail_stations", "rail"]
+    },
+    {
+      "id": "rail_section",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mot_rail_stations", "osm_hot", "rail"]
+    },
+    {
+      "id": "bridge",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "itm"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mot_bridges", "osm_hot"]
+    },
+    {
+      "id": "culvert",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mapi_rivers", "osm_hot"]
+    },
+    {
+      "id": "power_plant",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["energy_infrastructure", "osm_power"]
+    },
+    {
+      "id": "power_line_section",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["energy_infrastructure", "osm_power"]
+    },
+    {
+      "id": "power_tower",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["money_nis"],
+      "source_ids": ["osm_power"]
+    },
+    {
+      "id": "substation",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["energy_infrastructure", "osm_power"]
+    },
+    {
+      "id": "switching_station",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["money_nis"],
+      "source_ids": ["energy_infrastructure", "osm_power"]
+    },
+    {
+      "id": "power_feed",
+      "kind": "standing",
+      "node_types": ["asset", "service"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["iec", "osm_power"]
+    },
+    {
+      "id": "desalination_plant",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority", "osm_hot"]
+    },
+    {
+      "id": "wwtp",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority", "osm_hot"]
+    },
+    {
+      "id": "pumping_station",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority", "osm_hot"]
+    },
+    {
+      "id": "dam",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority", "govmap"]
+    },
+    {
+      "id": "reservoir",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["water_authority", "govmap"]
+    },
+    {
+      "id": "drainage_channel",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "geometry"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["mapi_rivers", "osm_hot"]
+    },
+    {
+      "id": "fuel_depot",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "address"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["osm_hot"]
+    },
+    {
+      "id": "rain_station",
+      "kind": "standing",
+      "node_types": ["asset"],
+      "required_location": ["wgs84", "itm"],
+      "exposure_fields": [],
+      "source_ids": ["ims_stations", "ims", "data_gov_rain"]
+    },
+    {
+      "id": "driver",
+      "kind": "event",
+      "node_types": ["driver"],
+      "required_location": ["wgs84"],
+      "exposure_fields": [],
+      "source_ids": ["noaa_enso", "ims", "historical_cases"]
+    },
+    {
+      "id": "hazard",
+      "kind": "event",
+      "node_types": ["hazard"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["ims", "water_authority", "historical_cases"]
+    },
+    {
+      "id": "service",
+      "kind": "event",
+      "node_types": ["service"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["historical_cases", "mda_news"]
+    },
+    {
+      "id": "outcome",
+      "kind": "event",
+      "node_types": ["outcome"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["historical_cases", "mda_news"]
+    },
+    {
+      "id": "barrier",
+      "kind": "event",
+      "node_types": ["barrier"],
+      "required_location": ["wgs84"],
+      "exposure_fields": [],
+      "source_ids": ["historical_cases"]
+    },
+    {
+      "id": "live_drop",
+      "kind": "event",
+      "node_types": ["driver", "hazard"],
+      "required_location": ["wgs84"],
+      "exposure_fields": [],
+      "source_ids": ["ims", "water_authority", "police_closures", "rail", "iec", "oref"]
+    },
+    {
+      "id": "exposure",
+      "kind": "event",
+      "node_types": ["asset", "service", "outcome"],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["historical_cases", "cbs_localities"]
+    },
+    {
+      "id": "historical_case",
+      "kind": "event",
+      "node_types": [],
+      "required_location": ["wgs84"],
+      "exposure_fields": ["lives", "money_nis"],
+      "source_ids": ["historical_cases"]
+    }
+  ],
+  "rules": {
+    "roads": [
+      "One road section per node",
+      "Never merge several roads into one node",
+      "Split long numbered roads into sections, using MOT numbered segments and later Maagal road ids",
+      "A section carries start/end coordinates or a line geometry, plus a representative point"
+    ],
+    "rivers": [
+      "One river per node; never merge several streams",
+      "Split long rivers into river_section nodes, the same way roads are split",
+      "A hydrometric station sits on a river section; it does not replace the river",
+      "Hiking trails that enter a canyon or river bed are separate hiking_trail_section nodes, linked to the river section they occupy",
+      "channel_occupancy carries the lives of people in that section, so a flash-flood ripple can rank hiker risk even when nearby towns stay dry",
+      "Upstream rain can flood a distant dry canyon; the catalog records that spatial lag, using Nahal Tzafit as the worked example"
+    ],
+    "power": [
+      "One line section or one tower per node",
+      "Never merge several power lines onto one node",
+      "A tower is a point; a line section is a line with a representative point"
+    ]
+  },
+  "worked_examples": [
+    {
+      "case_id": "nahal_tzafit_2018_04_26",
+      "data_types": ["river", "river_section", "hiking_trail_section", "channel_occupancy", "drainage_basin"],
+      "note": "Rain near Arad produced a flash flood in a distant Dead Sea canyon. Ten hikers were killed. Recorded here as the river-hiker example; not added to the Nahariya replay graph."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Adva historical ripple case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "title",
+    "date_start",
+    "place",
+    "first_drop",
+    "ripple_steps",
+    "happened",
+    "did_not_happen",
+    "sources"
+  ],
+  "properties": {
+    "case_id": { "type": "string" },
+    "title": { "type": "string" },
+    "date_start": { "type": "string" },
+    "date_end": { "type": "string" },
+    "place": { "type": "string" },
+    "summary": { "type": "string" },
+    "first_drop": {
+      "type": "object",
+      "required": ["node_id", "timestamp", "source"],
+      "properties": {
+        "node_id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "source": { "type": "string" },
+        "severity": { "type": "number" },
+        "description": { "type": "string" }
+      }
+    },
+    "ripple_steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "relation", "description"],
+        "properties": {
+          "time": { "type": "string" },
+          "node_id": { "type": "string" },
+          "from_node_id": { "type": "string" },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "causes",
+              "depends_on",
+              "common_cause",
+              "correlates",
+              "mitigates",
+              "located_in",
+              "serves"
+            ]
+          },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "happened": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "did_not_happen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "reason"],
+        "properties": {
+          "node_id": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
