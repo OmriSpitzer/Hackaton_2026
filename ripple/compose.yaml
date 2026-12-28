@@ -1,0 +1,19 @@
+services:
+  ripple:
+    build:
+      context: ..
+      dockerfile: ripple/Dockerfile
+    ports:
+      - "${RIPPLE_PORT:-8765}:8765"
+    env_file:
+      - .env
+    environment:
+      RIPPLE_APP_NAME: ${RIPPLE_APP_NAME:-Adva}
+      RIPPLE_HOST: 0.0.0.0
+      RIPPLE_PORT: 8765
+      RIPPLE_GRAPH_PATH: ${RIPPLE_GRAPH_PATH:-ripple/data/graph/nahariya_2020.json}
+      RIPPLE_EXAMPLES_DIR: ${RIPPLE_EXAMPLES_DIR:-ripple/data/examples}
+      RIPPLE_SOURCES_PATH: ${RIPPLE_SOURCES_PATH:-ripple/data/sources.json}
+      RIPPLE_FADE_THRESHOLD: ${RIPPLE_FADE_THRESHOLD:-0.15}
+    restart: unless-stopped
+    stop_grace_period: 30s

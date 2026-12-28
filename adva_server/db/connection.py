@@ -6,29 +6,20 @@ from config import CONFIG
 
 _client: AsyncIOMotorClient | None = None
 
-
-def load_database_settings() -> dict:
-    return CONFIG
-
-
-def build_database_url(settings: dict) -> str:
-    mongo_user = quote_plus(settings["mongo_user"])
-    mongo_password = quote_plus(settings["mongo_password"])
-    mongo_host = settings["mongo_host"]
-    mongo_port = settings["mongo_port"]
+def build_database_url() -> str:
+    mongo_user = quote_plus(CONFIG["mongo_user"])
+    mongo_password = quote_plus(CONFIG["mongo_password"])
+    mongo_host = CONFIG["mongo_host"]
+    mongo_port = CONFIG["mongo_port"]
     return (
         f"mongodb://{mongo_user}:{mongo_password}@{mongo_host}:{mongo_port}/"
         "?authSource=admin&directConnection=true"
     )
 
-
-def create_database_engine(settings: dict) -> AsyncIOMotorClient:
-    return AsyncIOMotorClient(build_database_url(settings))
-
-
-async def open_database_connection(settings: dict) -> AsyncIOMotorClient:
+async def open_database_connection() -> AsyncIOMotorClient:
     global _client
-    _client = create_database_engine(settings)
+    url = build_database_url()
+    _client = AsyncIOMotorClient(url)
     await check_database_connection()
     return _client
 

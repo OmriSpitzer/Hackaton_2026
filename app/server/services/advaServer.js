@@ -74,3 +74,7 @@ export async function deleteUser(userId) {
     method: "DELETE",
   });
 }
+
+export async function getRippleGraphAndDrop() {
+  return requestAdvaServer("/ripple/");
+}
