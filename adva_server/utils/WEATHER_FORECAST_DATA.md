@@ -1,6 +1,6 @@
 # Weather flood overlay data changes
 
-`utils/weatherforcast.py` turns IMS rain observations into a FastFlood run, then reshapes the FastFlood files so they can be joined to the ripple graph by `node_id`. `GET /ripple` is the route the frontend uses. It loads the stored graph and drop, joins the flood overlay, and returns `graph`, `drop`, and `flood`.
+`utils/weatherforcast.py` turns IMS rain observations into a FastFlood run, then reshapes the FastFlood files so they can be joined to the ripple graph by `node_id`. `GET /ripple` is the route the frontend uses. It loads `_graph` from the lifespan ripple fetch and drop, joins the flood overlay, and returns `graph`, `drop`, and `flood`.
 
 ## Pipeline
 
@@ -16,7 +16,7 @@ ripple graph
 
 ## 1. Graph pulled from ripple
 
-`GET /api/graph` (stored as ripple kind `graph`) is the join target. Nodes already carry `node_id` and WGS84 `location`.
+`_graph`, filled from ripple `GET /api/graph` on startup, is the join target. Nodes already carry `node_id` and WGS84 `location`.
 
 ```json
 {
@@ -259,4 +259,4 @@ Live smoke sample for `river_199511`:
 }
 ```
 
-The flood overlay is cached in MongoDB as ripple kind `flood` for 10 minutes. If IMS or FastFlood is unavailable, `GET /ripple` still returns the original graph and drop.
+The flood overlay is cached in `DB_CONFIG` as ripple kind `flood` for 10 minutes. If IMS or FastFlood is unavailable, `GET /ripple` still returns the original graph and drop.

@@ -19,7 +19,7 @@ The חמ"ל dashboard shows:
 flowchart LR
     OP["חמ#quot;ל operator"] --> APP[app<br/>official client]
     APP --> ADVA[adva_server<br/>backend service]
-    ADVA --> DB[(adva_server/db)]
+    ADVA --> DB[(DB_CONFIG)]
 ```
 
 | Component | Folder | Responsibility |
@@ -42,7 +42,7 @@ flowchart LR
 
 - Expose health and user APIs from `server.py`.
 - Put HTTP endpoints in `routes/`.
-- Persist users in `db/`.
+- Persist users in `DB_CONFIG`.
 - Keep user validation, password hashing, and authentication in this service.
 
 ## Target layout
@@ -61,7 +61,6 @@ adva_server/
   compose.yaml
   .env
   routes/
-  db/
 app/
   README.md
 ```

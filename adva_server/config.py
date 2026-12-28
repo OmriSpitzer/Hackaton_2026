@@ -14,11 +14,6 @@ def read_flag(name: str, default: bool) -> bool:
 CONFIG = {
     "app_name": os.getenv("ADVA_SERVER_NAME") or "adva_server",
     "app_version": os.getenv("ADVA_SERVER_VERSION") or "0.0",
-    "mongo_host": os.getenv("MONGO_HOST") or "localhost",
-    "mongo_port": int(os.getenv("MONGO_PORT") or "27017"),
-    "mongo_user": os.getenv("MONGO_USER") or "adva",
-    "mongo_password": os.getenv("MONGO_PASSWORD") or "adva_local",
-    "mongo_db": os.getenv("MONGO_DB") or "adva",
     "is_demo": read_flag("IS_DEMO", True),
     "ripple_base_url": os.getenv("RIPPLE_BASE_URL") or "http://127.0.0.1:8765",
     "ripple_demo_case_id": os.getenv("RIPPLE_DEMO_CASE_ID") or "nahariya_2020_01_08",
