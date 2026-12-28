@@ -39,6 +39,13 @@ services:
       MONGO_USER: ${MONGO_USER:-adva}
       MONGO_PASSWORD: ${MONGO_PASSWORD:-adva_local}
       MONGO_DB: ${MONGO_DB:-adva}
+      IS_DEMO: ${IS_DEMO:-true}
+      RIPPLE_BASE_URL: ${RIPPLE_DOCKER_BASE_URL:-http://host.docker.internal:8765}
+      RIPPLE_DEMO_CASE_ID: ${RIPPLE_DEMO_CASE_ID:-nahariya_2020_01_08}
+      WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+      FASTFLOOD_API_KEY: ${FASTFLOOD_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       mongodb:
         condition: service_healthy

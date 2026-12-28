@@ -97,8 +97,16 @@ Rules:
 
 ## HTTP wrapper
 
+`ripple/server.py` is a FastAPI app. Host, port, graph paths, and the default fade threshold come from `ripple/.env` through `ripple/config.py`.
+
 ```text
 python ripple/server.py
+```
+
+Or from `ripple/`:
+
+```text
+docker compose up --build
 ```
 
 - `GET /` demo replay page
@@ -110,6 +118,7 @@ python ripple/server.py
 - `POST /api/drop` body: `{node_id, timestamp or time, source, severity?, fade_threshold?}`
 - `POST /api/calm` body: `{node_id, timestamp}`
 - `POST /api/replay` body: `{case_id, fade_threshold?, seed_first_drop_only?}`
+- `GET /docs` OpenAPI UI
 
 Inbound microservice drop shape: `{source, time, node_id or geo, type, severity, confidence}`. The Python `Drop` uses `timestamp` for `time`.
 
