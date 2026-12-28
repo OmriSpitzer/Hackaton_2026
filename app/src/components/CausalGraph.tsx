@@ -7,33 +7,15 @@ import RiskNode from "./RiskNode";
 const nodeById = new Map(graph.nodes.map((node) => [node.id, node]));
 
 interface CausalGraphProps {
-  notificationCount: number;
   region: MapRegion | null;
   open: boolean;
-  focusName?: string;
-  focusLevel?: MapRegion["level"];
-  focusScore?: number;
 }
 
-export default function CausalGraph({
-  notificationCount,
-  region,
-  open,
-  focusName,
-  focusLevel,
-  focusScore,
-}: CausalGraphProps) {
+export default function CausalGraph({ region, open }: CausalGraphProps) {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const hasNotifications = notificationCount > 0;
-  const eventsCount = hasNotifications ? graph.eventsCount : 0;
-  const peopleAtRisk = hasNotifications ? graph.peopleAtRisk : 0;
-  const panelName = region?.name ?? focusName ?? "";
-  const panelScore = region
-    ? hasNotifications
-      ? region.score
-      : 0
-    : (focusScore ?? 0);
-  const panelLevel = region?.level ?? focusLevel ?? graph.overallLevel;
+  const panelName = region?.name ?? "";
+  const panelScore = region?.score ?? 0;
+  const panelLevel = region?.level ?? graph.overallLevel;
 
   function selectNode(nodeId: string) {
     setSelectedNodeId((current) => (current === nodeId ? null : nodeId));
@@ -43,7 +25,7 @@ export default function CausalGraph({
     return (
       <section className="flex h-full min-h-[520px] flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4 lg:min-h-0">
         <h2 className="text-base font-bold text-hamal-text">לוח שיטפון</h2>
-        <p className="mt-3 text-sm text-hamal-muted">לחץ על אזור במפה או על התראה כדי לפתוח את לוח השיטפון</p>
+        <p className="mt-3 text-sm text-hamal-muted">לחץ על אזור במפה כדי לפתוח את לוח השיטפון</p>
       </section>
     );
   }
@@ -98,11 +80,11 @@ export default function CausalGraph({
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div className="rounded-lg border border-hamal-border bg-hamal-panelsoft px-4 py-3 text-center">
           <p className="text-xs text-hamal-muted">אירועים לגובי החירום</p>
-          <p className="text-2xl font-extrabold text-hamal-text">{eventsCount}</p>
+          <p className="text-2xl font-extrabold text-hamal-text">{graph.eventsCount}</p>
         </div>
         <div className="rounded-lg border border-hamal-border bg-hamal-panelsoft px-4 py-3 text-center">
           <p className="text-xs text-hamal-muted">בני אדם בסכנה (תוחלת)</p>
-          <p className="text-2xl font-extrabold text-hamal-text">{peopleAtRisk}</p>
+          <p className="text-2xl font-extrabold text-hamal-text">{graph.peopleAtRisk}</p>
         </div>
       </div>
 

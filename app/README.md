@@ -1,6 +1,6 @@
 # app
 
-**Adva flood intelligence client** — version `0.3.0`. A חמ"ל operator signs in and works from one live situation screen: regional flood map, causal risk graph, and operations chat.
+**Adva flood intelligence client** — version `0.3.0`. A חמ"ל operator signs in and works from one live situation screen: regional flood map and causal risk graph.
 
 <p>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
@@ -13,7 +13,7 @@
   <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
 </p>
 
-`app` is a React + TypeScript SPA with an Express BFF. The SPA owns the חמ"ל workspace, client state, and screens. Express serves the client and proxies login, user, and notification traffic to [`adva_server`](../adva_server/README.md). `adva_server` owns persistence, validation, and delivery.
+`app` is a React + TypeScript SPA with an Express BFF. The SPA owns the חמ"ל workspace, client state, and screens. Express serves the client and proxies login and user traffic to [`adva_server`](../adva_server/README.md). `adva_server` owns persistence and validation.
 
 The UI is Hebrew, RTL (`lang="he"` `dir="rtl"`), and styled as a dark operations console.
 
@@ -47,8 +47,8 @@ flowchart LR
 | --- | --- |
 | React SPA | Sign-in, dashboard, contexts, typed API client |
 | Express BFF | Static/Vite hosting, CORS, JSON, health, reverse proxy |
-| `adva_server` | Users, login, notifications |
-| Snapshot | Map regions, causal graph, legend, chat chrome |
+| `adva_server` | Users, login |
+| Snapshot | Map regions, causal graph, legend |
 
 Request path on the server:
 
@@ -80,39 +80,33 @@ flowchart LR
     SIGNIN --> HAMAL["חמ#quot;ל dashboard"]
     HAMAL --> MAP["Flood geomap"]
     HAMAL --> GRAPH["Causal risk graph"]
-    HAMAL --> CHAT["צ'אט החמ#quot;ל"]
 ```
 
-Three columns on large screens: map, causal graph, chat.
+Two columns on large screens: map and causal graph.
 
 - **Top bar:** ADVA mark, title חמ"ל שיטפונות, live clock and date (`DD/MM/YYYY`), sign out.
 - **Flood geomap:** Leaflet map of Israel on OpenStreetMap tiles. Region markers carry name and score (צפון, חיפה, מ.א. חפר, מרכז, ירושלים ויהודה ושומרון, באר שבע, ערבה תיכונה, אילת). City dots are non-interactive. Click a region to select it. A 0.0 sector stays clear; any higher score fills the sector with a darker threat color. The risk legend sits above the map: שגרה, מעקב, היכון, התרעה, חירום, סכנת חיים.
 - **Causal graph:** ערבה תיכונה factors leading to הצפה, with per-factor percentages, overall score, event count, and people-at-risk. Click a node to expand it and shrink the others; the expanded node shows suggested contacts and actions. Those lists are empty until data is added. A ✓ control marks a node as handled in local UI state.
-- **צ'אט החמ"ל:** notification feed, filter control, quick prompts, and a reply box. Send appends the message locally and `POST`s it to `/notifications`.
 
-When the notification list is empty, graph event/people counters render as zero. Snapshot scores and graph values appear once at least one notification is loaded. Map sector scores come from the snapshot.
+Map sector scores, graph values, and counters come from the snapshot.
 
 ## Data
 
 | Surface | Source |
 | --- | --- |
 | Login | `POST /login` → `adva_server` `POST /users/login` |
-| Chat load | `GET /notifications` |
-| Chat send | `POST /notifications` (`message`, `area`, `submitted_by`) |
 | Map regions, cities, legend | `src/data/snapshot.ts` |
 | Causal graph, scores, counters | `src/data/snapshot.ts` |
-| Chat filter labels, prompts, footer | `src/data/snapshot.ts` |
 
-`src/api.ts` is the typed browser client. Severity from notifications maps to chat risk levels: `Low` → `low`, `Medium` → `mid`, `High` → `high`, `Critical` → `danger`.
+`src/api.ts` is the typed browser client.
 
-Client state lives in four contexts, composed by `AppProviders`:
+Client state lives in three contexts, composed by `AppProviders`:
 
 | Context | Responsibility |
 | --- | --- |
 | `UserContext` | Signed-in operator, sign-in / sign-out, `localStorage` restore |
-| `LoadContext` | Named loading flags (`signIn`, `chat`) |
+| `LoadContext` | Named loading flags (`signIn`) |
 | `ErrorContext` | Sign-in and request error text |
-| `UiContext` | Incoming notification banner state |
 
 ## HTTP API
 
@@ -128,11 +122,6 @@ Express listens on port `3000` by default. Routes forward to `adva_server` and r
 | `GET` | `/users/:userId` | Get one user |
 | `PUT` | `/users/:userId` | Update a user |
 | `DELETE` | `/users/:userId` | Delete a user |
-| `GET` | `/notifications` | List notifications |
-| `POST` | `/notifications` | Create a notification |
-| `GET` | `/notifications/:notificationId` | Get one notification |
-| `PUT` | `/notifications/:notificationId` | Update a notification |
-| `DELETE` | `/notifications/:notificationId` | Delete a notification |
 
 Errors return JSON `{ "detail": "..." }`. Unknown API paths return `404`.
 
@@ -161,7 +150,6 @@ app/
       api.js
       health.js
       login.js
-      notification.js
       user.js
     services/
       advaServer.js
@@ -174,7 +162,6 @@ app/
     contexts/
       AppProviders.tsx
       UserContext.tsx
-      UiContext.tsx
       LoadContext.tsx
       ErrorContext.tsx
     data/
@@ -188,8 +175,6 @@ app/
       PanelFallback.tsx
       HamalTopBar.tsx
       RiskLegend.tsx
-      HamalChat.tsx
-      ChatMessage.tsx
       CausalGraph.tsx
       RiskNode.tsx
       FloodMap.tsx

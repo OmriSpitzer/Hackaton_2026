@@ -47,14 +47,14 @@ Version 0.3 rebuilds `app` as the flood intelligence center (חמ"ל) dashboard 
 
 ## 1.0.0
 
-Version 1.0.0 is the official flood-notification loop. Officials are police, municipalities, Pikud HaOref, and similar bodies.
+Version 1.0.0 is the חמ"ל flood intelligence dashboard. Operators sign in to `app` and work from the map and causal graph. `adva_server` owns users and login.
 
-- [ ] An official in `app` submits a flood notification to `adva_server`
-- [ ] `adva_server` stores that notification and delivers it
-- [ ] Officials in `app` receive the notification
+- [ ] A חמ"ל operator signs in to `app`
+- [ ] The dashboard shows the regional flood map and causal risk graph
+- [ ] `adva_server` stores users and handles login
 
 ## Outside 1.0.0
 
 - [ ] Civilian or public alert channels
-- [ ] Maps, SMS, sirens, or other delivery media
+- [ ] SMS, sirens, or other delivery media
 - [ ] Extra services beyond `app` and `adva_server`
