@@ -6,20 +6,14 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from config import CONFIG
-from db.connection import get_database_client
-from db.ripple import (
-    load_combined_graph_and_drop,
-    load_ripple_document,
-    load_ripple_payload,
-    save_ripple_payload,
-)
-from db.schemas.ripple import apply_ripple_schema
 from utils.weatherforcast import (
     WeatherForecastError,
     build_weather_flood_overlay,
     combine_drop_with_flood_overlay,
     combine_graph_with_flood_overlay,
 )
+
+import server
 
 router = APIRouter(tags=["ripple"])
 
@@ -36,6 +30,84 @@ class DropRequest(BaseModel):
 
 def ripple_url(path: str) -> str:
     return CONFIG["ripple_base_url"].rstrip("/") + path
+
+
+def get_ripple_store() -> dict:
+    store = server.DB_CONFIG.setdefault("ripple", {})
+    if not isinstance(store, dict):
+        store = {}
+        server.DB_CONFIG["ripple"] = store
+    return store
+
+
+def ripple_source() -> str:
+    return "demo" if CONFIG["is_demo"] else "real"
+
+
+async def save_ripple_payload(kind: str, payload: dict | list) -> dict:
+    store = get_ripple_store()
+    document = {
+        "kind": kind,
+        "source": ripple_source(),
+        "payload": payload,
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+    }
+    store[kind] = document
+    return document
+
+
+async def load_ripple_payload(kind: str) -> dict | list | None:
+    document = get_ripple_store().get(kind)
+    if not isinstance(document, dict):
+        return None
+    return document.get("payload")
+
+
+async def load_ripple_document(kind: str) -> dict | None:
+    document = get_ripple_store().get(kind)
+    return document if isinstance(document, dict) else None
+
+
+def drop_alerts_from_demo(demo: dict | list | None) -> list:
+    if not isinstance(demo, dict):
+        return []
+    steps = demo.get("steps") or []
+    if not steps:
+        return []
+    first_step = steps[0] if isinstance(steps[0], dict) else {}
+    alerts = first_step.get("alerts") or []
+    return alerts if isinstance(alerts, list) else []
+
+
+def combine_graph_and_drop(graph: dict, drop_alerts: list) -> dict:
+    nodes = graph.get("nodes") if isinstance(graph.get("nodes"), list) else []
+    nodes_by_id = {
+        node.get("node_id"): node
+        for node in nodes
+        if isinstance(node, dict) and node.get("node_id")
+    }
+    combined_drop = []
+    for alert in drop_alerts:
+        if not isinstance(alert, dict):
+            continue
+        node = nodes_by_id.get(alert.get("node_id"))
+        combined_alert = dict(alert)
+        if isinstance(node, dict):
+            combined_alert["name"] = node.get("name")
+            combined_alert["node_type"] = node.get("node_type")
+            combined_alert["location"] = node.get("location")
+        combined_drop.append(combined_alert)
+    return {"graph": graph, "drop": combined_drop}
+
+
+async def load_combined_graph_and_drop() -> dict:
+    graph = server._graph
+    if not isinstance(graph, dict) or not graph:
+        raise HTTPException(status_code=404, detail="graph not found")
+    drop_alerts = await load_ripple_payload("drop")
+    if not isinstance(drop_alerts, list):
+        drop_alerts = drop_alerts_from_demo(await load_ripple_payload("demo"))
+    return combine_graph_and_drop(graph, drop_alerts)
 
 
 async def request_ripple(method: str, path: str, payload: dict[str, Any] | None = None) -> Any:
@@ -74,18 +146,11 @@ async def fetch_ripple_or_store(kind: str, method: str, path: str, payload: dict
         return stored
 
 
-async def prepare_ripple_store() -> None:
-    client = get_database_client()
-    if client is None:
-        raise RuntimeError("database unavailable")
-    await apply_ripple_schema(client[CONFIG["mongo_db"]])
-
-
 async def load_ripple_startup_data() -> None:
-    await prepare_ripple_store()
+    await save_ripple_payload("graph", server._graph)
+    nodes = server._graph.get("nodes") if isinstance(server._graph.get("nodes"), list) else []
+    await save_ripple_payload("nodes", nodes)
     try:
-        await fetch_and_store_ripple("graph", "GET", "/api/graph")
-        await fetch_and_store_ripple("nodes", "GET", "/api/nodes")
         if CONFIG["is_demo"]:
             demo = await fetch_and_store_ripple(
                 "demo",
@@ -164,12 +229,13 @@ async def get_ripple_graph_and_drop() -> dict[str, Any]:
 
 @router.get("/graph")
 async def get_ripple_graph() -> dict[str, Any]:
-    return await fetch_ripple_or_store("graph", "GET", "/api/graph")
+    return server._graph
 
 
 @router.get("/nodes")
 async def get_ripple_nodes() -> list[dict[str, Any]]:
-    return await fetch_ripple_or_store("nodes", "GET", "/api/nodes")
+    nodes = server._graph.get("nodes")
+    return nodes if isinstance(nodes, list) else []
 
 
 @router.post("/drop")
@@ -192,7 +258,7 @@ async def get_ripple_demo() -> dict[str, Any]:
 
 
 async def load_weather_flood_for_ripple_graph() -> dict[str, Any]:
-    graph = await fetch_ripple_or_store("graph", "GET", "/api/graph")
+    graph = server._graph
     if not isinstance(graph, dict):
         raise HTTPException(status_code=502, detail="ripple graph invalid")
     try:

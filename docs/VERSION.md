@@ -8,11 +8,11 @@ Version 0.1 is `adva_server` infrastructure. Version 0.2 creates `app` from the 
 
 - [x] FastAPI app in `adva_server/server.py`
 - [x] Health routes in `adva_server/routes/`
-- [x] Basic user routes in `adva_server/routes/user.py` connected to MongoDB
-- [x] MongoDB config with connections only in `adva_server/db/`
+- [x] Basic user routes in `adva_server/routes/user.py` using static `DB_CONFIG`
+- [x] Static `DB_CONFIG = {}` in `adva_server/server.py`
 - [x] `adva_server/Dockerfile`
-- [x] `adva_server/compose.yaml` with MongoDB Atlas local
-- [x] Mongo Express UI for Atlas
+- [x] `adva_server/compose.yaml` for the API
+- [x] `_graph` loaded from ripple in the `adva_server/server.py` lifespan
 - [x] `adva_server/.env`
 - [x] `adva_server/README.md`
 

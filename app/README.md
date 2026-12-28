@@ -38,7 +38,7 @@ flowchart LR
     OP["חמ#quot;ל operator"] --> SPA["React SPA"]
     SPA --> BFF["Express BFF"]
     BFF --> ADVA["adva_server"]
-    ADVA --> DB[("MongoDB")]
+    ADVA --> DB[("DB_CONFIG")]
     SPA --> SNAP["src/data/snapshot.ts"]
     SPA --> OSM["OpenStreetMap tiles"]
 ```
