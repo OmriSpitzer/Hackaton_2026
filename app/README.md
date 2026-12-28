@@ -1,47 +1,140 @@
 # app
 
-`app` is the official client for Adva. In version **0.3** it is the flood intelligence center (חמ"ל) dashboard. A חמ"ל operator signs in and works from one live situation screen that shows the regional flood geomap, the causal risk graph, and the operations chat.
+**Adva flood intelligence client** — version `0.3.0`. A חמ"ל operator signs in and works from one live situation screen: regional flood map, causal risk graph, and operations chat.
 
-The client is a React project built with Vite and written in TypeScript. Tailwind styles the UI. An Express server serves the client and forwards login and notification traffic to `adva_server`.
+<p>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+  <img alt="Tailwind CSS 3" src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <img alt="Leaflet" src="https://img.shields.io/badge/Leaflet-1.9-199900?style=for-the-badge&logo=leaflet&logoColor=white" />
+  <img alt="Express 4" src="https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white" />
+  <img alt="Node.js 22" src="https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+</p>
 
-`adva_server` owns notification storage, validation, and delivery. `app` keeps the חמ"ל workspace, client state, and the screens the operator uses.
+`app` is a React + TypeScript SPA with an Express BFF. The SPA owns the חמ"ל workspace, client state, and screens. Express serves the client and proxies login, user, and notification traffic to [`adva_server`](../adva_server/README.md). `adva_server` owns persistence, validation, and delivery.
 
-## Access
+The UI is Hebrew, RTL (`lang="he"` `dir="rtl"`), and styled as a dark operations console.
 
-The dashboard is for חמ"ל operators only. `adva_server` returns `auth_level` on login (`0` admin, `1` user). Only `auth_level` 0 may open the dashboard; other חמ"לים (level 1) are rejected at sign-in, and a stored session is re-checked on reload.
+## Contents
 
-## What the operator uses
+- [Architecture](#architecture)
+- [Access](#access)
+- [Dashboard](#dashboard)
+- [Data](#data)
+- [HTTP API](#http-api)
+- [Layout](#layout)
+- [Prerequisites](#prerequisites)
+- [Run with Docker Compose](#run-with-docker-compose)
+- [Run locally](#run-locally)
+- [Scripts](#scripts)
+- [Configuration](#configuration)
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    OPEN[Open app] --> SIGNIN["Sign in (auth_level 0)"]
-    SIGNIN --> HAMAL["חמ\"ל dashboard"]
-    HAMAL --> MAP[Flood geomap]
-    HAMAL --> GRAPH[Causal risk graph]
-    HAMAL --> CHAT["צ'אט החמ\"ל"]
+    OP["חמ#quot;ל operator"] --> SPA["React SPA"]
+    SPA --> BFF["Express BFF"]
+    BFF --> ADVA["adva_server"]
+    ADVA --> DB[("MongoDB")]
+    SPA --> SNAP["src/data/snapshot.ts"]
+    SPA --> OSM["OpenStreetMap tiles"]
 ```
 
-- **Top bar:** ADVA logo, title חמ"ל שיטפונות, the centered clock with date (DD/MM/YYYY), and sign out. The demo playback controls (הדגמה, השמעה, מהיר, התחל מחדש) are intentionally not present.
-- **Risk legend:** שגרה, מעקב, היכון, התרעה, חירום, סכנת חיים. Shown above the map.
-- **Flood geomap:** geographic map of Israel with region markers and risk scores (for example באר שבע, מ.א. חפר, ערבה תיכונה, אילת).
-- **Causal graph:** ערבה תיכונה factors leading to הצפה, with per-factor percentages, the overall score, and event and people-at-risk counts. Clicking a rectangle expands that node, shrinks the others, and shows contacts and actions for that node. Those lists are empty until data is added.
-- **צ'אט החמ"ל:** incoming updates with a filter, quick prompts, and a reply box.
+| Layer | Role |
+| --- | --- |
+| React SPA | Sign-in, dashboard, contexts, typed API client |
+| Express BFF | Static/Vite hosting, CORS, JSON, health, reverse proxy |
+| `adva_server` | Users, login, notifications |
+| Snapshot | Map regions, causal graph, legend, chat chrome |
+
+Request path on the server:
+
+```mermaid
+flowchart LR
+    HTTP["HTTP"] --> CORS["middleware/cors"]
+    CORS --> ROUTES["routes"]
+    ROUTES --> SVC["services/advaServer"]
+    SVC --> ADVA["adva_server"]
+```
+
+In development, Express mounts Vite in middleware mode. In production (`NODE_ENV=production` or `--production`), Express serves `dist/` and falls back to `index.html` for SPA routes.
+
+Pages and the heavy panels (`FloodMap`, `CausalGraph`) load with `React.lazy` and `Suspense`.
+
+## Access
+
+The dashboard is for חמ"ל operators only.
+
+`adva_server` returns `auth_level` on login (`0` admin, `1` user). `UserContext` accepts only `auth_level === 0`. Other accounts are rejected at sign-in. A stored session in `localStorage` (`adva-user`) is re-checked on reload; a non-חמ"ל record is discarded.
+
+Demo operator from `adva_server` seed data: username `hamal`, password `123`.
+
+## Dashboard
+
+```mermaid
+flowchart LR
+    OPEN["Open app"] --> SIGNIN["Sign in (auth_level 0)"]
+    SIGNIN --> HAMAL["חמ#quot;ל dashboard"]
+    HAMAL --> MAP["Flood geomap"]
+    HAMAL --> GRAPH["Causal risk graph"]
+    HAMAL --> CHAT["צ'אט החמ#quot;ל"]
+```
+
+Three columns on large screens: map, causal graph, chat.
+
+- **Top bar:** ADVA mark, title חמ"ל שיטפונות, live clock and date (`DD/MM/YYYY`), sign out.
+- **Flood geomap:** Leaflet map of Israel on OpenStreetMap tiles. Region markers carry name and score (צפון, חיפה, מ.א. חפר, מרכז, ירושלים ויהודה ושומרון, באר שבע, ערבה תיכונה, אילת). City dots are non-interactive. Click a region to select it. A 0.0 sector stays clear; any higher score fills the sector with a darker threat color. The risk legend sits above the map: שגרה, מעקב, היכון, התרעה, חירום, סכנת חיים.
+- **Causal graph:** ערבה תיכונה factors leading to הצפה, with per-factor percentages, overall score, event count, and people-at-risk. Click a node to expand it and shrink the others; the expanded node shows suggested contacts and actions. Those lists are empty until data is added. A ✓ control marks a node as handled in local UI state.
+- **צ'אט החמ"ל:** notification feed, filter control, quick prompts, and a reply box. Send appends the message locally and `POST`s it to `/notifications`.
+
+When the notification list is empty, graph event/people counters render as zero. Snapshot scores and graph values appear once at least one notification is loaded. Map sector scores come from the snapshot.
 
 ## Data
 
-- **Login:** Express `POST /login` forwards to `adva_server` `POST /users/login`.
-- **Chat:** the dashboard loads `GET /notifications`. When notifications exist they fill the chat; otherwise it falls back to the snapshot in `src/data/snapshot.ts` so the demo scenario still renders.
-- **Map, causal graph, risk score, and legend:** local snapshot data in `src/data/snapshot.ts`.
+| Surface | Source |
+| --- | --- |
+| Login | `POST /login` → `adva_server` `POST /users/login` |
+| Chat load | `GET /notifications` |
+| Chat send | `POST /notifications` (`message`, `area`, `submitted_by`) |
+| Map regions, cities, legend | `src/data/snapshot.ts` |
+| Causal graph, scores, counters | `src/data/snapshot.ts` |
+| Chat filter labels, prompts, footer | `src/data/snapshot.ts` |
 
-## Stack
+`src/api.ts` is the typed browser client. Severity from notifications maps to chat risk levels: `Low` → `low`, `Medium` → `mid`, `High` → `high`, `Critical` → `danger`.
 
-- React builds the sign-in screen and the חמ"ל dashboard.
-- TypeScript types the client, contexts, and API payloads.
-- Vite runs the dev server, produces the production bundle, and code-splits the lazy panels.
-- Tailwind CSS styles the dark RTL layout.
-- Express serves the client and forwards login and notification traffic to `adva_server`.
+Client state lives in four contexts, composed by `AppProviders`:
 
-Pages and the heavy panels (map, causal graph) load lazily with `React.lazy` and `Suspense`, and the dashboard is split into small components so each region can be checked on its own.
+| Context | Responsibility |
+| --- | --- |
+| `UserContext` | Signed-in operator, sign-in / sign-out, `localStorage` restore |
+| `LoadContext` | Named loading flags (`signIn`, `chat`) |
+| `ErrorContext` | Sign-in and request error text |
+| `UiContext` | Incoming notification banner state |
+
+## HTTP API
+
+Express listens on port `3000` by default. Routes forward to `adva_server` and return that service's status and body.
+
+| Method | Path | Result |
+| --- | --- | --- |
+| `GET` | `/health` | App is up (`status`, `service`, `version`) |
+| `GET` | `/health/ready` | App can reach `adva_server` |
+| `POST` | `/login` | Sign in with username and password |
+| `GET` | `/users` | List users |
+| `POST` | `/users` | Create a user |
+| `GET` | `/users/:userId` | Get one user |
+| `PUT` | `/users/:userId` | Update a user |
+| `DELETE` | `/users/:userId` | Delete a user |
+| `GET` | `/notifications` | List notifications |
+| `POST` | `/notifications` | Create a notification |
+| `GET` | `/notifications/:notificationId` | Get one notification |
+| `PUT` | `/notifications/:notificationId` | Update a notification |
+| `DELETE` | `/notifications/:notificationId` | Delete a notification |
+
+Errors return JSON `{ "detail": "..." }`. Unknown API paths return `404`.
 
 ## Layout
 
@@ -103,21 +196,21 @@ app/
       MapRegion.tsx
 ```
 
-- `tsconfig.json` configures the TypeScript React client.
-- `config.js` holds app settings from the environment.
-- `server/` is the Express application package. `server/server.js` starts Express, loads middleware, mounts routes, and serves the React client.
-- `server/middleware/` holds cross-cutting HTTP behavior such as CORS and error handling.
-- `server/routes/` holds the client-facing HTTP endpoints. `login.js` accepts username and password.
-- `server/services/` forwards login, notification, and user calls to `adva_server`.
-- `src/api.ts` holds the typed client request functions for login and notifications.
-- `src/contexts/` holds `UserContext`, `UiContext`, `LoadContext`, and `ErrorContext`. `UserContext` stores the signed-in operator in local storage and restores that operator (only `auth_level` 0) when the app opens.
-- `src/data/snapshot.ts` holds the scenario data for the map, graph, legend, and chat fallback.
-- `src/pages/` holds the sign-in screen and the חמ"ל dashboard.
-- `src/components/` holds the dashboard building blocks.
+- `config.js` loads `.env` and exports runtime settings.
+- `server/server.js` starts Express, mounts middleware and routes, then attaches Vite or `dist/`.
+- `server/services/advaServer.js` is the outbound HTTP client for `adva_server`.
+- `src/pages/` holds the sign-in screen and the dashboard.
+- `src/components/` holds dashboard building blocks. `FloodMap` renders Leaflet markers; `MapRegion` is the earlier overlay marker component.
+- `tsconfig.json` type-checks `src/` in strict mode. The Express server stays JavaScript.
 
-## Run
+## Prerequisites
 
-Start `adva_server` first so the client has a notification service at http://localhost:8000. See `adva_server/README.md`.
+- Node.js 22
+- npm
+- Docker and Docker Compose (optional)
+- `adva_server` reachable at `ADVA_SERVER_URL` (default `http://localhost:8000`)
+
+Start `adva_server` first. See [`adva_server/README.md`](../adva_server/README.md).
 
 ## Run with Docker Compose
 
@@ -127,9 +220,9 @@ From `app/`:
 docker compose up --build
 ```
 
-The client listens on http://localhost:3000.
+The client listens on [http://localhost:3000](http://localhost:3000).
 
-Compose loads `APP_NAME`, `APP_VERSION`, `PORT`, `NODE_ENV`, and `ADVA_SERVER_URL` from `.env`. When the client runs in Compose, set `ADVA_SERVER_URL=http://host.docker.internal:8000` so the container can reach `adva_server` on the host.
+Compose builds a multi-stage image (`node:22-alpine`), runs as `USER node`, and health-checks `GET /health`. Inside the container, `ADVA_SERVER_URL` is `http://host.docker.internal:8000` so the BFF can reach `adva_server` on the host.
 
 Stop with:
 
@@ -146,11 +239,9 @@ npm install
 npm run dev
 ```
 
-In development, Vite serves the React UI and Express forwards traffic to `adva_server`.
+Express starts on [http://localhost:3000](http://localhost:3000), mounts Vite, and proxies API traffic to `adva_server`.
 
-The client listens on http://localhost:3000.
-
-Check types and build the production client with:
+Type-check, build, and serve the production bundle:
 
 ```powershell
 npm run typecheck
@@ -158,15 +249,24 @@ npm run build
 npm start
 ```
 
-Express then serves the Vite build.
+## Scripts
 
-## Settings
+| Script | Command | Purpose |
+| --- | --- | --- |
+| `dev` | `node server/server.js` | Dev server: Express + Vite middleware |
+| `build` | `vite build` | Production client bundle in `dist/` |
+| `typecheck` | `tsc --noEmit` | Strict TypeScript check of `src/` |
+| `start` | `node server/server.js --production` | Serve the built client |
+| `preview` | `vite preview` | Preview the Vite build |
 
-Put settings in `.env`. Do not commit `.env`.
+## Configuration
+
+Put settings in `.env`. Keep `.env` out of version control.
 
 | Variable | Meaning |
 | --- | --- |
 | `APP_NAME` | Client name. Default `app`. |
 | `APP_VERSION` | Client version. Default `0.3`. |
 | `PORT` | Express port. Default `3000`. |
+| `NODE_ENV` | `development` or `production`. `--production` also forces production mode. |
 | `ADVA_SERVER_URL` | `adva_server` base URL. Use `http://localhost:8000` on the host. Use `http://host.docker.internal:8000` in Compose. |

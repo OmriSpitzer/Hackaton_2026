@@ -1,14 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import L from "leaflet";
-import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, Marker, Pane, Polygon, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
-import { mapCities, mapRegions } from "../data/snapshot";
+import israelGeo from "../data/israel.json";
+import westBankGeo from "../data/westbank.json";
+import { mapCities, mapRegions, type AlertItem } from "../data/snapshot";
 import { riskHex } from "../utils/riskColors";
+import AlertList from "./AlertList";
 import RiskLegend from "./RiskLegend";
 
 interface FloodMapProps {
   notificationCount: number;
+  selectedId: string | null;
+  onSelect: (regionId: string) => void;
+  alerts: AlertItem[];
+  alertsLoading: boolean;
+  selectedAlertId: string | null;
+  onSelectAlert: (alertId: string) => void;
+}
+
+interface IsraelGeoJson {
+  features: Array<{
+    geometry: {
+      coordinates: number[][][];
+    };
+  }>;
 }
 
 const israelBounds: L.LatLngBoundsExpression = [
@@ -20,9 +37,25 @@ const labelShiftX: Record<string, number> = {
   haifa: -34,
   hefer: 36,
   center: -30,
-  jerusalem: 34,
+  jerusalem: 18,
   "beer-sheva": 8,
 };
+
+const israelRing = (israelGeo as IsraelGeoJson).features[0].geometry.coordinates[0];
+const israelLatLngs: [number, number][] = israelRing.map(([lng, lat]) => [lat, lng]);
+const westBankRing = (westBankGeo as IsraelGeoJson).features[0].geometry.coordinates[0];
+const westBankLatLngs: [number, number][] = westBankRing.map(([lng, lat]) => [lat, lng]);
+const worldRing: [number, number][] = [
+  [-90, -180],
+  [90, -180],
+  [90, 180],
+  [-90, 180],
+];
+const outsideIsraelMask: [number, number][][] = [
+  worldRing,
+  [...israelLatLngs].reverse(),
+  [...westBankLatLngs].reverse(),
+];
 
 function MapReady() {
   const map = useMap();
@@ -61,8 +94,8 @@ function regionIcon(
       };box-shadow:0 1px 4px rgba(0,0,0,.45)">${score.toFixed(1)}</span>
       <span style="margin-top:2px;background:rgba(17,28,48,.88);color:#e6edf7;font-size:11px;font-weight:600;white-space:nowrap;border-radius:4px;padding:1px 5px">${name}</span>
     </div>`,
-    iconSize: [96, 42],
-    iconAnchor: [48, 16],
+    iconSize: [Math.max(96, name.length * 8 + 20), 42],
+    iconAnchor: [Math.max(96, name.length * 8 + 20) / 2, 16],
   });
 }
 
@@ -75,17 +108,23 @@ function cityIcon() {
   });
 }
 
-export default function FloodMap({ notificationCount }: FloodMapProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const hasNotifications = notificationCount > 0;
+export default function FloodMap({
+  notificationCount,
+  selectedId,
+  onSelect,
+  alerts,
+  alertsLoading,
+  selectedAlertId,
+  onSelectAlert,
+}: FloodMapProps) {
   const selectedRegion = mapRegions.find((region) => region.id === selectedId) ?? null;
 
   function selectRegion(regionId: string) {
-    setSelectedId((current) => (current === regionId ? null : regionId));
+    onSelect(regionId);
   }
 
   return (
-    <section className="flex h-full min-h-[520px] flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4">
+    <section className="flex h-full min-h-[520px] flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4 lg:min-h-0">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-bold text-hamal-text">מפת סיכון שיטפונות</h2>
         <span className="text-xs text-hamal-muted">{notificationCount} התראות</span>
@@ -93,7 +132,14 @@ export default function FloodMap({ notificationCount }: FloodMapProps) {
       <div className="mt-3">
         <RiskLegend />
       </div>
-      <div className="relative mt-3 min-h-[460px] flex-1 overflow-hidden rounded-lg" dir="ltr">
+      <div className="mt-3 flex min-h-[460px] flex-1 gap-3 overflow-hidden lg:min-h-0">
+        <AlertList
+          alerts={alerts}
+          loading={alertsLoading}
+          selectedId={selectedAlertId}
+          onSelect={onSelectAlert}
+        />
+        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg" dir="ltr">
         <MapContainer
           bounds={israelBounds}
           minZoom={6}
@@ -106,6 +152,56 @@ export default function FloodMap({ notificationCount }: FloodMapProps) {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
+          <Pane name="flood-sectors" style={{ zIndex: 420 }}>
+            {mapRegions.map((region) => {
+              const selected = region.id === selectedId;
+              const clear = region.score === 0;
+              return (
+                <Polygon
+                  key={region.id}
+                  positions={region.boundary}
+                  pathOptions={{
+                    color: selected ? "#e6edf7" : "#d7e3f4",
+                    weight: selected ? 2.6 : 1.6,
+                    fillColor: clear ? "#000000" : riskHex[region.level],
+                    fillOpacity: clear ? 0 : selected ? 0.9 : 0.82,
+                  }}
+                  eventHandlers={{
+                    click: () => selectRegion(region.id),
+                  }}
+                />
+              );
+            })}
+          </Pane>
+          <Pane name="israel-mask" style={{ zIndex: 460 }}>
+            <Polygon
+              positions={outsideIsraelMask}
+              interactive={false}
+              pathOptions={{
+                fillColor: "#1c2433",
+                fillOpacity: 1,
+                stroke: false,
+              }}
+            />
+            <Polygon
+              positions={israelLatLngs}
+              interactive={false}
+              pathOptions={{
+                color: "#e6edf7",
+                weight: 2,
+                fill: false,
+              }}
+            />
+            <Polygon
+              positions={westBankLatLngs}
+              interactive={false}
+              pathOptions={{
+                color: "#e6edf7",
+                weight: 2,
+                fill: false,
+              }}
+            />
+          </Pane>
           {mapCities.map((city) => (
             <Marker
               key={city.name}
@@ -116,9 +212,9 @@ export default function FloodMap({ notificationCount }: FloodMapProps) {
           ))}
           {mapRegions.map((region) => {
             const selected = region.id === selectedId;
-            const score = hasNotifications ? region.score : 0;
-            const fill = hasNotifications ? riskHex[region.level] : "#1b2c48";
-            const textColor = hasNotifications && region.level === "danger" ? "#ffffff" : "#0a101d";
+            const score = region.score;
+            const fill = score === 0 ? "rgba(10,16,29,0.82)" : riskHex[region.level];
+            const textColor = score === 0 || region.level === "danger" ? "#ffffff" : "#0a101d";
             return (
               <Marker
                 key={region.id}
@@ -127,7 +223,7 @@ export default function FloodMap({ notificationCount }: FloodMapProps) {
                   region.name,
                   score,
                   fill,
-                  hasNotifications ? textColor : "#e6edf7",
+                  textColor,
                   selected,
                   labelShiftX[region.id] ?? 0,
                 )}
@@ -138,10 +234,11 @@ export default function FloodMap({ notificationCount }: FloodMapProps) {
             );
           })}
         </MapContainer>
+        </div>
       </div>
       <p className="mt-2 text-xs text-hamal-muted">
         {selectedRegion
-          ? `${selectedRegion.name}: ${(hasNotifications ? selectedRegion.score : 0).toFixed(1)}`
+          ? `${selectedRegion.name}: ${selectedRegion.score.toFixed(1)}`
           : "לחץ על אזור במפה כדי לבחור אותו"}
       </p>
     </section>

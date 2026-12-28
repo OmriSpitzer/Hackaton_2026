@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { graph } from "../data/snapshot";
+import { graph, type MapRegion } from "../data/snapshot";
 import { riskChipClass, riskHex } from "../utils/riskColors";
 import RiskNode from "./RiskNode";
 
@@ -8,29 +8,57 @@ const nodeById = new Map(graph.nodes.map((node) => [node.id, node]));
 
 interface CausalGraphProps {
   notificationCount: number;
+  region: MapRegion | null;
+  open: boolean;
+  focusName?: string;
+  focusLevel?: MapRegion["level"];
+  focusScore?: number;
 }
 
-export default function CausalGraph({ notificationCount }: CausalGraphProps) {
+export default function CausalGraph({
+  notificationCount,
+  region,
+  open,
+  focusName,
+  focusLevel,
+  focusScore,
+}: CausalGraphProps) {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const hasNotifications = notificationCount > 0;
   const eventsCount = hasNotifications ? graph.eventsCount : 0;
   const peopleAtRisk = hasNotifications ? graph.peopleAtRisk : 0;
+  const panelName = region?.name ?? focusName ?? "";
+  const panelScore = region
+    ? hasNotifications
+      ? region.score
+      : 0
+    : (focusScore ?? 0);
+  const panelLevel = region?.level ?? focusLevel ?? graph.overallLevel;
 
   function selectNode(nodeId: string) {
     setSelectedNodeId((current) => (current === nodeId ? null : nodeId));
   }
 
+  if (!open || !panelName) {
+    return (
+      <section className="flex h-full min-h-[520px] flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4 lg:min-h-0">
+        <h2 className="text-base font-bold text-hamal-text">לוח שיטפון</h2>
+        <p className="mt-3 text-sm text-hamal-muted">לחץ על אזור במפה או על התראה כדי לפתוח את לוח השיטפון</p>
+      </section>
+    );
+  }
+
   return (
-    <section className="flex h-full flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4">
+    <section className="flex h-full min-h-0 flex-col rounded-xl border border-hamal-border bg-hamal-panel p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-hamal-text">{graph.title}</h2>
+          <h2 className="text-base font-bold text-hamal-text">{panelName}: מה עלול ליפול</h2>
           <p className="mt-1 text-xs text-hamal-muted">{graph.subtitle}</p>
         </div>
         <span
-          className={`shrink-0 rounded-md px-3 py-1.5 text-xl font-extrabold ${riskChipClass[graph.overallLevel]}`}
+          className={`shrink-0 rounded-md px-3 py-1.5 text-xl font-extrabold ${riskChipClass[panelLevel]}`}
         >
-          {hasNotifications ? graph.overallScore.toFixed(1) : "0.0"}
+          {panelScore.toFixed(1)}
         </span>
       </div>
 

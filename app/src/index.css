@@ -13,13 +13,21 @@ body {
 .leaflet-container {
   height: 100%;
   width: 100%;
-  background: #0a101d;
+  background: #1c2433 !important;
   font-family: inherit;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.38) saturate(0.55) contrast(1.08);
 }
 
 .leaflet-div-icon {
   background: transparent;
   border: 0;
+}
+
+.leaflet-israel-mask-pane {
+  pointer-events: none;
 }
 
 .leaflet-tooltip {

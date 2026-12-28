@@ -1,7 +1,3 @@
-// Snapshot data for the flood חמ"ל dashboard. These values mirror the demo
-// scenario in the reference screenshot. The map, causal graph, risk legend and
-// decision panel read from here; the chat prefers live notifications from
-// adva_server and falls back to this snapshot when none are available.
 
 export type RiskLevel = "low" | "mid" | "high" | "danger";
 
@@ -44,6 +40,7 @@ export interface MapRegion {
   lat: number;
   lng: number;
   path: string; // SVG path for the clickable section
+  boundary: [number, number][]; // Leaflet [lat, lng] ring for the sector polygon
 }
 
 export interface MapCity {
@@ -62,6 +59,17 @@ export interface ChatMessageData {
   level?: RiskLevel;
   score?: number;
   tag?: string;
+}
+
+export interface AlertItem {
+  id: string;
+  area: string;
+  title: string;
+  message: string;
+  time: string;
+  severity: string;
+  level: RiskLevel;
+  score?: number;
 }
 
 export interface DecisionAction {
@@ -120,6 +128,12 @@ export const mapRegions: MapRegion[] = [
     lat: 32.95,
     lng: 35.3,
     path: "M0,0 H100 V24 H0 Z",
+    boundary: [
+      [33.42, 35.02],
+      [33.42, 35.95],
+      [32.78, 35.95],
+      [32.78, 35.02],
+    ],
   },
   {
     id: "haifa",
@@ -131,17 +145,29 @@ export const mapRegions: MapRegion[] = [
     lat: 32.79,
     lng: 34.99,
     path: "M0,24 H50 V36 H0 Z",
+    boundary: [
+      [32.78, 34.88],
+      [32.78, 35.18],
+      [32.52, 35.18],
+      [32.52, 34.88],
+    ],
   },
   {
     id: "hefer",
     name: "מ.א. חפר",
-    score: 8.4,
-    level: "danger",
+    score: 0,
+    level: "low",
     x: 58,
     y: 30,
     lat: 32.37,
     lng: 34.91,
     path: "M50,24 H100 V36 H50 Z",
+    boundary: [
+      [32.52, 34.82],
+      [32.52, 35.00],
+      [32.28, 35.00],
+      [32.28, 34.82],
+    ],
   },
   {
     id: "center",
@@ -153,39 +179,71 @@ export const mapRegions: MapRegion[] = [
     lat: 32.08,
     lng: 34.85,
     path: "M0,36 H52 V54 H0 Z",
+    boundary: [
+      [32.28, 34.68],
+      [32.28, 34.95],
+      [31.72, 34.95],
+      [31.72, 34.68],
+    ],
   },
   {
     id: "jerusalem",
-    name: "ירושלים",
+    name: "ירושלים ויהודה ושומרון",
     score: 0,
     level: "low",
     x: 62,
     y: 46,
-    lat: 31.78,
-    lng: 35.22,
+    lat: 32.02,
+    lng: 35.28,
     path: "M52,36 H100 V54 H52 Z",
+    boundary: [
+      [32.78, 35.18],
+      [32.78, 35.62],
+      [31.34, 35.62],
+      [31.34, 34.88],
+      [31.72, 34.88],
+      [31.72, 34.95],
+      [32.28, 34.95],
+      [32.28, 35.00],
+      [32.52, 35.00],
+      [32.52, 35.18],
+    ],
   },
   {
     id: "beer-sheva",
     name: "באר שבע",
-    score: 9.6,
-    level: "danger",
+    score: 0,
+    level: "low",
     x: 48,
     y: 64,
     lat: 31.25,
     lng: 34.79,
     path: "M0,54 H100 V76 H0 Z",
+    boundary: [
+      [31.72, 34.22],
+      [31.72, 34.88],
+      [31.34, 34.88],
+      [31.34, 35.55],
+      [30.90, 35.55],
+      [30.90, 34.22],
+    ],
   },
   {
     id: "arava",
     name: "ערבה תיכונה",
-    score: 5.7,
-    level: "mid",
+    score: 0,
+    level: "low",
     x: 50,
     y: 86,
     lat: 30.61,
     lng: 35.19,
     path: "M0,76 H100 V100 H0 Z",
+    boundary: [
+      [30.90, 34.40],
+      [30.90, 35.48],
+      [30.02, 35.48],
+      [30.02, 34.40],
+    ],
   },
   {
     id: "eilat",
@@ -197,6 +255,12 @@ export const mapRegions: MapRegion[] = [
     lat: 29.56,
     lng: 34.95,
     path: "M0,100 H100 V130 H0 Z",
+    boundary: [
+      [30.02, 34.72],
+      [30.02, 35.18],
+      [29.45, 35.18],
+      [29.45, 34.72],
+    ],
   },
 ];
 
@@ -225,7 +289,132 @@ export const chatQuickPrompts = [
 ];
 
 export const chatScopeLine = "התשובה שלך תחול על: ערבה תיכונה (אין החלטה פתוחה)";
+export const chatScopeLabel = "התשובה שלך תחול על";
+export const chatScopeEmpty = "בחר למי התשובה תחול";
+export const chatScopeNoDecision = "אין החלטה פתוחה";
 export const chatFooterLine = "מקשים: 1 עד 4 להחלטות, N להחלטה הבאה";
+
+export const alertSeverityOrder: RiskLevel[] = ["danger", "high", "mid", "low"];
+
+export const alertSeverityLabel: Record<RiskLevel, string> = {
+  danger: "סכנת חיים",
+  high: "התרעה",
+  mid: "היכון",
+  low: "שגרה",
+};
+
+export const fallbackAlerts: AlertItem[] = [
+  {
+    id: "alert-arava-danger",
+    area: "ערבה תיכונה",
+    title: "סכנת חיים",
+    message: 'נמדדו 21 מ"מ ב-3 שעות. סף קטסטרופלי נחצה.',
+    time: "07:55",
+    severity: "Critical",
+    level: "danger",
+    score: 8.4,
+  },
+  {
+    id: "alert-beer-danger",
+    area: "באר שבע",
+    title: "חירום",
+    message: "98 בסכנה, 90 דק' עד הצפה.",
+    time: "07:52",
+    severity: "Critical",
+    level: "danger",
+    score: 7.8,
+  },
+  {
+    id: "alert-beer-high",
+    area: "באר שבע",
+    title: "התרעה",
+    message: "הערכה · חדשה עכשיו",
+    time: "07:50",
+    severity: "High",
+    level: "high",
+    score: 6.1,
+  },
+  {
+    id: "alert-jerusalem-high",
+    area: "ירושלים ויהודה ושומרון",
+    title: "התרעה",
+    message: "עלייה חדה במפלס הנחלים.",
+    time: "07:48",
+    severity: "High",
+    level: "high",
+    score: 6.4,
+  },
+  {
+    id: "alert-center-high",
+    area: "מרכז",
+    title: "התרעה",
+    message: "ניקוז עירוני מתקרב לסף.",
+    time: "07:46",
+    severity: "High",
+    level: "high",
+    score: 5.9,
+  },
+  {
+    id: "alert-tamar-mid",
+    area: "מ.א. תמר",
+    title: "היכון",
+    message: "היכון · טופל אוטומטית",
+    time: "07:40",
+    severity: "Medium",
+    level: "mid",
+    score: 4.5,
+  },
+  {
+    id: "alert-beer-mid",
+    area: "באר שבע",
+    title: "היכון",
+    message: "היכון · טופל אוטומטית",
+    time: "07:35",
+    severity: "Medium",
+    level: "mid",
+    score: 4.3,
+  },
+  {
+    id: "alert-haifa-mid",
+    area: "חיפה",
+    title: "היכון",
+    message: "גשם מתמשך מעל המפרץ.",
+    time: "07:28",
+    severity: "Medium",
+    level: "mid",
+    score: 4.1,
+  },
+  {
+    id: "alert-hefer-mid",
+    area: "מ.א. חפר",
+    title: "היכון",
+    message: "ניטור נחל אלכסנדר.",
+    time: "07:22",
+    severity: "Medium",
+    level: "mid",
+    score: 3.8,
+  },
+  {
+    id: "alert-north-low",
+    area: "צפון",
+    title: "מעקב",
+    message: "גשם קל, ללא חריגה.",
+    time: "07:10",
+    severity: "Low",
+    level: "low",
+    score: 2.1,
+  },
+  {
+    id: "alert-eilat-low",
+    area: "אילת",
+    title: "שגרה",
+    message: "אין חריגה במדידות.",
+    time: "07:05",
+    severity: "Low",
+    level: "low",
+    score: 1.2,
+  },
+];
 
 export const fallbackChatMessages: ChatMessageData[] = [
   {

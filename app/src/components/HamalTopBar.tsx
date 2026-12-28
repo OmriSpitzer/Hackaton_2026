@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 
-interface HamalTopBarProps {
-  onSignOut: () => void;
-}
-
 function formatLiveClock(now: Date): string {
   return now.toLocaleTimeString("he-IL", {
     hour: "2-digit",
@@ -29,7 +25,7 @@ function LiveClock({ clock, date }: { clock: string; date: string }) {
   );
 }
 
-export default function HamalTopBar({ onSignOut }: HamalTopBarProps) {
+export default function HamalTopBar() {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -48,18 +44,13 @@ export default function HamalTopBar({ onSignOut }: HamalTopBarProps) {
     <header className="border-b border-hamal-border bg-hamal-panel px-5 py-3">
       <div className="flex items-center justify-between gap-3 sm:hidden">
         <div className="flex items-center gap-3">
-          <span className="rounded-md bg-hamal-panelsoft px-3 py-1.5 text-lg font-extrabold tracking-wide text-hamal-text">
-            ADVA
-          </span>
-          <h1 className="text-lg font-bold text-hamal-text">חמ"ל שיטפונות</h1>
+          <img
+            src="/BigLogo.svg"
+            alt="ADVA"
+            className="h-14 w-auto rounded-md"
+          />
+          <h1 className="whitespace-nowrap text-lg font-bold text-hamal-text">חמ"ל שיטפונות</h1>
         </div>
-        <button
-          type="button"
-          onClick={onSignOut}
-          className="rounded-md border border-hamal-border px-3 py-1.5 text-xs font-medium text-hamal-muted transition hover:bg-hamal-panelsoft"
-        >
-          יציאה
-        </button>
       </div>
       <div className="mt-2 flex justify-center sm:hidden">
         <LiveClock clock={clock} date={date} />
@@ -67,21 +58,15 @@ export default function HamalTopBar({ onSignOut }: HamalTopBarProps) {
 
       <div className="hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 sm:grid">
         <div className="flex items-center gap-3">
-          <span className="rounded-md bg-hamal-panelsoft px-3 py-1.5 text-lg font-extrabold tracking-wide text-hamal-text">
-            ADVA
-          </span>
-          <h1 className="text-lg font-bold text-hamal-text">חמ"ל שיטפונות</h1>
+          <img
+            src="/BigLogo.svg"
+            alt="ADVA"
+            className="h-16 w-auto rounded-md"
+          />
+          <h1 className="whitespace-nowrap text-lg font-bold text-hamal-text">חמ"ל שיטפונות</h1>
         </div>
         <LiveClock clock={clock} date={date} />
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={onSignOut}
-            className="rounded-md border border-hamal-border px-3 py-1.5 text-xs font-medium text-hamal-muted transition hover:bg-hamal-panelsoft"
-          >
-            יציאה
-          </button>
-        </div>
+        <div />
       </div>
     </header>
   );

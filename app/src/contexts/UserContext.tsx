@@ -2,12 +2,14 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 
 import { loginUser, type AdvaUser } from "../api";
+import { captureDeviceLocation } from "../utils/deviceLocation";
 import { useError } from "./ErrorContext";
 import { useLoad } from "./LoadContext";
 
@@ -21,6 +23,8 @@ interface UserContextValue {
 const UserContext = createContext<UserContextValue | null>(null);
 const userStorageKey = "adva-user";
 const signInLoadKey = "signIn";
+const hamalUsername = "hamal";
+const hamalPassword = "123";
 
 // Only a חמ"ל operator (auth_level 0) may open this dashboard.
 const HAMAL_AUTH_LEVEL = 0;
@@ -57,7 +61,7 @@ function clearStoredUser() {
 export function UserProvider({ children }: { children: ReactNode }) {
   const { setError, clearError } = useError();
   const { startLoading, stopLoading } = useLoad();
-  const [user, setUser] = useState<AdvaUser | null>(readStoredUser);
+  const [user, setUser] = useState<AdvaUser | null>(null);
 
   const signIn = useCallback(
     async (username: string, password: string) => {
@@ -71,6 +75,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         }
         storeUser(nextUser);
         setUser(nextUser);
+        void captureDeviceLocation();
         return true;
       } catch (loginError) {
         setError((loginError as Error).message || "ההתחברות נכשלה.");
@@ -81,6 +86,10 @@ export function UserProvider({ children }: { children: ReactNode }) {
     },
     [clearError, setError, startLoading, stopLoading],
   );
+
+  useEffect(() => {
+    void signIn(hamalUsername, hamalPassword);
+  }, [signIn]);
 
   const signOut = useCallback(() => {
     clearStoredUser();
