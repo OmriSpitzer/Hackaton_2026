@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Adva · data coverage</title>
+  <style>
+    :root { font-family: Georgia, serif; color: #1b2430; background: #f4efe6; }
+    body { margin: 0 auto; max-width: 1280px; padding: 24px; }
+    h1 { margin-bottom: 0; }
+    h2 { margin-top: 28px; }
+    .sub { color: #5b6570; margin-top: 4px; }
+    a.button { background: #1f4e79; color: white; border: 0; padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-block; margin-right: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #efe8dc; }
+    .muted { color: #5b6570; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 16px 0; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; position: relative; cursor: help; border-bottom: 1px dotted #8a8175; }
+    .legend span:hover::after, .legend span:focus::after {
+      content: attr(data-help);
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      z-index: 2;
+      width: 260px;
+      padding: 8px 10px;
+      background: #1b2430;
+      color: #f4efe6;
+      font-size: 13px;
+      line-height: 1.35;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #c8c0b4; }
+    .kind-official { background: #d9ead3; }
+    .kind-osm { background: #d0e2f3; }
+    .kind-theory { background: #fce5cd; }
+    .kind-local { background: #fff2cc; }
+    .kind-overlay { background: #ead1dc; }
+    .kind-missing { background: #eeeeee; color: #5b6570; }
+    .fn { font-family: Consolas, monospace; font-size: 12px; }
+    .note { display: block; color: #5b6570; font-size: 12px; margin-top: 2px; }
+    .item { margin-bottom: 6px; }
+    .item:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h1>Adva · data coverage</h1>
+  <p class="sub">Node types and edge methods collected so far. Each cell names the source and the function. Color shows whether the value came from an official fetch, OSM, a paper or theory, a local rule, the event overlay, or is still missing. Nahariya counts are collected/available in the local source extract. Country is the national source total when that extract is national; OSM rows stay blank because the cache is area-only.</p>
+  <p>
+    <a class="button" href="/">Replay</a>
+    <a class="button" href="/graph">Graph viewer</a>
+  </p>
+  <div class="legend" id="legend"></div>
+  <p class="muted" id="relations"></p>
+  <h2>Nodes</h2>
+  <table>
+    <thead>
+      <tr><th>Type</th><th>Nahariya collected/available</th><th>Country</th><th>Existence</th><th>Enrichment</th></tr>
+    </thead>
+    <tbody id="nodes"></tbody>
+  </table>
+  <h2>Edges</h2>
+  <table>
+    <thead>
+      <tr><th>Method</th><th>Nahariya count</th><th>Existence</th><th>Enrichment</th></tr>
+    </thead>
+    <tbody id="edges"></tbody>
+  </table>
+  <script>
+    function renderCell(cell) {
+      const kind = cell.kind || "missing";
+      if (!cell.items || !cell.items.length) {
+        return `<td class="kind-${kind}">${cell.label || "not collected"}</td>`;
+      }
+      const body = cell.items.map(item => {
+        const source = item.url && /^https?:\/\//.test(item.url)
+          ? `<a href="${item.url}" target="_blank" rel="noreferrer">${item.source_name}</a>`
+          : item.source_name;
+        const note = item.note ? `<span class="note">${item.note}</span>` : "";
+        return `<div class="item">${source}<br><span class="fn">${item.function}</span>${note}</div>`;
+      }).join("");
+      return `<td class="kind-${kind}">${body}</td>`;
+    }
+
+    const KIND_HELP = {
+      official: "Pulled from a government or agency table or API, such as data.gov.il, CBS, or IMS.",
+      osm: "Taken from OpenStreetMap or another open map layer, often as a fallback when the official source is thin.",
+      theory: "Computed from a published formula or simplified damage rule, such as Kirpich lag or depth-damage.",
+      local: "Derived in Adva from geometry, names, or a stated rule, without a new external fetch.",
+      overlay: "Added for the replay vocabulary, such as the rain drop or hospital access. Historical cases do not set arrow values.",
+      missing: "The catalog lists this type or method, but no collector fills it yet."
+    };
+
+    async function loadCoverage() {
+      const response = await fetch("/api/coverage");
+      const data = await response.json();
+      document.getElementById("legend").innerHTML = Object.entries(data.kinds).map(([kind, label]) => {
+        const help = KIND_HELP[kind] || "";
+        return `<span tabindex="0" title="${help}" data-help="${help}"><i class="swatch kind-${kind}"></i>${label}</span>`;
+      }).join("");
+      document.getElementById("relations").textContent =
+        "Edge relations in the graph: " + (data.relations || []).join(", ");
+      document.getElementById("nodes").innerHTML = data.nodes.map(row => `
+        <tr>
+          <td>${row.id}<div class="muted">${row.kind || ""}</div></td>
+          <td>${row.count}/${row.available ?? 0}</td>
+          <td>${row.country == null ? "—" : row.country}</td>
+          ${renderCell(row.existence)}
+          ${renderCell(row.enrichment)}
+        </tr>
+      `).join("");
+      document.getElementById("edges").innerHTML = data.edges.map(row => `
+        <tr>
+          <td>${row.id}</td>
+          <td>${row.count}</td>
+          ${renderCell(row.existence)}
+          ${renderCell(row.enrichment)}
+        </tr>
+      `).join("");
+    }
+    loadCoverage();
+  </script>
+</body>
+</html>

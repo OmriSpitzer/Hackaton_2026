@@ -5,26 +5,29 @@
   <title>Adva · Nahariya replay</title>
   <style>
     :root { font-family: Georgia, serif; color: #1b2430; background: #f4efe6; }
-    body { margin: 0 auto; max-width: 980px; padding: 24px; }
+    body { margin: 0 auto; max-width: 1100px; padding: 24px; }
     h1 { margin-bottom: 0; }
     .sub { color: #5b6570; margin-top: 4px; }
-    button { background: #1f4e79; color: white; border: 0; padding: 10px 16px; cursor: pointer; }
+    button, a.button { background: #1f4e79; color: white; border: 0; padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-block; margin-right: 8px; }
     table { width: 100%; border-collapse: collapse; margin-top: 16px; background: white; }
     th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
     .causes { color: #8a1c1c; }
     .correlates, .common_cause { color: #1c4f8a; }
     .calm { background: #e7f4ea; padding: 12px; }
     .miss { background: #f8e8e8; padding: 12px; }
+    .muted { color: #5b6570; }
   </style>
 </head>
 <body>
   <h1>Adva · אדוה</h1>
-  <p class="sub">Nahariya replay, 8 January 2020. Seed only the first rain drop, then rank the ripple by crest.</p>
+  <p class="sub">Nahariya replay, 8 January 2020. Seed only the first rain drop. The case is the held-out scorecard: hits, misses, and calm nodes compare the prediction with what happened.</p>
   <button id="run">Replay first drop</button>
+  <a class="button" href="/graph">Open graph viewer</a>
+  <a class="button" href="/catalog">Data coverage</a>
   <div id="summary"></div>
   <table>
     <thead>
-      <tr><th>Crest</th><th>Chance</th><th>Node</th><th>Relation</th><th>Path</th><th>Notify</th></tr>
+      <tr><th>Expected lives</th><th>Expected NIS</th><th>Chance</th><th>Node</th><th>Relation</th><th>Path</th><th>Notify</th></tr>
     </thead>
     <tbody id="alerts"></tbody>
   </table>
@@ -37,6 +40,7 @@
       });
       const data = await response.json();
       const alerts = data.steps[0].alerts;
+      const shown = alerts.slice(0, 25);
       document.getElementById("summary").innerHTML = `
         <p><strong>Hits:</strong> ${data.hit_node_ids.join(", ") || "none"}</p>
         <p class="calm"><strong>Calm, correctly below fade:</strong> ${
@@ -46,10 +50,12 @@
         }</p>
         <p class="miss"><strong>False alarms:</strong> ${data.false_alarm_node_ids.join(", ") || "none"}</p>
         <p><strong>Misses:</strong> ${data.missed_node_ids.join(", ") || "none"}</p>
+        <p class="muted">Showing the top ${shown.length} of ${alerts.length} ranked alerts.</p>
       `;
-      document.getElementById("alerts").innerHTML = alerts.map(alert => `
+      document.getElementById("alerts").innerHTML = shown.map(alert => `
         <tr>
-          <td>${alert.crest}</td>
+          <td>${alert.expected_lives}</td>
+          <td>${alert.expected_money_nis}</td>
           <td>${alert.ripple_chance}</td>
           <td>${alert.node_id}</td>
           <td class="${alert.relation}">${alert.relation}</td>

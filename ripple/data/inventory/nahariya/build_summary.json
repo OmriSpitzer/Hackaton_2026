@@ -1,0 +1,26 @@
+{
+  "nodes": 1051,
+  "edges": 6232,
+  "by_type": {
+    "locality": 1,
+    "river": 5,
+    "rain_station": 1,
+    "hydrometric_station": 5,
+    "school": 184,
+    "senior_home": 3,
+    "rail_station": 1,
+    "road_section": 783,
+    "hospital": 2,
+    "rail_section": 9,
+    "river_section": 39,
+    "power_tower": 2,
+    "power_line_section": 3,
+    "substation": 1,
+    "driver": 1,
+    "hazard": 3,
+    "channel_occupancy": 1,
+    "power_feed": 2,
+    "service": 2,
+    "outcome": 3
+  }
+}

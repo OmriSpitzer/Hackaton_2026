@@ -1,0 +1,782 @@
+[
+  {
+    "_id": 1,
+    "OID": -1,
+    "ASSET_NO": 3300.0,
+    "ASSET_NAME": "נתניה",
+    "MAAGAN_ID": 1.0,
+    "SOURCE": "נת/ 400/ 7",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 2,
+    "OID": -1,
+    "ASSET_NO": 6700.0,
+    "ASSET_NAME": "ירושלים מלחה",
+    "MAAGAN_ID": 2.0,
+    "SOURCE": "3419/ א",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 3,
+    "OID": -1,
+    "ASSET_NO": 4600.0,
+    "ASSET_NAME": "תל אביב - השלום",
+    "MAAGAN_ID": 3.0,
+    "SOURCE": "1205",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 4,
+    "OID": -1,
+    "ASSET_NO": 4900.0,
+    "ASSET_NAME": "תל אביב - ההגנה",
+    "MAAGAN_ID": 4.0,
+    "SOURCE": "1205",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 5,
+    "OID": -1,
+    "ASSET_NO": 3600.0,
+    "ASSET_NAME": "תל אביב - אוניברסיטה",
+    "MAAGAN_ID": 5.0,
+    "SOURCE": "1205",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 6,
+    "OID": -1,
+    "ASSET_NO": 3500.0,
+    "ASSET_NAME": "הרצליה",
+    "MAAGAN_ID": 7.0,
+    "SOURCE": "תמא/ 23/ 12, תתל/ 15",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 7,
+    "OID": -1,
+    "ASSET_NO": 3400.0,
+    "ASSET_NAME": "בית יהושוע",
+    "MAAGAN_ID": 9.0,
+    "SOURCE": "חש/ 10/ 2",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 8,
+    "OID": -1,
+    "ASSET_NO": 4100.0,
+    "ASSET_NAME": "בני ברק",
+    "MAAGAN_ID": 10.0,
+    "SOURCE": "בב/ 572, צו 1, צו 29",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 9,
+    "OID": -1,
+    "ASSET_NO": 1500.0,
+    "ASSET_NAME": "עכו",
+    "MAAGAN_ID": 11.0,
+    "SOURCE": "צו 11, ג/ 12042",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 10,
+    "OID": -1,
+    "ASSET_NO": 1600.0,
+    "ASSET_NAME": "נהריה",
+    "MAAGAN_ID": 12.0,
+    "SOURCE": "צו 11, ג/ 15798",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 11,
+    "OID": -1,
+    "ASSET_NO": 2820.0,
+    "ASSET_NAME": "קיסריה פרדס חנה",
+    "MAAGAN_ID": 13.0,
+    "SOURCE": "צו 19, ג/ 322/ ב",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 12,
+    "OID": -1,
+    "ASSET_NO": 8800.0,
+    "ASSET_NAME": "ראש העין צפון",
+    "MAAGAN_ID": 15.0,
+    "SOURCE": "תתל/22",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 13,
+    "OID": -1,
+    "ASSET_NO": 300.0,
+    "ASSET_NAME": "פאתי מודיעין",
+    "MAAGAN_ID": 16.0,
+    "SOURCE": "צו 56",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 14,
+    "OID": -1,
+    "ASSET_NO": 9600.0,
+    "ASSET_NAME": "שדרות",
+    "MAAGAN_ID": 17.0,
+    "SOURCE": "צו 71, תתל/ 4/ 14/ ב",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 15,
+    "OID": -1,
+    "ASSET_NO": 9650.0,
+    "ASSET_NAME": "נתיבות",
+    "MAAGAN_ID": 18.0,
+    "SOURCE": "צו 72, תתל/ 4/ 14/ ב",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 16,
+    "OID": -1,
+    "ASSET_NO": 5800.0,
+    "ASSET_NAME": "אשדוד עד הלום - מטרופול",
+    "MAAGAN_ID": 19.0,
+    "SOURCE": "ד/82/101/02/3",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 17,
+    "OID": -1,
+    "ASSET_NO": 8700.0,
+    "ASSET_NAME": "כפר סבא נורדאו",
+    "MAAGAN_ID": 20.0,
+    "SOURCE": "הר/113/2",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 18,
+    "OID": -1,
+    "ASSET_NO": 5200.0,
+    "ASSET_NAME": "רחובות",
+    "MAAGAN_ID": 21.0,
+    "SOURCE": "מח/120",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 19,
+    "OID": -1,
+    "ASSET_NO": 2500.0,
+    "ASSET_NAME": "עתלית",
+    "MAAGAN_ID": 22.0,
+    "SOURCE": "ג/ 555",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 20,
+    "OID": -1,
+    "ASSET_NO": 5010.0,
+    "ASSET_NAME": "רמלה",
+    "MAAGAN_ID": 23.0,
+    "SOURCE": "תתל/ 9/ 3",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 21,
+    "OID": -1,
+    "ASSET_NO": 7500.0,
+    "ASSET_NAME": "דימונה",
+    "MAAGAN_ID": 26.0,
+    "SOURCE": "תכנית 607-0320622",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 22,
+    "OID": -1,
+    "ASSET_NO": 2300.0,
+    "ASSET_NAME": "חיפה חוף הכרמל",
+    "MAAGAN_ID": 28.0,
+    "SOURCE": "חפ/ 1332/ ט/ 1",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 23,
+    "OID": -1,
+    "ASSET_NO": 6300.0,
+    "ASSET_NAME": "בית שמש",
+    "MAAGAN_ID": 29.0,
+    "SOURCE": "בש/ 200",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 24,
+    "OID": -1,
+    "ASSET_NO": 1300.0,
+    "ASSET_NAME": "חוצות המפרץ",
+    "MAAGAN_ID": 32.0,
+    "SOURCE": "חפ/ 222",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 25,
+    "OID": -1,
+    "ASSET_NO": 4800.0,
+    "ASSET_NAME": "כפר חבד",
+    "MAAGAN_ID": 35.0,
+    "SOURCE": "גז/ 525/ 12",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 26,
+    "OID": -1,
+    "ASSET_NO": 4250.0,
+    "ASSET_NAME": "פתח תקווה סגולה",
+    "MAAGAN_ID": 36.0,
+    "SOURCE": "מח/ 113, תמא/ 47/ ג/ 1/ 2",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 27,
+    "OID": -1,
+    "ASSET_NO": 4680.0,
+    "ASSET_NAME": "בת ים - אלי כהן - יוספטל",
+    "MAAGAN_ID": 37.0,
+    "SOURCE": "תדמת/ 2001",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 28,
+    "OID": -1,
+    "ASSET_NO": 4660.0,
+    "ASSET_NAME": "חולון וולפסון",
+    "MAAGAN_ID": 38.0,
+    "SOURCE": "תדמת/ 2001",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 29,
+    "OID": -1,
+    "ASSET_NO": 4640.0,
+    "ASSET_NAME": "שער צומת חולון",
+    "MAAGAN_ID": 39.0,
+    "SOURCE": "תדמת/ 2001",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 30,
+    "OID": -1,
+    "ASSET_NO": 4690.0,
+    "ASSET_NAME": "בת ים קוממיות",
+    "MAAGAN_ID": 40.0,
+    "SOURCE": "תדמת/ 2001",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 31,
+    "OID": -1,
+    "ASSET_NO": 9100.0,
+    "ASSET_NAME": "ראשון לציון הראשונים",
+    "MAAGAN_ID": 41.0,
+    "SOURCE": "413-0351288",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 32,
+    "OID": -1,
+    "ASSET_NO": 6150.0,
+    "ASSET_NAME": "קרית מלאכי יואב",
+    "MAAGAN_ID": 43.0,
+    "SOURCE": "תתל/ 3/ 4/ 9/ א",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 33,
+    "OID": -1,
+    "ASSET_NO": 7000.0,
+    "ASSET_NAME": "קרית גת",
+    "MAAGAN_ID": 44.0,
+    "SOURCE": "תתל/ 3/ 4/ 9/ א",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 34,
+    "OID": -1,
+    "ASSET_NO": 610.0,
+    "ASSET_NAME": "שוהם",
+    "MAAGAN_ID": 53.0,
+    "SOURCE": "תתל/ 22",
+    "YEARMONTH": 202607,
+    "STATUS": "בבניה"
+  },
+  {
+    "_id": 35,
+    "OID": -1,
+    "ASSET_NO": 5300.0,
+    "ASSET_NAME": "באר יעקב",
+    "MAAGAN_ID": 54.0,
+    "SOURCE": "מח/ 120",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 36,
+    "OID": -1,
+    "ASSET_NO": 5410.0,
+    "ASSET_NAME": "יבנה מזרח",
+    "MAAGAN_ID": 55.0,
+    "SOURCE": "מח/ 140",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 37,
+    "OID": -1,
+    "ASSET_NO": 9200.0,
+    "ASSET_NAME": "הוד השרון סוקולוב",
+    "MAAGAN_ID": 59.0,
+    "SOURCE": "הר/113/1",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 38,
+    "OID": -1,
+    "ASSET_NO": 3700.0,
+    "ASSET_NAME": "תל אביב - סבידור מרכז",
+    "MAAGAN_ID": 61.0,
+    "SOURCE": "צו 6/תא 2000",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 39,
+    "OID": -1,
+    "ASSET_NO": 4170.0,
+    "ASSET_NAME": "פתח תקווה קרית אריה",
+    "MAAGAN_ID": 62.0,
+    "SOURCE": "מח/ 113",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 40,
+    "OID": -1,
+    "ASSET_NO": 8600.0,
+    "ASSET_NAME": "נתבג",
+    "MAAGAN_ID": 63.0,
+    "SOURCE": "תמא/2/4",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 41,
+    "OID": -1,
+    "ASSET_NO": 9800.0,
+    "ASSET_NAME": "ראשון לציון משה דיין",
+    "MAAGAN_ID": 64.0,
+    "SOURCE": "מח/147 או תדמת 2001",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 42,
+    "OID": -1,
+    "ASSET_NO": 1840.0,
+    "ASSET_NAME": "כרמיאל",
+    "MAAGAN_ID": 65.0,
+    "SOURCE": "תתל 12/ 2",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 43,
+    "OID": -1,
+    "ASSET_NO": 1820.0,
+    "ASSET_NAME": "אחיהוד",
+    "MAAGAN_ID": 69.0,
+    "SOURCE": "תתל/ 12/ 2",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 44,
+    "OID": -1,
+    "ASSET_NO": 2940.0,
+    "ASSET_NAME": "רעננה מערב",
+    "MAAGAN_ID": 70.0,
+    "SOURCE": "תתל/ 15",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 45,
+    "OID": -1,
+    "ASSET_NO": 2960.0,
+    "ASSET_NAME": "רעננה דרום",
+    "MAAGAN_ID": 71.0,
+    "SOURCE": "תתל/ 15 מח/ 113",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 46,
+    "OID": -1,
+    "ASSET_NO": 6900.0,
+    "ASSET_NAME": "מזכרת בתיה",
+    "MAAGAN_ID": 72.0,
+    "SOURCE": "תתל/ 3/ 4/ 9/ א",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 47,
+    "OID": -1,
+    "ASSET_NO": 5150.0,
+    "ASSET_NAME": "לוד גני אביב",
+    "MAAGAN_ID": 76.0,
+    "SOURCE": "לד/ 751",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 48,
+    "OID": -1,
+    "ASSET_NO": 3310.0,
+    "ASSET_NAME": "קרית ספיר נתניה",
+    "MAAGAN_ID": 100.0,
+    "SOURCE": "נת/ 368/ 20",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 49,
+    "OID": -1,
+    "ASSET_NO": 9000.0,
+    "ASSET_NAME": "יבנה מערב",
+    "MAAGAN_ID": 109.0,
+    "SOURCE": "מח/ 148",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 50,
+    "OID": -1,
+    "ASSET_NO": 6020.0,
+    "ASSET_NAME": "רמלה - ק. האומנים",
+    "MAAGAN_ID": 111.0,
+    "SOURCE": "מח/ 273",
+    "YEARMONTH": 202607,
+    "STATUS": "בבניה"
+  },
+  {
+    "_id": 51,
+    "OID": -1,
+    "ASSET_NO": 4310.0,
+    "ASSET_NAME": "טירה - כוכב יאיר",
+    "MAAGAN_ID": 135.0,
+    "SOURCE": "תתל/22",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 52,
+    "OID": -1,
+    "ASSET_NO": 3100.0,
+    "ASSET_NAME": "חדרה מערב",
+    "MAAGAN_ID": 144.0,
+    "SOURCE": "חד/ 1300 , צו 1",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 53,
+    "OID": -1,
+    "ASSET_NO": 5900.0,
+    "ASSET_NAME": "אשקלון",
+    "MAAGAN_ID": 145.0,
+    "SOURCE": "4 /106 /03 /4(ד/ 277/ ו)",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 54,
+    "OID": -1,
+    "ASSET_NO": 2800.0,
+    "ASSET_NAME": "בנימינה",
+    "MAAGAN_ID": 146.0,
+    "SOURCE": "ש/ 23/ א",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 55,
+    "OID": -1,
+    "ASSET_NO": 7320.0,
+    "ASSET_NAME": "באר שבע מרכז",
+    "MAAGAN_ID": 147.0,
+    "SOURCE": "22 /102 /02 /5",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 56,
+    "OID": -1,
+    "ASSET_NO": 7300.0,
+    "ASSET_NAME": "באר שבע אוניברסיטה",
+    "MAAGAN_ID": 148.0,
+    "SOURCE": "5 /02 /102 /103",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 57,
+    "OID": -1,
+    "ASSET_NO": 2200.0,
+    "ASSET_NAME": "חיפה בת גלים",
+    "MAAGAN_ID": 150.0,
+    "SOURCE": "חפ/ 1501",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 58,
+    "OID": -1,
+    "ASSET_NO": 2100.0,
+    "ASSET_NAME": "חיפה מרכז השמונה",
+    "MAAGAN_ID": 151.0,
+    "SOURCE": "חפ/ 1144",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 59,
+    "OID": -1,
+    "ASSET_NO": 5000.0,
+    "ASSET_NAME": "לוד",
+    "MAAGAN_ID": 153.0,
+    "SOURCE": "לד/ 1000",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 60,
+    "OID": -1,
+    "ASSET_NO": 39.0,
+    "ASSET_NAME": "שומרון - טייבה",
+    "MAAGAN_ID": 157.0,
+    "SOURCE": "תתל/22",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 61,
+    "OID": -1,
+    "ASSET_NO": 400.0,
+    "ASSET_NAME": "מודיעין מרכז",
+    "MAAGAN_ID": 158.0,
+    "SOURCE": "צו 56 מד/ 23",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 62,
+    "OID": -1,
+    "ASSET_NO": 680.0,
+    "ASSET_NAME": "ירושלים יצחק נבון",
+    "MAAGAN_ID": 165.0,
+    "SOURCE": "תמא/ 23/ 16/ א/ 2, צו 57",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 63,
+    "OID": -1,
+    "ASSET_NO": 700.0,
+    "ASSET_NAME": "קרית חיים",
+    "MAAGAN_ID": 166.0,
+    "SOURCE": "תמא/ 23/ 15",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 64,
+    "OID": -1,
+    "ASSET_NO": 1230.0,
+    "ASSET_NAME": "מרכזית המפרץ קו העמק (לב המפרץ מזרח)",
+    "MAAGAN_ID": 170.0,
+    "SOURCE": "תתל_13_2_6",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 65,
+    "OID": -1,
+    "ASSET_NO": 1260.0,
+    "ASSET_NAME": "עפולה צפון",
+    "MAAGAN_ID": 175.0,
+    "SOURCE": "תתל 13_2_6",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 66,
+    "OID": -1,
+    "ASSET_NO": 1250.0,
+    "ASSET_NAME": "מגדל העמק כפר ברוך",
+    "MAAGAN_ID": 176.0,
+    "SOURCE": "תתל 13_2_6",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 67,
+    "OID": -1,
+    "ASSET_NO": 1280.0,
+    "ASSET_NAME": "בית שאן - דוד לוי",
+    "MAAGAN_ID": 177.0,
+    "SOURCE": "תתל 13_2_6",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 68,
+    "OID": -1,
+    "ASSET_NO": 1240.0,
+    "ASSET_NAME": "יקנעם כפר יהושע",
+    "MAAGAN_ID": 178.0,
+    "SOURCE": "תתל 13_2_6",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 69,
+    "OID": -1,
+    "ASSET_NO": 6500.0,
+    "ASSET_NAME": "ירושלים גן חיות התנ''כי",
+    "MAAGAN_ID": 212.0,
+    "SOURCE": "תוכנית ביצוע לשדרוג המסילה לירושלים",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 70,
+    "OID": -1,
+    "ASSET_NO": 900.0,
+    "ASSET_NAME": "אלעד - פתח תקווה דרום",
+    "MAAGAN_ID": 219.0,
+    "SOURCE": "תתל/22",
+    "YEARMONTH": 202607,
+    "STATUS": "בבניה"
+  },
+  {
+    "_id": 71,
+    "OID": -1,
+    "ASSET_NO": 1220.0,
+    "ASSET_NAME": "מרכזית המפרץ קו החוף (לב המפרץ)",
+    "MAAGAN_ID": 220.0,
+    "SOURCE": "חפ/ 2000",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 72,
+    "OID": -1,
+    "ASSET_NO": 8550.0,
+    "ASSET_NAME": "להבים רהט",
+    "MAAGAN_ID": 227.0,
+    "SOURCE": "תתל/ 3/ 4/ 9/ א",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 73,
+    "OID": -1,
+    "ASSET_NO": 1400.0,
+    "ASSET_NAME": "קרית מוצקין",
+    "MAAGAN_ID": 228.0,
+    "SOURCE": "תמא/ 23/ 15",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 74,
+    "OID": -1,
+    "ASSET_NO": 9700.0,
+    "ASSET_NAME": "אופקים",
+    "MAAGAN_ID": 232.0,
+    "SOURCE": "צו 68, תתל/ 4/ 14",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 75,
+    "OID": -1,
+    "ASSET_NO": 3900.0,
+    "ASSET_NAME": "חדרה מזרח",
+    "MAAGAN_ID": 254.0,
+    "SOURCE": "תתל/22",
+    "YEARMONTH": 202607,
+    "STATUS": "נוסעים"
+  },
+  {
+    "_id": 76,
+    "OID": -1,
+    "ASSET_NO": 6000.0,
+    "ASSET_NAME": "ראשון לציון - תשח",
+    "MAAGAN_ID": 255.0,
+    "SOURCE": "413-0351288",
+    "YEARMONTH": 202607,
+    "STATUS": "בבניה"
+  },
+  {
+    "_id": 77,
+    "OID": -1,
+    "ASSET_NO": 4500.0,
+    "ASSET_NAME": "ראש העין דרום",
+    "MAAGAN_ID": 266.0,
+    "SOURCE": "תתל/ 22",
+    "YEARMONTH": 202607,
+    "STATUS": "בבניה"
+  },
+  {
+    "_id": 78,
+    "OID": -1,
+    "ASSET_NO": 2900.0,
+    "ASSET_NAME": "שפיים",
+    "MAAGAN_ID": 267.0,
+    "SOURCE": "תתל/ 67",
+    "YEARMONTH": 202607,
+    "STATUS": "בבניה"
+  }
+]

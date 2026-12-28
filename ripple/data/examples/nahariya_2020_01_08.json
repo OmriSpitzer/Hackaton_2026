@@ -21,32 +21,18 @@
       "description": "Ga'aton River overflowed through Nahariya; the narrowed concrete channel could not hold the flow."
     },
     {
-      "time": "2020-01-08T11:00:00+02:00",
-      "node_id": "kishon_flood",
-      "from_node_id": "extreme_rain_western_galilee",
-      "relation": "common_cause",
-      "description": "The same northern storm flooded Haifa and the Kishon corridor. Shared storm, not Ga'aton causing Kishon."
-    },
-    {
       "time": "2020-01-08T11:30:00+02:00",
-      "node_id": "nahariya_city_roads",
+      "node_id": "road_26755670",
       "from_node_id": "gaaton_flood",
       "relation": "causes",
-      "description": "Downtown streets and city roads became impassable."
+      "description": "Ga'aton Boulevard and downtown streets became impassable."
     },
     {
       "time": "2020-01-08T12:00:00+02:00",
       "node_id": "nahariya_north_south_split",
-      "from_node_id": "nahariya_city_roads",
+      "from_node_id": "road_116805919",
       "relation": "causes",
       "description": "The city was closed from north to south of the Ga'aton; only rescue teams could cross."
-    },
-    {
-      "time": "2020-01-08T12:00:00+02:00",
-      "node_id": "nahariya_entrances",
-      "from_node_id": "nahariya_city_roads",
-      "relation": "causes",
-      "description": "All city entrances and exits were blocked."
     },
     {
       "time": "2020-01-08T12:30:00+02:00",
@@ -65,14 +51,14 @@
     {
       "time": "2020-01-08T13:00:00+02:00",
       "node_id": "nahariya_elementary_school",
-      "from_node_id": "nahariya_city_roads",
+      "from_node_id": "road_26755876",
       "relation": "causes",
-      "description": "About 100 elementary students were trapped for hours because parents could not reach the school."
+      "description": "About 100 elementary students at Ussishkin were trapped for hours because parents could not reach the school."
     },
     {
       "time": "2020-01-08T14:00:00+02:00",
       "node_id": "ambulance_access_nahariya",
-      "from_node_id": "nahariya_city_roads",
+      "from_node_id": "road_26755670",
       "relation": "causes",
       "description": "Ambulance and rescue access depended on military trucks and local tractors."
     },
@@ -100,7 +86,7 @@
     {
       "time": "2020-01-08T13:00:00+02:00",
       "node_id": "galilee_medical_center_access",
-      "from_node_id": "nahariya_city_roads",
+      "from_node_id": "road_35549655",
       "relation": "causes",
       "description": "Hospital access risk rose because the city was cut off, even though the campus sits outside the Ga'aton channel."
     }
@@ -108,10 +94,13 @@
   "happened": [
     "extreme_rain_western_galilee",
     "gaaton_flood",
-    "kishon_flood",
     "nahariya_urban_flood",
-    "nahariya_city_roads",
-    "nahariya_entrances",
+    "road_26755670",
+    "road_28090254",
+    "road_26755876",
+    "road_54358399",
+    "road_116805919",
+    "road_35549655",
     "nahariya_north_south_split",
     "nahariya_rail",
     "nahariya_kindergarten",
@@ -120,8 +109,7 @@
     "power_senior_home",
     "senior_home_evacuation",
     "delayed_care_nahariya",
-    "galilee_medical_center_access",
-    "local_street_flooding"
+    "galilee_medical_center_access"
   ],
   "did_not_happen": [
     {
@@ -131,10 +119,6 @@
     {
       "node_id": "galilee_medical_center_power_loss",
       "reason": "No report that the hospital lost power; backup generation and location kept this below the fade threshold."
-    },
-    {
-      "node_id": "national_desalination",
-      "reason": "Nahariya street flooding is outside the catchment of Israel's coastal desalination plants."
     }
   ],
   "sources": [
@@ -155,5 +139,5 @@
       "url": "https://matzav.com/evacuation-of-elderly-residents-in-nahariya-due-to-flooding-and-loss-of-power/"
     }
   ],
-  "notes": "MVP replay seeds only the first drop. Hospital building flood and national desalination are the calm nodes."
+  "notes": "Replay seeds only the first drop. Hospital building flood and hospital power loss are the calm nodes."
 }

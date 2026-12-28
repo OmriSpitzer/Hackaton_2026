@@ -16,10 +16,13 @@ if str(ROOT) not in sys.path:
 
 from ripple.api import load_adva
 from ripple.api_types import Drop
+from ripple.inventory.coverage import build_coverage
 
 HOST = "127.0.0.1"
 PORT = 8765
 DEMO = Path(__file__).resolve().parent / "demo" / "index.html"
+GRAPH_VIEW = Path(__file__).resolve().parent / "demo" / "graph.html"
+CATALOG_VIEW = Path(__file__).resolve().parent / "demo" / "catalog.html"
 ADVA = load_adva()
 
 
@@ -57,8 +60,28 @@ class Handler(BaseHTTPRequestHandler):
         if path in {"/", "/demo"}:
             self._send(200, DEMO.read_bytes(), "text/html; charset=utf-8")
             return
+        if path == "/graph":
+            self._send(200, GRAPH_VIEW.read_bytes(), "text/html; charset=utf-8")
+            return
+        if path == "/catalog":
+            self._send(200, CATALOG_VIEW.read_bytes(), "text/html; charset=utf-8")
+            return
+        if path == "/api/coverage":
+            self._send(200, build_coverage(ADVA.list_nodes(), ADVA.graph.list_edges()))
+            return
         if path == "/api/nodes":
             self._send(200, [asdict(node) for node in ADVA.list_nodes()])
+            return
+        if path == "/api/graph":
+            self._send(
+                200,
+                {
+                    "graph_id": ADVA.graph.graph_id,
+                    "title": ADVA.graph.title,
+                    "nodes": [asdict(node) for node in ADVA.list_nodes()],
+                    "edges": [asdict(edge) for edge in ADVA.graph.list_edges()],
+                },
+            )
             return
         self._send(404, {"error": "not found"})
 

@@ -66,6 +66,8 @@ def spread_ripple(
                 "path": path,
                 "relations": relations,
                 "evidence": evidence,
+                "severity_lives": edge.severity_lives,
+                "severity_money": edge.severity_money,
             }
             queue.append(edge.target)
             for node in graph.list_nodes():
@@ -87,11 +89,20 @@ def spread_ripple(
                 for req in node.requires:
                     and_relations.extend(best[req]["relations"])
                     and_evidence = tuple(dict.fromkeys(and_evidence + best[req]["evidence"]))
+                incoming = [
+                    edge
+                    for edge in graph.incoming_edges(node.node_id)
+                    if edge.relation in RIPPLE_RELATIONS and edge.source in node.requires
+                ]
+                severity_lives = max((edge.severity_lives for edge in incoming), default=1.0)
+                severity_money = max((edge.severity_money for edge in incoming), default=1.0)
                 best[node.node_id] = {
                     "chance": and_chance,
                     "path": longest + (node.node_id,),
                     "relations": and_relations or ["depends_on"],
                     "evidence": and_evidence,
+                    "severity_lives": severity_lives,
+                    "severity_money": severity_money,
                 }
                 queue.append(node.node_id)
 
@@ -100,18 +111,31 @@ def spread_ripple(
         if node_id == start_node_id:
             continue
         node = graph.get_node(node_id)
-        value = float(node.value or 0.0)
+        lives = float(node.lives or 0.0)
+        money_nis = float(node.money_nis or 0.0)
+        severity_lives = float(state.get("severity_lives", 1.0))
+        severity_money = float(state.get("severity_money", 1.0))
+        chance = float(state["chance"])
         alerts.append(
             RippleAlert(
                 node_id=node_id,
-                ripple_chance=round(state["chance"], 4),
-                value=value,
-                crest=round(state["chance"] * value, 4),
+                ripple_chance=round(chance, 4),
+                lives=lives,
+                money_nis=money_nis,
+                expected_lives=round(chance * lives * severity_lives, 4),
+                expected_money_nis=round(chance * money_nis * severity_money, 2),
                 relation=_alert_relation(state["relations"]),
                 path=state["path"],
                 notify=node.notify,
                 evidence=state["evidence"],
             )
         )
-    alerts.sort(key=lambda alert: (-alert.crest, -alert.ripple_chance, alert.node_id))
+    alerts.sort(
+        key=lambda alert: (
+            -alert.expected_lives,
+            -alert.expected_money_nis,
+            -alert.ripple_chance,
+            alert.node_id,
+        )
+    )
     return alerts

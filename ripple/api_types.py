@@ -17,6 +17,22 @@ Relation = Literal[
 ]
 NodeType = Literal["driver", "hazard", "asset", "service", "outcome", "barrier"]
 Combine = Literal["or", "and"]
+ValueBasis = Literal["documented", "estimate", "theory"]
+GeometryKind = Literal["point", "line", "polygon"]
+
+
+@dataclass
+class Location:
+    lat: float
+    lon: float
+    itm_x: float | None = None
+    itm_y: float | None = None
+    address: str | None = None
+    geometry: GeometryKind = "point"
+    cbs_locality_code: int | None = None
+    maagal_id: str | None = None
+    source_feature_id: str | None = None
+    elevation_m: float | None = None
 
 
 @dataclass
@@ -24,11 +40,18 @@ class Node:
     node_id: str
     node_type: NodeType
     name: str
-    value: float | None = None
+    lives: float | None = None
+    money_nis: float | None = None
     geo_scope: str | None = None
     notify: tuple[str, ...] = ()
     combine: Combine = "or"
     requires: tuple[str, ...] = ()
+    value_basis: str | None = None
+    evidence_ids: tuple[str, ...] = ()
+    data_type: str | None = None
+    location: Location | None = None
+    source_ids: tuple[str, ...] = ()
+    inventory_status: str | None = None
 
 
 @dataclass
@@ -41,6 +64,11 @@ class Edge:
     geo_scope: str | None = None
     confidence: float = 1.0
     evidence_ids: tuple[str, ...] = ()
+    severity_lives: float = 1.0
+    severity_money: float = 1.0
+    value_basis: str | None = None
+    source_ids: tuple[str, ...] = ()
+    method: str | None = None
 
 
 @dataclass(frozen=True)
@@ -56,8 +84,10 @@ class Drop:
 class RippleAlert:
     node_id: str
     ripple_chance: float
-    value: float
-    crest: float
+    lives: float
+    money_nis: float
+    expected_lives: float
+    expected_money_nis: float
     relation: Relation
     path: tuple[str, ...]
     notify: tuple[str, ...]

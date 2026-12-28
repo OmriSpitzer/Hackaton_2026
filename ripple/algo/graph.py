@@ -9,7 +9,7 @@ from typing import Any, Iterable
 
 import networkx as nx
 
-from ripple.api_types import Edge, Node, NodeType, Relation
+from ripple.api_types import Edge, Location, Node, NodeType, Relation
 
 RIPPLE_RELATIONS = {"causes", "depends_on", "common_cause", "correlates"}
 STRUCTURAL_RELATIONS = {"mitigates", "located_in", "serves"}
@@ -31,16 +31,76 @@ def _as_tuple(value: Any) -> tuple:
     return (value,)
 
 
+def _optional_float(value: Any) -> float | None:
+    if value is None or value == "":
+        return None
+    return float(value)
+
+
+def location_from_dict(data: Any) -> Location | None:
+    if data is None or data == "":
+        return None
+    if isinstance(data, Location):
+        return data
+    cbs_code = data.get("cbs_locality_code")
+    return Location(
+        lat=float(data["lat"]),
+        lon=float(data["lon"]),
+        itm_x=_optional_float(data.get("itm_x")),
+        itm_y=_optional_float(data.get("itm_y")),
+        address=data.get("address"),
+        geometry=data.get("geometry", "point"),
+        cbs_locality_code=int(cbs_code) if cbs_code not in (None, "") else None,
+        maagal_id=data.get("maagal_id"),
+        source_feature_id=(
+            str(data["source_feature_id"]) if data.get("source_feature_id") not in (None, "") else None
+        ),
+        elevation_m=_optional_float(data.get("elevation_m")),
+    )
+
+
+def location_to_dict(location: Location | None) -> dict | None:
+    if location is None:
+        return None
+    payload = {
+        "lat": location.lat,
+        "lon": location.lon,
+        "geometry": location.geometry,
+    }
+    if location.itm_x is not None:
+        payload["itm_x"] = location.itm_x
+    if location.itm_y is not None:
+        payload["itm_y"] = location.itm_y
+    if location.address:
+        payload["address"] = location.address
+    if location.cbs_locality_code is not None:
+        payload["cbs_locality_code"] = location.cbs_locality_code
+    if location.maagal_id:
+        payload["maagal_id"] = location.maagal_id
+    if location.source_feature_id:
+        payload["source_feature_id"] = location.source_feature_id
+    if location.elevation_m is not None:
+        payload["elevation_m"] = location.elevation_m
+    return payload
+
+
 def node_from_dict(data: dict) -> Node:
     return Node(
         node_id=data["node_id"],
         node_type=data["node_type"],
         name=data.get("name", data["node_id"]),
-        value=data.get("value"),
+        lives=_optional_float(data.get("lives")),
+        money_nis=_optional_float(data.get("money_nis")),
         geo_scope=data.get("geo_scope"),
         notify=_as_tuple(data.get("notify")),
         combine=data.get("combine", "or"),
         requires=_as_tuple(data.get("requires")),
+        value_basis=data.get("value_basis"),
+        evidence_ids=_as_tuple(data.get("evidence_ids")),
+        data_type=data.get("data_type"),
+        location=location_from_dict(data.get("location")),
+        source_ids=_as_tuple(data.get("source_ids")),
+        inventory_status=data.get("inventory_status"),
     )
 
 
@@ -55,6 +115,11 @@ def edge_from_dict(data: dict) -> Edge:
         geo_scope=data.get("geo_scope"),
         confidence=float(data.get("confidence", 1.0)),
         evidence_ids=_as_tuple(data.get("evidence_ids")),
+        severity_lives=float(data.get("severity_lives", 1.0)),
+        severity_money=float(data.get("severity_money", 1.0)),
+        value_basis=data.get("value_basis"),
+        source_ids=_as_tuple(data.get("source_ids")),
+        method=data.get("method"),
     )
 
 
@@ -63,14 +128,22 @@ def node_to_dict(node: Node) -> dict:
         "node_id": node.node_id,
         "node_type": node.node_type,
         "name": node.name,
-        "value": node.value,
+        "lives": node.lives,
+        "money_nis": node.money_nis,
         "geo_scope": node.geo_scope,
         "notify": list(node.notify),
+        "value_basis": node.value_basis,
+        "evidence_ids": list(node.evidence_ids),
+        "data_type": node.data_type,
+        "location": location_to_dict(node.location),
+        "source_ids": list(node.source_ids),
     }
     if node.combine != "or":
         payload["combine"] = node.combine
     if node.requires:
         payload["requires"] = list(node.requires)
+    if node.inventory_status:
+        payload["inventory_status"] = node.inventory_status
     return payload
 
 
@@ -84,6 +157,11 @@ def edge_to_dict(edge: Edge) -> dict:
         "geo_scope": edge.geo_scope,
         "confidence": edge.confidence,
         "evidence_ids": list(edge.evidence_ids),
+        "severity_lives": edge.severity_lives,
+        "severity_money": edge.severity_money,
+        "value_basis": edge.value_basis,
+        "source_ids": list(edge.source_ids),
+        "method": edge.method,
     }
 
 
@@ -190,6 +268,7 @@ class RippleGraph:
     def add_node(self, node: Node) -> None:
         if node.node_type not in NODE_TYPES:
             raise GraphError(f"Invalid node type: {node.node_type}")
+        self._validate_node(node)
         if self.has_node(node.node_id):
             raise GraphError(f"Node already exists: {node.node_id}")
         self._graph.add_node(node.node_id, **node_to_dict(node))
@@ -202,6 +281,7 @@ class RippleGraph:
         updated = node_from_dict(payload)
         if updated.node_type not in NODE_TYPES:
             raise GraphError(f"Invalid node type: {updated.node_type}")
+        self._validate_node(updated)
         self._graph.nodes[node_id].clear()
         self._graph.nodes[node_id].update(node_to_dict(updated))
         return updated
@@ -270,6 +350,19 @@ class RippleGraph:
         cloned.path = self.path
         return cloned
 
+    def _validate_node(self, node: Node) -> None:
+        if node.lives is not None and node.lives < 0:
+            raise GraphError("Node lives must be >= 0.")
+        if node.money_nis is not None and node.money_nis < 0:
+            raise GraphError("Node money_nis must be >= 0.")
+        if node.location is not None:
+            if not -90.0 <= node.location.lat <= 90.0:
+                raise GraphError("Node latitude must be in [-90, 90].")
+            if not -180.0 <= node.location.lon <= 180.0:
+                raise GraphError("Node longitude must be in [-180, 180].")
+            if node.location.geometry not in {"point", "line", "polygon"}:
+                raise GraphError("Node geometry must be point, line, or polygon.")
+
     def _validate_edge(self, edge: Edge) -> None:
         if edge.relation not in ALL_RELATIONS:
             raise GraphError(f"Invalid relation: {edge.relation}")
@@ -277,6 +370,10 @@ class RippleGraph:
             raise GraphError("Edge chance must be in [0, 1].")
         if not 0.0 <= edge.confidence <= 1.0:
             raise GraphError("Edge confidence must be in [0, 1].")
+        if not 0.0 <= edge.severity_lives <= 1.0:
+            raise GraphError("Edge severity_lives must be in [0, 1].")
+        if not 0.0 <= edge.severity_money <= 1.0:
+            raise GraphError("Edge severity_money must be in [0, 1].")
 
 
 def load_graph(path: str | Path) -> RippleGraph:
